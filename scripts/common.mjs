@@ -1,0 +1,399 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const DATA_PATH = path.join(REPO_ROOT, 'app', 'data.json');
+export const RUNS_PATH = path.join(REPO_ROOT, 'app', 'ops', 'runs.json');
+export const CHANGELOG_PATH = path.join(REPO_ROOT, 'app', 'data', 'changelog.json');
+export const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Returns true when DRY_RUN=1 or DRY_RUN=true is set (or --dry-run CLI flag). */
+export function isDryRun() {
+  return process.env.DRY_RUN === '1' || process.env.DRY_RUN === 'true' || process.argv.includes('--dry-run');
+}
+
+/** Returns current date/time parts in Asia/Seoul (UTC+9). */
+export function getKstNow(date = new Date()) {
+  const dtf = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Seoul',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
+  const parts = Object.fromEntries(dtf.formatToParts(date).map((p) => [p.type, p.value]));
+  const today = `${parts.year}-${parts.month}-${parts.day}`;
+  const hh = parts.hour === '24' ? '00' : parts.hour;
+  const nowStr = `${today} ${hh}:${parts.minute} KST`;
+  const [y, m, d] = today.split('-').map(Number);
+  const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  return { today, nowStr, dow };
+}
+
+/** Adds whole calendar days to a YYYY-MM-DD date string. */
+export function addDaysIso(isoDate, days) {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + days));
+  return dt.toISOString().slice(0, 10);
+}
+
+/** Returns the next Monday or Thursday YYYY-MM-DD strictly after todayIso. */
+export function nextMonOrThuKst(todayIso, dow) {
+  const dMon = (1 - dow + 7) % 7 || 7;
+  const dThu = (4 - dow + 7) % 7 || 7;
+  return addDaysIso(todayIso, Math.min(dMon, dThu));
+}
+
+/** Returns calendar days from todayIso to ISO date dl (or null if non-ISO). */
+export function daysUntil(dl, todayIso) {
+  const s = String(dl || '').trim();
+  if (!ISO_DATE_RE.test(s)) return null;
+  return Math.round((Date.parse(`${s}T00:00:00Z`) - Date.parse(`${todayIso}T00:00:00Z`)) / 86400000);
+}
+
+/** Returns calendar days elapsed from ISO date firstSeen to todayIso (or 999 if non-ISO). */
+export function ageDays(firstSeen, todayIso) {
+  const s = String(firstSeen || '').trim();
+  if (!ISO_DATE_RE.test(s)) return 999;
+  return Math.max(0, Math.round((Date.parse(`${todayIso}T00:00:00Z`) - Date.parse(`${s}T00:00:00Z`)) / 86400000));
+}
+
+/** Normalizes company names for deduplication across portals. */
+export const normCo = (c) => String(c || '').replace(/\s|㈜|\(주\)|\(유\)|주식회사|유한회사/g, '').toLowerCase();
+
+const SEARCH_CO_NOISE_RE = /㈜|\(주\)|\(유\)|\(사\)|\(재\)|주식회사|유한회사|사단법인/g;
+const SEARCH_ROLE_STOP_RE = /^(?:모집|채용|구인|사원|직원|정규직|계약직|신입|경력|무관|경력무관|주5일|주간|야간|고정|공고|인재|담당자|담당|부문|가능|우대|급구|및|등|팀|부|점|인원|구함|모집합니다|근무|인근|외국인|유학생)$/;
+
+/** Normalizes a company name into a clean search keyword without legal suffixes or trailing branch tokens. */
+export function cleanSearchCompany(company) {
+  return String(company || '')
+    .replace(SEARCH_CO_NOISE_RE, ' ')
+    .replace(/\s+[^\s]+점$/u, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Builds a clean whole-word search query without slicing mid-word. */
+export function buildCleanSearchQuery(company, title, maxKeywords = 1) {
+  const co = cleanSearchCompany(company);
+  const coNorm = co.replace(/\s+/g, '').toLowerCase();
+  const stripped = String(title || '')
+    .replace(/\[[^\]]*\]|\([^)]*\)/g, ' ')
+    .replace(/[\/·,&+|~!?]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const kws = [];
+  for (const raw of stripped.split(' ')) {
+    const tok = raw.trim();
+    if (!tok || tok.length < 2) continue;
+    if (SEARCH_ROLE_STOP_RE.test(tok)) continue;
+    const tokLow = tok.toLowerCase();
+    if (coNorm && (coNorm.includes(tokLow) || tokLow.includes(coNorm))) continue;
+    if (!kws.includes(tok)) kws.push(tok);
+    if (kws.length >= maxKeywords) break;
+  }
+  return [co, ...kws].filter(Boolean).join(' ').trim();
+}
+
+/** Fixes truncated or noisy Saramin search fallback URLs in-place. Returns true if changed. */
+export function sanitizeSearchUrl(item) {
+  const rawUrl = String(item?.url || '').trim();
+  if (!/^https?:\/\/(?:www\.)?saramin\.co\.kr\/zf_user\/search\/recruit\b/i.test(rawUrl)) return false;
+  let u;
+  try {
+    u = new URL(rawUrl);
+  } catch {
+    return false;
+  }
+  const sw = String(u.searchParams.get('searchword') || '').trim();
+  const co = cleanSearchCompany(item?.company);
+  if (sw && sw === co) return false;
+  const tokens = sw ? sw.split(/\s+/) : [];
+  const lastTok = tokens[tokens.length - 1] || '';
+  const titleWords = String(item?.title || '').split(/[\s\/·,&()[\]]+/).filter(Boolean);
+  const looksTruncated = Boolean(
+    lastTok &&
+    !titleWords.includes(lastTok) &&
+    titleWords.some((w) => w.startsWith(lastTok) && w.length > lastTok.length),
+  );
+  const needsClean = !sw || /\(주\)|\(유\)|㈜|\[|\]|&\s*$/.test(sw) || tokens.length > 2 || looksTruncated;
+  if (!needsClean) return false;
+  const cleanQ = buildCleanSearchQuery(item?.company, item?.title, 1) || co;
+  if (!cleanQ || cleanQ === sw) return false;
+  u.searchParams.set('searchword', cleanQ);
+  const nextUrl = u.toString();
+  if (nextUrl === rawUrl) return false;
+  item.url = nextUrl;
+  return true;
+}
+
+/** Parses pay string into normalized unit and KRW 10k amounts (monthly, annual). */
+export function parsePayInfo(p) {
+  const s = String(p || '').trim();
+  let m;
+  if ((m = s.match(/^월(?:급)?\s*([\d,]+)(?:\s*~\s*[\d,]+)?\s*(만)?원?/))) {
+    let n = +m[1].replace(/,/g, '');
+    if (!m[2] && n >= 10000) n /= 10000;
+    return { unit: 'monthly', monthly: Math.round(n), annual: Math.round(n * 12) };
+  }
+  if ((m = s.match(/^연(?:봉)?\s*([\d,]+)(?:\s*~\s*[\d,]+)?\s*(만)?원?/))) {
+    let n = +m[1].replace(/,/g, '');
+    if (!m[2] && n >= 10000) n /= 10000;
+    return { unit: 'annual', monthly: Math.round(n / 12), annual: Math.round(n) };
+  }
+  if ((m = s.match(/^시급\s*([\d,]+)/))) {
+    const h = +m[1].replace(/,/g, '');
+    return { unit: 'hourly', monthly: Math.round((h * 209) / 10000), annual: Math.round((h * 209 * 12) / 10000) };
+  }
+  if ((m = s.match(/^일급\s*([\d,]+)/))) {
+    const d = +m[1].replace(/,/g, '');
+    return { unit: 'daily', monthly: Math.round((d * 22) / 10000), annual: Math.round((d * 22 * 12) / 10000) };
+  }
+  return { unit: 'none', monthly: null, annual: null };
+}
+
+/** Maps a region string into a broad Korean province/metro bucket. */
+export function parseArea(region) {
+  const r = String(region || '').trim();
+  if (/^서울|^서울특별시/.test(r)) return '서울';
+  if (/^인천|^인천광역시/.test(r)) return '인천';
+  if (/^경기|^경기도/.test(r)) return '경기';
+  if (/^충남|^충청남도|^대전|^세종/.test(r)) return '충남·대전·세종';
+  if (/^충북|^충청북도/.test(r)) return '충북';
+  if (/^부산|^울산|^경남|^경상남도/.test(r)) return '부산·울산·경남';
+  if (/^대구|^경북|^경상북도/.test(r)) return '대구·경북';
+  if (/^광주|^전남|^전북|^전라/.test(r)) return '호남';
+  if (/^강원/.test(r)) return '강원';
+  if (/^제주/.test(r)) return '제주';
+  return '기타';
+}
+
+// ---------- 유학생 전용 신규 파서 ----------
+
+/** Extracts visa & foreigner-eligibility tags from posting text. */
+export function extractVisaTags(text) {
+  const s = String(text || '');
+  const tags = [];
+  const push = (t) => { if (!tags.includes(t)) tags.push(t); };
+  if (/\bE-?7-?4\b/i.test(s)) push('E-7-4');
+  if (/(?<![0-9])E-?7(?!-?4)\b/i.test(s) || /특정활동/.test(s)) push('E-7');
+  if (/\bF-?2-?R\b/i.test(s) || /지역특화형/.test(s)) push('F-2-R');
+  if (/\bD-?10\b/i.test(s) || /구직\s*비자/.test(s)) push('D-10');
+  if (/(?<![A-Z0-9])F-?2(?!-?R)\b/i.test(s)) push('F-2');
+  if (/\bF-?4\b/i.test(s)) push('F-4');
+  if (/\bF-?5\b/i.test(s)) push('F-5');
+  if (/\bF-?6\b/i.test(s)) push('F-6');
+  if (/비자\s*(?:지원|발급|전환|스폰|갱신|가능)/.test(s)) push('비자 지원');
+  if (/외국인\s*(?:가능|우대|채용|모집|전용|환영)|유학생\s*(?:가능|우대|채용|모집)/.test(s)) push('외국인 가능');
+  return tags;
+}
+
+/** Extracts stated Korean/TOPIK language requirements from posting text. */
+export function extractKoreanReq(text) {
+  const s = String(text || '');
+  if (/TOPIK\s*[56]\s*급|토픽\s*[56]\s*급/i.test(s)) return 'TOPIK 5급↑';
+  if (/TOPIK\s*4\s*급|토픽\s*4\s*급/i.test(s)) return 'TOPIK 4급↑';
+  if (/TOPIK\s*3\s*급|토픽\s*3\s*급/i.test(s)) return 'TOPIK 3급↑';
+  if (/TOPIK\s*[12]\s*급|토픽\s*[12]\s*급/i.test(s)) return 'TOPIK 1~2급↑';
+  if (/한국어\s*(?:가능|능통|소통|원활|필수|우수|중급|상급)/.test(s)) return '한국어 가능';
+  if (/외국어\s*(?:가능|능통|우대)|영어\s*(?:가능|능통|우대)|중국어\s*(?:가능|우대)|베트남어\s*(?:가능|우대)/.test(s)) return '외국어 우대';
+  return '미기재';
+}
+
+/** Extracts settlement-friendly welfare perks from posting text. */
+export function extractPerks(text, employment = '') {
+  const s = `${text || ''} ${employment || ''}`;
+  const out = [];
+  const push = (t) => { if (!out.includes(t)) out.push(t); };
+  if (/기숙사|사택|숙소|주거\s*지원/.test(s)) push('기숙사');
+  if (/통근\s*버스|셔틀|통근\s*차량/.test(s)) push('통근버스');
+  if (/중식|식사\s*제공|구내식당|조식|석식/.test(s)) push('식사 제공');
+  if (/주\s*5일/.test(s)) push('주5일');
+  if (/정규직|기간의 정함 없음/.test(s)) push('정규직');
+  return out;
+}
+
+const INTL_CATEGORIES = [
+  ['it', /개발자|소프트웨어|\bSW\b|프로그래머|프론트엔드|백엔드|풀스택|웹\s*개발|앱\s*개발|\bAI\b|데이터|클라우드|\bIT\b|시스템\s*엔지니어|네트워크/i],
+  ['trade', /무역|해외\s*영업|수출|수입|포워딩|통번역|통역|번역|글로벌\s*영업|바이어|외국어/i],
+  ['design', /설계|\bCAD\b|\bCAE\b|\bCAM\b|CATIA|모델링|3D|도면|기구\s*설계|금형\s*설계|제품\s*디자인/i],
+  ['quality', /품질|검사원|\bQC\b|\bQA\b|시험\s*평가|신뢰성|인증|성능\s*점검/i],
+  ['mech', /자동차|정비|기계|설비|보전|전기\s*엔지니어|전자\s*엔지니어|반도체|PLC|자동화|로봇|용접|CNC|MCT/i],
+  ['hospitality', /호텔|리조트|관광|여행사|프론트|컨시어지|셰프|조리|주방|바리스타|외식|객실|식음/i],
+  ['logistics', /물류|창고|유통|입출고|재고|배차|배송|운송|지게차|포장/i],
+  ['care', /요양|돌봄|간호|복지|보육|헬스케어|의료\s*코디/i],
+  ['office', /마케팅|콘텐츠|\bSNS\b|홍보|디자인|인사|회계|총무|행정|기획|CS|고객\s*상담/i],
+  ['mfg', /생산|제조|조립|가공|사출|프레스|현장직|오퍼레이터|공장/i],
+];
+
+/** Classifies a posting into one of 10 broad international-student job categories. */
+export function classifyIntlCategory(title, note = '', sector = '') {
+  const hay = `${title || ''} ${sector || ''} ${note || ''}`;
+  for (const [id, re] of INTL_CATEGORIES) {
+    if (re.test(hay)) return id;
+  }
+  return 'mfg';
+}
+
+// ---------- HTML & 사원수 파서 (AMC 검증 자산 그대로 추출) ----------
+
+/** Strips script/style tags and HTML markup into collapsed plain text. */
+export function stripHtmlForText(html) {
+  return String(html || '')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function validEmpCount(n) {
+  return Number.isFinite(n) && n >= 1 && n <= 500000 ? Math.round(n) : null;
+}
+
+function parseLabeledEmpCount(html, labelRe) {
+  const plain = stripHtmlForText(html);
+  const m = plain.match(labelRe);
+  if (!m) return null;
+  const n = validEmpCount(Number(String(m[1]).replace(/,/g, '')));
+  return n ? { emp_count: n } : null;
+}
+
+export function parseEmpCountFromWork24(html) {
+  return parseLabeledEmpCount(html, /근로자수\s*[:：]?\s*(\d[\d,]*)\s*명/);
+}
+
+export function parseEmpCountFromSaraminAjax(html) {
+  return parseLabeledEmpCount(html, /사원수\s*[:：]?\s*(\d[\d,]*)\s*명/);
+}
+
+export function parseEmpCountFromJobKorea(html) {
+  const raw = String(html || '');
+  let desc = '';
+  const rscM =
+    raw.match(/\\"사원수-0\\",\{[^}]*\\"description\\":\\"([^"\\]+)\\"/)
+    || raw.match(/"사원수-0",\{[^}]*"description":"([^"]+)"/);
+  if (rscM) {
+    desc = rscM[1].trim();
+  } else {
+    const plain = stripHtmlForText(raw);
+    const pm = plain.match(/사원수\s*[:：]?\s*([0-9,]+\s*~\s*[0-9,]+\s*명(?:\s*이하)?|[0-9,]+\s*명(?:\s*이상|\s*이하|\s*미만)?)/);
+    if (pm) desc = pm[1].trim();
+  }
+  if (!desc || desc === '-') return null;
+  const rangeM = desc.match(/(\d[\d,]*)\s*~\s*(\d[\d,]*)\s*명/);
+  if (rangeM) {
+    const a = validEmpCount(Number(rangeM[1].replace(/,/g, '')));
+    const b = validEmpCount(Number(rangeM[2].replace(/,/g, '')));
+    if (a && b && b >= a) {
+      return { emp_count: a, emp_count_label: `${a.toLocaleString()}~${b.toLocaleString()}명` };
+    }
+    return null;
+  }
+  if (/이하|미만/.test(desc)) return null;
+  const singleM = desc.match(/(\d[\d,]*)\s*명/);
+  if (!singleM) return null;
+  const n = validEmpCount(Number(singleM[1].replace(/,/g, '')));
+  if (!n) return null;
+  if (/이상/.test(desc)) return { emp_count: n, emp_count_label: `${n.toLocaleString()}명↑` };
+  return { emp_count: n };
+}
+
+export function extractIncruitCompanyUrl(jobpostHtml) {
+  const m = String(jobpostHtml || '').match(/https?:\/\/(?:www\.)?incruit\.com\/company\/\d+/i);
+  return m ? m[0] : null;
+}
+
+export function parseEmpCountFromIncruitCompany(html) {
+  return parseLabeledEmpCount(html, /사원수\s*[:：]?\s*(\d[\d,]*)\s*명/);
+}
+
+export function applyEmpInfo(target, info) {
+  if (!target || !info) return false;
+  const n = validEmpCount(Number(info.emp_count));
+  if (!n) return false;
+  const hasExistingExact = validEmpCount(Number(target.emp_count)) !== null && !target.emp_count_label;
+  if (hasExistingExact && info.emp_count_label) return false;
+  target.emp_count = n;
+  if (info.emp_count_label) target.emp_count_label = String(info.emp_count_label);
+  else delete target.emp_count_label;
+  return true;
+}
+
+export function propagateEmpCountsByCompany(items, normCoFn = normCo) {
+  const byCo = new Map();
+  for (const it of Array.isArray(items) ? items : []) {
+    const n = validEmpCount(Number(it?.emp_count));
+    if (!n) continue;
+    const key = normCoFn(it.company);
+    if (key.length < 2) continue;
+    const label = it.emp_count_label ? String(it.emp_count_label) : '';
+    const prev = byCo.get(key);
+    if (!prev || (prev.emp_count_label && !label)) {
+      byCo.set(key, label ? { emp_count: n, emp_count_label: label } : { emp_count: n });
+    }
+  }
+  let updated = 0;
+  for (const it of Array.isArray(items) ? items : []) {
+    const key = normCoFn(it?.company);
+    const info = key.length >= 2 ? byCo.get(key) : null;
+    if (info && applyEmpInfo(it, info)) updated++;
+  }
+  return updated;
+}
+
+// ---------- 파일·로그·GitHub Actions 출력 유틸 ----------
+
+export function readJson(filePath) {
+  return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+}
+
+export function writeJson(filePath, data, indent = 2) {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  fs.writeFileSync(filePath, `${JSON.stringify(data, null, indent)}\n`, 'utf8');
+}
+
+export function appendRunLog({ job, label, status, changed, summary, details = [] }) {
+  if (isDryRun()) return false;
+  let store = { updated: '', runs: [] };
+  try {
+    const existing = readJson(RUNS_PATH);
+    if (existing && Array.isArray(existing.runs)) store = existing;
+  } catch {
+    // fresh log
+  }
+  const { nowStr } = getKstNow();
+  const runUrl = (process.env.GITHUB_SERVER_URL && process.env.GITHUB_REPOSITORY && process.env.GITHUB_RUN_ID)
+    ? `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`
+    : '';
+  const entry = {
+    at: nowStr,
+    job: String(job || ''),
+    label: String(label || job || '자동 작업'),
+    status: String(status || 'ok'),
+    changed: !!changed,
+    summary: String(summary || ''),
+    details: Array.isArray(details) ? details.map((d) => String(d)).filter(Boolean).slice(0, 12) : [],
+    run_url: runUrl,
+  };
+  store.updated = nowStr;
+  store.runs = [entry, ...store.runs].slice(0, 30);
+  writeJson(RUNS_PATH, store, 2);
+  return true;
+}
+
+export function writeOutputs(outputs) {
+  const outPath = process.env.GITHUB_OUTPUT;
+  if (!outPath) return;
+  const lines = Object.entries(outputs).map(([k, v]) => `${k}=${String(v).replace(/\r?\n/g, ' ')}`);
+  fs.appendFileSync(outPath, `${lines.join('\n')}\n`, 'utf8');
+}
+
+export function getTempReportPath(name = 'global_career_report.md') {
+  return path.join(os.tmpdir(), name);
+}

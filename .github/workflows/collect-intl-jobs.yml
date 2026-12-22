@@ -1,0 +1,54 @@
+name: Collect International Student Jobs (Mon/Thu)
+
+on:
+  schedule:
+    # 매주 월·목 오전 05:17 KST (일·수 20:17 UTC) — 피크 지연 감안해 오전 10시 전 완료
+    - cron: "17 20 * * 0,3"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect_jobs:
+    runs-on: ubuntu-latest
+    env:
+      HAS_FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_GLOBAL_CAREER != '' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Collect international-friendly jobs from 4 portals
+        id: run
+        run: node scripts/collect-intl-jobs.mjs
+
+      - name: Validate JSON & push to GitHub
+        if: always() && (steps.run.outputs.changed == 'true' || steps.run.outputs.runs_changed == 'true')
+        run: |
+          node -e "
+            const fs = require('fs');
+            JSON.parse(fs.readFileSync('app/data.json', 'utf8'));
+            JSON.parse(fs.readFileSync('app/ops/runs.json', 'utf8'));
+          "
+          if ! git diff --quiet app/data.json app/ops/runs.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add app/data.json app/ops/runs.json
+            git commit -m "Auto: collect international student jobs & run log"
+            git pull --rebase origin main
+            git push
+          fi
+
+      - name: Deploy to Firebase Hosting
+        if: always() && (steps.run.outputs.changed == 'true' || steps.run.outputs.runs_changed == 'true') && env.HAS_FIREBASE_SA == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_GLOBAL_CAREER }}
+          channelId: live
+          projectId: global-career-map-REPLACE-ME

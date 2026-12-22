@@ -1,0 +1,415 @@
+{
+  "version": 1,
+  "updated": "2026-12-22",
+  "disclaimer": "아래 경로는 일반적인 안내입니다. 체류자격·소득·TOPIK·업종별 쿼터 등 세부 요건은 시기에 따라 달라지므로 반드시 HiKorea 및 관할 지자체 최신 공고에서 확인하세요.",
+  "routes": [
+    {
+      "id": "d2",
+      "stage": "1단계 · 학업 중",
+      "code": "D-2",
+      "title": "유학 (졸업 전 취업 준비)",
+      "summary": "정규 학위 과정 재학 중 졸업 후 취업·정주 경로를 미리 설계하는 단계입니다.",
+      "checks": [
+        "졸업 예정 시점에 맞춰 희망 직무군과 연관 비자(E-7 / F-2-R / D-10) 확인",
+        "TOPIK 급수 및 사회통합프로그램(KIIP) 사전 이수 검토",
+        "시간제 취업(아르바이트) 진행 시 출입국 허가 여부 필수 확인 (HiKorea 기준)"
+      ],
+      "sources": [
+        { "label": "HiKorea 공식 안내", "url": "https://www.hikorea.go.kr/" }
+      ]
+    },
+    {
+      "id": "d10",
+      "stage": "2단계 · 구직 준비",
+      "code": "D-10",
+      "title": "구직 비자 (졸업 후 최대 체류 기간 내 구직)",
+      "summary": "학위 취득 후 E-7 등 취업 비자로 바로 전환하지 못했을 때 구직·인턴십을 진행하며 체류하는 단계입니다.",
+      "checks": [
+        "점수제 등 신청 요건 및 구직 활동 계획서 준비 (HiKorea 최신 매뉴얼 확인)",
+        "인턴십 진행 시 급여·기간·신고 의무 확인",
+        "전공·경력과 맞는 E-7 또는 지역특화형(F-2-R) 채용 공고 탐색"
+      ],
+      "sources": [
+        { "label": "HiKorea 체류 안내", "url": "https://www.hikorea.go.kr/" },
+        { "label": "고용24 / K-WORK", "url": "https://www.work24.go.kr/" }
+      ]
+    },
+    {
+      "id": "e7",
+      "stage": "3단계 · 전문 취업",
+      "code": "E-7",
+      "title": "특정활동 (전문인력 취업)",
+      "summary": "법무부가 지정한 직종 코드에 해당하는 기업과 고용계약을 체결해 전환하는 대표 취업 비자입니다.",
+      "checks": [
+        "전공·자격증·경력이 지원 직무의 E-7 허용 직종 코드와 맞는지 확인",
+        "회사의 내국인 고용 비율·매출 등 초청 요건 충족 여부 확인 (인사담당자와 협의)",
+        "임금 기준 및 근로계약서 필수 조항 확인 (최신 법무부 고시 기준)"
+      ],
+      "sources": [
+        { "label": "HiKorea 체류 안내", "url": "https://www.hikorea.go.kr/" }
+      ]
+    },
+    {
+      "id": "f2r",
+      "stage": "3단계 · 지역 정주",
+      "code": "F-2-R",
+      "title": "지역특화형 비자 (인구감소지역 우수인재)",
+      "summary": "인구감소지역 지자체 추천을 받아 해당 지역 내 취업·정주를 이어가는 장기 체류 경로입니다.",
+      "checks": [
+        "관할 지자체(시·군)의 최신 추천 공고, 할당 쿼터, 신청 기간 확인",
+        "학력·한국어(TOPIK/KIIP)·소득·거주 의무 조건 충족 여부 확인",
+        "가족 동반 및 장기 거주 조건 확인 (지자체별 세부 규정 상이)"
+      ],
+      "sources": [
+        { "label": "HiKorea 공지사항", "url": "https://www.hikorea.go.kr/" }
+      ]
+    },
+    {
+      "id": "e74",
+      "stage": "3단계 · 숙련 전환",
+      "code": "E-7-4",
+      "title": "숙련기능인력 (장기근속·경력 전환)",
+      "summary": "일정 기간 체류·근무 경력과 한국어 능력, 소득 등을 쌓아 숙련기능인력으로 전환하는 경로입니다.",
+      "checks": [
+        "전환 가능 기존 비자(E-9 등) 및 최소 근속 기간 조건 확인",
+        "연봉·한국어·추천 가점 등 최신 점수제 기준 확인 (HiKorea 최신 공고 기준)",
+        "소속 기업의 추천 가능 여부 확인"
+      ],
+      "sources": [
+        { "label": "HiKorea 체류 안내", "url": "https://www.hikorea.go.kr/" }
+      ]
+    }
+  ],
+  "i18n": {
+    "en": {
+      "disclaimer": "The routes below are general guidance only. Visa status, income, TOPIK, and quota rules change over time—always verify the latest official notices on HiKorea and local governments.",
+      "routes": {
+        "d2": {
+          "stage": "Stage 1 · Studying",
+          "title": "Student Visa (Pre-Graduation Preparation)",
+          "summary": "Plan your post-graduation employment and settlement pathway while enrolled in a regular degree program.",
+          "checks": [
+            "Check target job categories and linked visas (E-7 / F-2-R / D-10) before graduation",
+            "Consider preparing TOPIK levels and the Korea Immigration & Integration Program (KIIP) in advance",
+            "Always confirm immigration permission requirements before part-time work (per HiKorea rules)"
+          ]
+        },
+        "d10": {
+          "stage": "Stage 2 · Job Seeking",
+          "title": "Job Seeker Visa (Post-Graduation Search)",
+          "summary": "Stay in Korea to seek employment or do internships if you do not transition directly to a work visa such as E-7 upon graduation.",
+          "checks": [
+            "Prepare application requirements (e.g., points system) and a job-search plan (check latest HiKorea manual)",
+            "Check salary, duration, and reporting obligations when doing an internship",
+            "Explore E-7 or regional specialized (F-2-R) job postings matching your major and experience"
+          ]
+        },
+        "e7": {
+          "stage": "Stage 3 · Skilled Work",
+          "title": "Designated Activities (Professional Employment)",
+          "summary": "The primary employment visa obtained by signing a labor contract with a company in a Ministry of Justice–designated occupation code.",
+          "checks": [
+            "Confirm your major, certificates, or experience match the allowed E-7 occupation code",
+            "Check with HR whether the company meets sponsoring requirements (e.g., local-staff ratio, revenue)",
+            "Verify wage standards and required contract clauses (per latest Ministry of Justice notice)"
+          ]
+        },
+        "f2r": {
+          "stage": "Stage 3 · Regional Settlement",
+          "title": "Regional Specialized Visa (Depopulation Areas)",
+          "summary": "A long-term residence pathway supported by local government recommendation for working and settling in designated depopulation areas.",
+          "checks": [
+            "Check the latest local government (city/county) recommendation notice, quota, and application period",
+            "Verify education, Korean (TOPIK/KIIP), income, and residency obligation requirements",
+            "Confirm family-accompanying and long-term stay rules (vary by municipality)"
+          ]
+        },
+        "e74": {
+          "stage": "Stage 3 · Skilled Transition",
+          "title": "Skilled Worker (Long-Term Work Transition)",
+          "summary": "Transition to a skilled worker visa by building eligible stay/work history, Korean proficiency, and income.",
+          "checks": [
+            "Verify eligible prior visas (e.g., E-9) and minimum tenure requirements",
+            "Check the latest points system criteria such as salary, Korean level, and recommendations (HiKorea)",
+            "Confirm whether your current employer can issue a recommendation"
+          ]
+        }
+      }
+    },
+    "vi": {
+      "disclaimer": "Các lộ trình dưới đây chỉ mang tính tham khảo chung. Điều kiện cư trú, thu nhập, TOPIK và hạn ngạch có thể thay đổi, vui lòng luôn kiểm tra thông báo chính thức mới nhất trên HiKorea và địa phương.",
+      "routes": {
+        "d2": {
+          "stage": "Giai đoạn 1 · Đang học",
+          "title": "Visa du học (Chuẩn bị trước tốt nghiệp)",
+          "summary": "Lên kế hoạch việc làm và định cư sau tốt nghiệp ngay khi còn theo học chương trình bằng cấp chính quy.",
+          "checks": [
+            "Kiểm tra nhóm ngành mong muốn và visa liên quan (E-7 / F-2-R / D-10) trước khi tốt nghiệp",
+            "Cân nhắc thi TOPIK và học trước chương trình Hội nhập Xã hội (KIIP)",
+            "Bắt buộc xác nhận điều kiện xin phép làm thêm theo quy định trên HiKorea"
+          ]
+        },
+        "d10": {
+          "stage": "Giai đoạn 2 · Tìm việc",
+          "title": "Visa tìm việc (Sau tốt nghiệp)",
+          "summary": "Cư trú để tìm việc hoặc thực tập khi chưa chuyển thẳng sang visa lao động như E-7 ngay sau khi tốt nghiệp.",
+          "checks": [
+            "Chuẩn bị điều kiện xét điểm và kế hoạch tìm việc (kiểm tra hướng dẫn mới nhất trên HiKorea)",
+            "Kiểm tra mức lương, thời hạn và nghĩa vụ khai báo khi đi thực tập",
+            "Tìm kiếm tin tuyển dụng phù hợp E-7 hoặc visa đặc thù địa phương (F-2-R)"
+          ]
+        },
+        "e7": {
+          "stage": "Giai đoạn 3 · Chuyên môn",
+          "title": "Hoạt động đặc định (Lao động chuyên môn)",
+          "summary": "Visa lao động tiêu biểu khi ký hợp đồng với công ty thuộc mã ngành do Bộ Tư pháp quy định.",
+          "checks": [
+            "Xác nhận chuyên ngành, chứng chỉ hoặc kinh nghiệm khớp với mã ngành E-7 được phép",
+            "Trao đổi với nhân sự về điều kiện bảo lãnh của công ty (tỷ lệ nhân viên nội địa, doanh thu...)",
+            "Kiểm tra mức lương chuẩn và các điều khoản bắt buộc trong hợp đồng lao động (theo thông báo mới nhất)"
+          ]
+        },
+        "f2r": {
+          "stage": "Giai đoạn 3 · Định cư địa phương",
+          "title": "Visa đặc thù địa phương (Khu vực giảm dân số)",
+          "summary": "Lộ trình cư trú dài hạn thông qua thư giới thiệu của chính quyền địa phương tại khu vực giảm dân số.",
+          "checks": [
+            "Kiểm tra thông báo giới thiệu mới nhất, hạn ngạch và thời gian nộp tại thành phố/huyện quản lý",
+            "Xác nhận điều kiện học vấn, tiếng Hàn (TOPIK/KIIP), thu nhập và nghĩa vụ cư trú",
+            "Kiểm tra quy định đi cùng gia đình và cư trú dài hạn (khác nhau tùy địa phương)"
+          ]
+        },
+        "e74": {
+          "stage": "Giai đoạn 3 · Chuyển đổi tay nghề",
+          "title": "Lao động tay nghề (Chuyển đổi dài hạn)",
+          "summary": "Lộ trình tích lũy thời gian làm việc, năng lực tiếng Hàn và thu nhập để chuyển sang visa lao động tay nghề.",
+          "checks": [
+            "Kiểm tra visa hiện tại đủ điều kiện chuyển đổi (E-9...) và thời gian làm việc tối thiểu",
+            "Xem tiêu chuẩn tính điểm mới nhất về lương, tiếng Hàn và điểm cộng giới thiệu (HiKorea)",
+            "Xác nhận khả năng công ty hiện tại có thể giới thiệu hay không"
+          ]
+        }
+      }
+    },
+    "zh": {
+      "disclaimer": "以下路径仅供一般参考。居留资格、收入、TOPIK 及行业配额等细则可能随政策调整，请务必以 HiKorea 及主管地方政府的最新官方公告为准。",
+      "routes": {
+        "d2": {
+          "stage": "第1阶段 · 在读期间",
+          "title": "留学签证（毕业前求职准备）",
+          "summary": "在攻读正规学位期间提前规划毕业后的就业与定居路径。",
+          "checks": [
+            "结合毕业时间确认目标职群及关联签证（E-7 / F-2-R / D-10）",
+            "提前准备 TOPIK 等级及社会统合课程（KIIP）学习",
+            "从事兼职打工前务必按 HiKorea 标准确认是否需办理出入境许可"
+          ]
+        },
+        "d10": {
+          "stage": "第2阶段 · 求职准备",
+          "title": "求职签证（毕业后求职期）",
+          "summary": "毕业后未能直接转为 E-7 等工作签证时，用于求职或实习的居留阶段。",
+          "checks": [
+            "准备积分制等申请材料及求职活动计划书（请核对 HiKorea 最新指南）",
+            "实习期间确认薪资、期限及申报义务",
+            "搜索符合专业与经历的 E-7 或地区特色型（F-2-R）招聘信息"
+          ]
+        },
+        "e7": {
+          "stage": "第3阶段 · 专业就业",
+          "title": "特定活动（专业人才就业）",
+          "summary": "与属于法务部指定职业代码的企业签订劳动合同后转换的代表性工作签证。",
+          "checks": [
+            "确认专业、证书或经历是否符合应聘岗位的 E-7 允许职业代码",
+            "与人事部门沟通确认企业是否满足本国员工比例、营收等邀请条件",
+            "按法务部最新公告核实薪资标准与劳动合同必备条款"
+          ]
+        },
+        "f2r": {
+          "stage": "第3阶段 · 地方定居",
+          "title": "地区特色型签证（人口减少地区人才）",
+          "summary": "获得人口减少地区地方政府推荐后，在当地就业并长期定居的路径。",
+          "checks": [
+            "查看主管市/郡的最新推荐公告、分配名额及申请时间",
+            "核实学历、韩语（TOPIK/KIIP）、收入及居住义务条件",
+            "确认家属随行与长期居留规定（各地方细则不同）"
+          ]
+        },
+        "e74": {
+          "stage": "第3阶段 · 熟练转换",
+          "title": "熟练技能人力（长期工龄转换）",
+          "summary": "通过积累居留工作经历、韩语能力及收入等转换为熟练技能人力的路径。",
+          "checks": [
+            "确认可转换的原签证类型（如 E-9）及最低工作年限要求",
+            "查看 HiKorea 最新积分制标准（年薪、韩语、推荐加分等）",
+            "确认所属企业是否具备推荐资格"
+          ]
+        }
+      }
+    },
+    "ja": {
+      "disclaimer": "以下のルートは一般的な案内です。在留資格・所得・TOPIK・業種別クォータ等の詳細要件は時期により変わるため、必ず HiKorea および管轄自治体の最新公告をご確認ください。",
+      "routes": {
+        "d2": {
+          "stage": "第1段階 · 在学中",
+          "title": "留学（卒業前の就職準備）",
+          "summary": "正規学位課程の在学中から、卒業後の就職・定住ルートを事前に設計する段階です。",
+          "checks": [
+            "卒業予定時期に合わせ、希望職種と関連ビザ（E-7 / F-2-R / D-10）を確認",
+            "TOPIK 級数および社会統合プログラム（KIIP）の事前履修を検討",
+            "アルバイト（時間制就業）時は出入国許可の要否を必ず確認（HiKorea 基準）"
+          ]
+        },
+        "d10": {
+          "stage": "第2段階 · 求職準備",
+          "title": "求職ビザ（卒業後の求職期間）",
+          "summary": "学位取得後すぐに E-7 等の就労ビザへ切り替えられない場合、求職やインターンシップを行う在留段階です。",
+          "checks": [
+            "点数制等の申請要件および求職活動計画書を準備（HiKorea 最新マニュアル確認）",
+            "インターンシップ実施時は給与・期間・届出義務を確認",
+            "専攻・経験に合う E-7 または地域特化型（F-2-R）の求人を探索"
+          ]
+        },
+        "e7": {
+          "stage": "第3段階 · 専門就職",
+          "title": "特定活動（専門人材就業）",
+          "summary": "法務部指定の職種コードに該当する企業と雇用契約を結んで切り替える代表的な就労ビザです。",
+          "checks": [
+            "専攻・資格・経歴が応募職種の E-7 許可職種コードに一致するか確認",
+            "企業の韓国人雇用比率・売上等の招請要件充足可否を人事担当者と確認",
+            "賃金基準および労働契約書の必須条項を確認（最新法務部告示基準）"
+          ]
+        },
+        "f2r": {
+          "stage": "第3段階 · 地域定住",
+          "title": "地域特化型ビザ（人口減少地域）",
+          "summary": "人口減少地域の自治体推薦を受け、当該地域内で就職・定住を続ける長期在留ルートです。",
+          "checks": [
+            "管轄自治体（市・郡）の最新推薦公告、割当枠、申請期間を確認",
+            "学歴・韓国語（TOPIK/KIIP）・所得・居住義務条件の充足を確認",
+            "家族帯同および長期居住条件を確認（自治体ごとに細則が異なる）"
+          ]
+        },
+        "e74": {
+          "stage": "第3段階 · 熟練転換",
+          "title": "熟練機能人材（長期勤続・経歴転換）",
+          "summary": "一定期間の在留・勤務経歴、韓国語能力、所得等を積み上げて熟練機能人材へ転換するルートです。",
+          "checks": [
+            "転換可能な既存ビザ（E-9 等）と最低勤続期間を確認",
+            "年収・韓国語・推薦加点等の最新点数制基準を確認（HiKorea 最新公告）",
+            "所属企業による推薦可否を確認"
+          ]
+        }
+      }
+    },
+    "uz": {
+      "disclaimer": "Quyidagi yo‘nalishlar umumiy ma’lumot uchun berilgan. Viza, daromad, TOPIK va kvota shartlari o‘zgarib turadi — albatta HiKorea va mahalliy hokimliklarning eng so‘nggi rasmiy e’lonlarini tekshiring.",
+      "routes": {
+        "d2": {
+          "stage": "1-bosqich · O‘qish davri",
+          "title": "Talaba vizasi (Bitirishdan oldingi tayyorgarlik)",
+          "summary": "Asosiy daraja dasturida o‘qiyotgan vaqtda bitirgandan keyingi ish va yashash yo‘lini rejalashtirish bosqichi.",
+          "checks": [
+            "Bitirish vaqtiga qarab soha va bog‘liq vizalarni (E-7 / F-2-R / D-10) tekshiring",
+            "TOPIK darajasi va KIIP dasturini oldindan tayyorlashni ko‘rib chiqing",
+            "Qisman ishlashdan (arbeyt) oldin ruxsat olish talabini HiKorea orqali tekshiring"
+          ]
+        },
+        "d10": {
+          "stage": "2-bosqich · Ish qidirish",
+          "title": "Ish qidirish vizasi (Bitirgandan so‘ng)",
+          "summary": "Bitirgandan keyin darhol E-7 kabi ish vizasiga o‘tolmaganda ish qidirish va amaliyot o‘tash bosqichi.",
+          "checks": [
+            "Ball tizimi talablari va ish qidirish rejasini tayyorlang (HiKorea so‘nggi qo‘llanmasi)",
+            "Amaliyot o‘tashda maosh, muddat va xabar berish majburiyatlarini tekshiring",
+            "Mutaxassislik va tajribaga mos E-7 yoki F-2-R e’lonlarini qidiring"
+          ]
+        },
+        "e7": {
+          "stage": "3-bosqich · Mutaxassis ishi",
+          "title": "Maxsus faoliyat (Mutaxassis bandligi)",
+          "summary": "Adliya vazirligi belgilagan kasb kodidagi kompaniya bilan mehnat shartnomasi tuzib o‘tiladigan asosiy ish vizasi.",
+          "checks": [
+            "Diplom, sertifikat va tajribangiz ruxsat etilgan E-7 kodiga mos kelishini tekshiring",
+            "Kompaniyaning taklif shartlariga (mahalliy xodimlar ulushi, tushum) mosligini HR bilan aniqlang",
+            "Maosh standarti va mehnat shartnomasi bandlarini so‘nggi rasmiy talablarga ko‘ra tekshiring"
+          ]
+        },
+        "f2r": {
+          "stage": "3-bosqich · Hududiy yashash",
+          "title": "Hududga xos viza (Aholisi kamayayotgan hudud)",
+          "summary": "Mahalliy hokimlik tavsiyasi asosida tegishli hududda ishlash va uzoq muddat yashash yo‘li.",
+          "checks": [
+            "Hududiy hokimlikning (shahar/tuman) so‘nggi tavsiya e’loni, kvota va muddatini tekshiring",
+            "Ta’lim, koreys tili (TOPIK/KIIP), daromad va yashash majburiyati shartlarini tekshiring",
+            "Oila bilan yashash va uzoq muddatli shartlarni aniqlang (har bir hududda farq qiladi)"
+          ]
+        },
+        "e74": {
+          "stage": "3-bosqich · Malakali o‘tish",
+          "title": "Malakali ishchi (Uzoq muddatli o‘tish)",
+          "summary": "Ish tajribasi, koreys tili darajasi va daromadni to‘plab malakali ishchi vizasiga o‘tish yo‘li.",
+          "checks": [
+            "O‘tish mumkin bo‘lgan avvalgi viza (E-9 va b.) va minimal ish stajini tekshiring",
+            "Yillik daromad, koreys tili va tavsiya ballari bo‘yicha HiKorea so‘nggi mezonlarini ko‘ring",
+            "Hozirgi ish beruvchingiz tavsiya bera olishini aniqlang"
+          ]
+        }
+      }
+    },
+    "mn": {
+      "disclaimer": "Доорх замууд нь ерөнхий мэдээлэл юм. Виз, орлого, TOPIK, квот зэрэг нарийвчилсан шаардлага өөрчлөгдөх тул HiKorea болон орон нутгийн захиргааны хамгийн сүүлийн албан ёсны зарыг заавал шалгана уу.",
+      "routes": {
+        "d2": {
+          "stage": "1-р үе шат · Суралцах үе",
+          "title": "Оюутны виз (Төгсөхөөс өмнөх бэлтгэл)",
+          "summary": "Үндсэн зэргийн хөтөлбөрт суралцах хугацаандаа төгссөний дараах ажил, суурьших замаа төлөвлөх үе шат.",
+          "checks": [
+            "Төгсөх хугацаандаа тохируулан хүсэж буй чиглэл ба холбогдох визээ (E-7 / F-2-R / D-10) шалгах",
+            "TOPIK түвшин болон Нийгмийн нэгтгэл хөтөлбөрт (KIIP) урьдчилан бэлтгэх",
+            "Цагийн ажил хийхдээ зөвшөөрөл шаардлагатай эсэхийг HiKorea журмаар заавал шалгах"
+          ]
+        },
+        "d10": {
+          "stage": "2-р үе шат · Ажил хайх",
+          "title": "Ажил хайх виз (Төгссөний дараах үе)",
+          "summary": "Төгсөөд шууд E-7 зэрэг ажлын виз рүү шилжиж чадаагүй үед ажил хайх, дадлага хийх үе шат.",
+          "checks": [
+            "Онооны систем зэрэг шаардлага болон ажил хайх төлөвлөгөө бэлтгэх (HiKorea сүүлийн гарын авлага)",
+            "Дадлага хийх үед цалин, хугацаа, бүртгүүлэх үүргээ шалгах",
+            "Мэргэжил, туршлагадаа нийцэх E-7 эсвэл бүс нутгийн (F-2-R) зар хайх"
+          ]
+        },
+        "e7": {
+          "stage": "3-р үе шат · Мэргэжлийн ажил",
+          "title": "Тусгай үйл ажиллагаа (Мэргэжилтний ажил)",
+          "summary": "Хууль зүйн яамнаас заасан мэргэжлийн кодод багтах компанитай хөдөлмөрийн гэрээ байгуулж шилжих үндсэн ажлын виз.",
+          "checks": [
+            "Мэргэжил, гэрчилгээ, туршлага нь зөвшөөрөгдсөн E-7 кодтой тохирч байгаа эсэхийг шалгах",
+            "Компанийн дотоод ажилтны харьцаа, орлого зэрэг урих нөхцөлийг хүний нөөцтэй тодруулах",
+            "Цалингийн стандарт болон гэрээний заавал тусгах заалтыг сүүлийн албан ёсны мэдэгдлээр шалгах"
+          ]
+        },
+        "f2r": {
+          "stage": "3-р үе шат · Бүс нутагт суурьших",
+          "title": "Бүс нутгийн тусгай виз (Хүн ам цөөрч буй бүс)",
+          "summary": "Орон нутгийн захиргааны тодорхойлолтоор тухайн бүсэд ажиллаж, удаан хугацаагаар суурьших зам.",
+          "checks": [
+            "Харьяа хот/дүүргийн сүүлийн тодорхойлолтын зар, квот, хугацааг шалгах",
+            "Боловсрол, солонгос хэл (TOPIK/KIIP), орлого болон оршин суух үүргийн шаардлагыг шалгах",
+            "Гэр бүлээ дагуулах болон удаан хугацааны нөхцөлийг тодруулах (орон нутаг бүрт ялгаатай)"
+          ]
+        },
+        "e74": {
+          "stage": "3-р үе шат · Мэргэшсэн шилжилт",
+          "title": "Мэргэшсэн ажиллах хүч (Удаан ажилласан шилжилт)",
+          "summary": "Ажилласан туршлага, солонгос хэлний мэдлэг, орлогоо бүрдүүлж мэргэшсэн ажиллах хүчний виз рүү шилжих зам.",
+          "checks": [
+            "Шилжих боломжтой өмнөх виз (E-9 гэх мэт) болон хамгийн бага ажилласан хугацааг шалгах",
+            "Жилийн цалин, солонгос хэл, тодорхойлолтын оноо зэрэг HiKorea сүүлийн шалгуурыг харах",
+            "Одоогийн ажил олгогч тодорхойлолт гаргаж чадах эсэхийг баталгаажуулах"
+          ]
+        }
+      }
+    }
+  }
+}

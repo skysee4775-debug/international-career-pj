@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "updated": "2026-12-22",
+  "sites": [
+    { "id": "work24", "name": "고용24 (Work24)", "desc": "정부 공공 채용정보 및 외국인 구인구직 연계", "url": "https://www.work24.go.kr/" },
+    { "id": "hikorea", "name": "HiKorea", "desc": "법무부 출입국·체류자격·비자 민원 공식 포털", "url": "https://www.hikorea.go.kr/" },
+    { "id": "jobkorea", "name": "잡코리아", "desc": "국내 주요 채용포털 (외국인·E-7 키워드 검색)", "url": "https://www.jobkorea.co.kr/Search/?tabType=recruit&stext=%EC%99%B8%EA%B5%AD%EC%9D%B8" },
+    { "id": "saramin", "name": "사람인", "desc": "국내 주요 채용포털 (외국인·비자지원 검색)", "url": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EC%99%B8%EA%B5%AD%EC%9D%B8" },
+    { "id": "incruit", "name": "인크루트", "desc": "중견·중소·제조 포함 외국인 채용 검색", "url": "https://search.incruit.com/list/search.asp?col=job&kw=%EC%99%B8%EA%B5%AD%EC%9D%B8" }
+  ],
+  "checklist": [
+    {
+      "id": "docs",
+      "group": "서류 · 이력서·자소서",
+      "items": [
+        "현재 체류자격(비자), 졸업(예정)일, TOPIK 급수, 운전면허 보유 여부를 이력서 상단에 정확히 표기",
+        "한국어로 된 실제 수행 프로젝트·아르바이트·현장실습 경험을 구체적 행동·결과 중심으로 3~4줄 정리",
+        "기업이 하는 일·지역(기숙사/통근 여부)을 확인한 뒤 지원 동기 작성"
+      ]
+    },
+    {
+      "id": "interview",
+      "group": "면접 준비",
+      "items": [
+        "1분 자기소개(이름·국적·전공·강점·지원 이유)를 자연스러운 한국어로 소리 내어 연습",
+        "근무 가능 시작일, 비자 전환 필요 여부, 교대근무/지방 근무 가능 여부를 미리 정리",
+        "질문이 잘 들리지 않을 때 정중하게 다시 여쭤보는 표현 준비"
+      ]
+    },
+    {
+      "id": "contract",
+      "group": "근로계약 · 정주 체크",
+      "items": [
+        "근로계약서 작성 시 임금(월급/시급·수당 포함 여부), 근무시간, 휴일, 수습 기간, 기숙사비 공제 여부 확인",
+        "4대보험 가입 및 급여 통장 이체 여부 확인",
+        "출입국·비자 신고 기한(취업·근무처 변경 등)을 놓치지 않도록 HiKorea 안내 확인"
+      ]
+    }
+  ],
+  "i18n": {
+    "en": {
+      "sites": {
+        "work24": { "name": "Work24 (Gov)", "desc": "Official public job listings and foreigner employment links" },
+        "hikorea": { "name": "HiKorea", "desc": "Official Ministry of Justice portal for visas & immigration" },
+        "jobkorea": { "name": "JobKorea", "desc": "Major Korean job portal (foreigner / E-7 search)" },
+        "saramin": { "name": "Saramin", "desc": "Major Korean job portal (foreigner / visa support search)" },
+        "incruit": { "name": "Incruit", "desc": "Korean job portal covering mid-sized & manufacturing roles" }
+      },
+      "checklist": {
+        "docs": {
+          "group": "Documents · Resume & Cover Letter",
+          "items": [
+            "Clearly list your current visa, (expected) graduation date, TOPIK level, and driver’s license at the top of your resume",
+            "Summarize real projects, part-time work, or internships in Korean in 3–4 lines focusing on actions and results",
+            "Research the company’s business and location (dormitory/commute) before writing your motivation"
+          ]
+        },
+        "interview": {
+          "group": "Interview Preparation",
+          "items": [
+            "Practice a 1-minute self-introduction (name, nationality, major, strengths, motivation) aloud in Korean",
+            "Prepare clear answers on earliest start date, visa transition needs, and shift/regional relocation flexibility",
+            "Prepare polite Korean phrases to ask the interviewer to repeat a question if unclear"
+          ]
+        },
+        "contract": {
+          "group": "Employment Contract & Settlement",
+          "items": [
+            "Verify pay (monthly/hourly, allowances), working hours, holidays, probation, and dormitory deductions before signing",
+            "Confirm enrollment in the 4 major social insurances and bank-transfer payroll",
+            "Check HiKorea deadlines for immigration reporting (employment start, workplace change, etc.)"
+          ]
+        }
+      }
+    },
+    "vi": {
+      "sites": {
+        "work24": { "name": "Work24 (Chính phủ)", "desc": "Thông tin tuyển dụng công và kết nối việc làm cho người nước ngoài" },
+        "hikorea": { "name": "HiKorea", "desc": "Cổng thông tin chính thức về visa & xuất nhập cảnh (Bộ Tư pháp)" },
+        "jobkorea": { "name": "JobKorea", "desc": "Cổng tuyển dụng lớn tại Hàn (tìm kiếm 외국인·E-7)" },
+        "saramin": { "name": "Saramin", "desc": "Cổng tuyển dụng lớn tại Hàn (tìm kiếm hỗ trợ visa)" },
+        "incruit": { "name": "Incruit", "desc": "Tuyển dụng doanh nghiệp vừa, nhỏ và sản xuất" }
+      },
+      "checklist": {
+        "docs": {
+          "group": "Hồ sơ · CV & Thư xin việc",
+          "items": [
+            "Ghi rõ visa hiện tại, ngày (dự kiến) tốt nghiệp, TOPIK và bằng lái xe ở đầu CV",
+            "Tóm tắt dự án, việc làm thêm hoặc thực tập bằng tiếng Hàn trong 3–4 dòng theo hành động và kết quả",
+            "Tìm hiểu ngành nghề và địa điểm công ty (ký túc xá/xe đưa đón) trước khi viết lý do ứng tuyển"
+          ]
+        },
+        "interview": {
+          "group": "Chuẩn bị phỏng vấn",
+          "items": [
+            "Luyện nói to phần tự giới thiệu 1 phút (tên, quốc tịch, chuyên ngành, điểm mạnh, lý do) bằng tiếng Hàn",
+            "Chuẩn bị trước ngày có thể bắt đầu, nhu cầu đổi visa, khả năng làm ca/đi tỉnh",
+            "Chuẩn bị câu nói lịch sự khi nghe chưa rõ câu hỏi để xin hỏi lại"
+          ]
+        },
+        "contract": {
+          "group": "Hợp đồng lao động & Định cư",
+          "items": [
+            "Kiểm tra lương (tháng/giờ, phụ cấp), giờ làm, ngày nghỉ, thử việc và khấu trừ ký túc xá",
+            "Xác nhận tham gia 4 loại bảo hiểm bắt buộc và trả lương qua tài khoản ngân hàng",
+            "Kiểm tra hạn khai báo xuất nhập cảnh (nhận việc, đổi nơi làm) trên HiKorea"
+          ]
+        }
+      }
+    },
+    "zh": {
+      "sites": {
+        "work24": { "name": "雇佣24 (Work24)", "desc": "政府公共招聘信息及外国人求职对接" },
+        "hikorea": { "name": "HiKorea", "desc": "法务部出入境·居留资格·签证官方门户" },
+        "jobkorea": { "name": "JobKorea", "desc": "韩国主要招聘平台（外国人·E-7 关键词）" },
+        "saramin": { "name": "Saramin", "desc": "韩国主要招聘平台（外国人·签证支持搜索）" },
+        "incruit": { "name": "Incruit", "desc": "含中坚·中小·制造企业的外国人招聘" }
+      },
+      "checklist": {
+        "docs": {
+          "group": "材料 · 简历与自荐书",
+          "items": [
+            "在简历顶部准确写明当前签证、毕业（预计）时间、TOPIK 等级及驾照情况",
+            "用韩语按行动与结果 3–4 行整理实际项目、兼职或实习经历",
+            "确认企业主营业务与地区（宿舍/班车）后再撰写求职动机"
+          ]
+        },
+        "interview": {
+          "group": "面试准备",
+          "items": [
+            "用自然的韩语大声练习 1 分钟自我介绍（姓名·国籍·专业·优势·应聘理由）",
+            "提前理清最早入职日期、是否需要转签证及倒班/异地工作意愿",
+            "准备未听清问题时礼貌请对方复述的韩语表达"
+          ]
+        },
+        "contract": {
+          "group": "劳动合同与定居核对",
+          "items": [
+            "签约时核对薪资（月薪/时薪·津贴）、工时、休假、试用期及宿舍费扣除情况",
+            "确认是否缴纳四大保险及是否通过银行账户发放工资",
+            "查看 HiKorea 指引，避免错过入职或变更工作地等申报期限"
+          ]
+        }
+      }
+    },
+    "ja": {
+      "sites": {
+        "work24": { "name": "雇用24 (Work24)", "desc": "政府公共求人および外国人求人連携" },
+        "hikorea": { "name": "HiKorea", "desc": "法務部 出入国・在留資格・ビザ公式ポータル" },
+        "jobkorea": { "name": "JobKorea", "desc": "韓国主要求人ポータル（外国人・E-7 検索）" },
+        "saramin": { "name": "Saramin", "desc": "韓国主要求人ポータル（外国人・ビザ支援検索）" },
+        "incruit": { "name": "Incruit", "desc": "中堅・中小・製造を含む外国人採用検索" }
+      },
+      "checklist": {
+        "docs": {
+          "group": "書類 · 履歴書・自己PR",
+          "items": [
+            "現在のビザ、卒業（予定）日、TOPIK 級数、運転免許の有無を履歴書上部に正確に記載",
+            "プロジェクト・アルバイト・実習経験を韓国語で行動と結果中心に 3〜4 行で整理",
+            "事業内容と勤務地（寮・送迎バスの有無）を確認してから志望動機を作成"
+          ]
+        },
+        "interview": {
+          "group": "面接準備",
+          "items": [
+            "1分自己紹介（氏名・国籍・専攻・強み・志望理由）を自然な韓国語で声に出して練習",
+            "勤務開始可能日、ビザ切替の要否、交代勤務・地方勤務の可否を事前に整理",
+            "質問が聞き取れなかったときに丁寧に聞き返す表現を準備"
+          ]
+        },
+        "contract": {
+          "group": "労働契約・定住チェック",
+          "items": [
+            "賃金（月給/時給・手当）、勤務時間、休日、試用期間、寮費控除の有無を契約書で確認",
+            "4大保険の加入および銀行口座振込を確認",
+            "就職・勤務先変更などの出入国届出期限を HiKorea で確認"
+          ]
+        }
+      }
+    },
+    "uz": {
+      "sites": {
+        "work24": { "name": "Work24 (Davlat)", "desc": "Rasmiy davlat ish e’lonlari va chet elliklar uchun bandlik" },
+        "hikorea": { "name": "HiKorea", "desc": "Adliya vazirligining viza va migratsiya rasmiy portali" },
+        "jobkorea": { "name": "JobKorea", "desc": "Koreyadagi yirik ish portali (외국인·E-7)" },
+        "saramin": { "name": "Saramin", "desc": "Koreyadagi yirik ish portali (viza ko‘magi qidiruvi)" },
+        "incruit": { "name": "Incruit", "desc": "O‘rta, kichik va ishlab chiqarish sohasidagi e’lonlar" }
+      },
+      "checklist": {
+        "docs": {
+          "group": "Hujjatlar · Rezyume va xat",
+          "items": [
+            "Rezyume yuqorisida joriy viza, bitirish sanasi, TOPIK darajasi va haydovchilik guvohnomasini aniq yozing",
+            "Loyiha, yarim kunlik ish yoki amaliyot tajribasini koreys tilida 3–4 qatorda natijasi bilan yozing",
+            "Topshirish sababini yozishdan oldin kompaniya faoliyati va hududini (yotoqxona/avtobus) tekshiring"
+          ]
+        },
+        "interview": {
+          "group": "Suhbatga tayyorgarlik",
+          "items": [
+            "1 daqiqalik tanishtiruvni (ism, davlat, yo‘nalish, kuchli tomonlar) koreys tilida ovoz chiqarib mashq qiling",
+            "Ish boshlash sanasi, viza almashtirish zarurati, smena/hududiy ishlash imkoniyatini aniqlashtirib oling",
+            "Savol tushunarsiz bo‘lsa, odob bilan qayta so‘rash iboralarini tayyorlang"
+          ]
+        },
+        "contract": {
+          "group": "Mehnat shartnomasi va yashash",
+          "items": [
+            "Maosh (oylik/soatbay, ustamalar), ish vaqti, dam olish, sinov muddati va yotoqxona chegirmalarini tekshiring",
+            "4 ta asosiy sug‘urta va maosh bank kartasiga o‘tkazilishini tasdiqlang",
+            "Ishga kirish yoki ish joyini o‘zgartirish haqida xabar berish muddatini HiKorea’dan tekshiring"
+          ]
+        }
+      }
+    },
+    "mn": {
+      "sites": {
+        "work24": { "name": "Work24 (Төрийн)", "desc": "Төрийн албан ёсны ажлын зар, гадаад ажилчдын холбоос" },
+        "hikorea": { "name": "HiKorea", "desc": "Хууль зүйн яамны виз, цагаачлалын албан ёсны портал" },
+        "jobkorea": { "name": "JobKorea", "desc": "Солонгосын томоохон ажлын портал (외국인·E-7)" },
+        "saramin": { "name": "Saramin", "desc": "Солонгосын томоохон ажлын портал (виз дэмжих зар)" },
+        "incruit": { "name": "Incruit", "desc": "Дунд, жижиг болон үйлдвэрлэлийн салбарын зарууд" }
+      },
+      "checklist": {
+        "docs": {
+          "group": "Баримт бичиг · Анкет",
+          "items": [
+            "Одоогийн виз, төгсөх огноо, TOPIK түвшин, жолооны үнэмлэхээ анкетын эхэнд тодорхой бичих",
+            "Төсөл, цагийн ажил, дадлагын туршлагаа солонгос хэлээр үйлдэл, үр дүнд тулгуурлан 3–4 мөр бичих",
+            "Өргөдөл гаргах шалтгаанаа бичихийн өмнө компанийн үйл ажиллагаа, байршлыг (дотуур байр/автобус) шалгах"
+          ]
+        },
+        "interview": {
+          "group": "Ярилцлагын бэлтгэл",
+          "items": [
+            "1 минутын танилцуулгаа (нэр, улс, мэргэжил, давуу тал, шалтгаан) солонгос хэлээр чангаар давтах",
+            "Ажил эхлэх боломжтой өдөр, виз солих хэрэгцээ, ээлжийн/орон нутгийн ажлын боломжоо цэгцлэх",
+            "Асуулт сайн сонсогдоогүй үед эелдгээр дахин асуух хэллэг бэлтгэх"
+          ]
+        },
+        "contract": {
+          "group": "Хөдөлмөрийн гэрээ, суурьших",
+          "items": [
+            "Цалин (сарын/цагийн, нэмэгдэл), ажлын цаг, амралт, туршилтын хугацаа, байрны суутгалыг гэрээнээс шалгах",
+            "4 төрлийн даатгалд хамрагдах болон цалин банкны дансаар шилжихийг баталгаажуулах",
+            "Ажилд орох, ажлын газар солих зэрэг бүртгэлийн хугацааг HiKorea-аас шалгах"
+          ]
+        }
+      }
+    }
+  }
+}
