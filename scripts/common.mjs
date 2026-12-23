@@ -174,34 +174,128 @@ export function parseArea(region) {
 
 // ---------- 유학생 전용 신규 파서 ----------
 
-/** Extracts visa & foreigner-eligibility tags from posting text. */
+/** Removes nav/header/footer/script/style boilerplate and portal footer tails before text extraction. */
+export function stripBoilerplateHtml(html) {
+  let s = String(html || '')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<header[\s\S]*?<\/header>/gi, ' ')
+    .replace(/<nav[\s\S]*?<\/nav>/gi, ' ')
+    .replace(/<footer[\s\S]*?<\/footer>/gi, ' ');
+  const cutIdx = s.search(/패밀리\s*사이트|family\s*site/i);
+  if (cutIdx > 200) s = s.slice(0, cutIdx);
+  return s
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Extracts street address near 근무지역/근무지 labels in posting body text. */
+export function extractAddressFromText(text) {
+  const s = String(text || '').replace(/\s+/g, ' ');
+  const m = s.match(/근무(?:지역|지)\s*[:：]?\s*((?:서울|경기|인천|충남|충북|충청남?도?|충청북?도?|대전|세종|부산|울산|경남|경북|경상남?도?|경상북?도?|대구|광주|전남|전북|전라남?도?|전라북?도?|강원|제주)[^\nㆍ·|]{4,55}?(?:\d+(?:-\d+)?(?:\s*번길\s*\d+)?|\d+층|\d+호))/);
+  if (!m) return '';
+  return m[1].replace(/\s*급여.*$/,'').replace(/\s*고용형태.*$/,'').trim().slice(0, 70);
+}
+
+/** Extracts visa & foreigner-eligibility tags ONLY when explicitly mentioned in text. */
 export function extractVisaTags(text) {
   const s = String(text || '');
   const tags = [];
   const push = (t) => { if (!tags.includes(t)) tags.push(t); };
   if (/\bE-?7-?4\b/i.test(s)) push('E-7-4');
-  if (/(?<![0-9])E-?7(?!-?4)\b/i.test(s) || /특정활동/.test(s)) push('E-7');
+  if (/(?<![A-Za-z0-9])E-?7(?!-?4)\b/i.test(s) || /특정활동/.test(s)) push('E-7');
   if (/\bF-?2-?R\b/i.test(s) || /지역특화형/.test(s)) push('F-2-R');
   if (/\bD-?10\b/i.test(s) || /구직\s*비자/.test(s)) push('D-10');
-  if (/(?<![A-Z0-9])F-?2(?!-?R)\b/i.test(s)) push('F-2');
-  if (/\bF-?4\b/i.test(s)) push('F-4');
-  if (/\bF-?5\b/i.test(s)) push('F-5');
-  if (/\bF-?6\b/i.test(s)) push('F-6');
+  if (/(?<![A-Za-z0-9])F-?2(?!-?R)\b/i.test(s)) push('F-2');
+  if (/(?<![A-Za-z0-9])F-?4\b/i.test(s)) push('F-4');
+  if (/(?<![A-Za-z0-9])F-?5\b/i.test(s)) push('F-5');
+  if (/(?<![A-Za-z0-9])F-?6\b/i.test(s)) push('F-6');
   if (/비자\s*(?:지원|발급|전환|스폰|갱신|가능)/.test(s)) push('비자 지원');
-  if (/외국인\s*(?:가능|우대|채용|모집|전용|환영)|유학생\s*(?:가능|우대|채용|모집)/.test(s)) push('외국인 가능');
+  if (/외국인\s*(?:가능|우대|채용|모집|전용|환영|근로자\s*채용)|유학생\s*(?:가능|우대|채용|모집)/.test(s)) push('외국인 가능');
   return tags;
 }
 
-/** Extracts stated Korean/TOPIK language requirements from posting text. */
+const STRICT_INTL_RE = /외국인|유학생|E-?7|E-?7-?4|F-?2-?R|D-?10|비자\s*(?:지원|발급|전환|가능|스폰|갱신)|TOPIK|토픽|KIIP|사회통합프로그램|다문화/i;
+
+/** Returns explicit evidence summary explaining why a posting was included as foreigner-friendly, or null. */
+export function extractIntlEvidence(title, bodyText = '') {
+  const t = String(title || '');
+  const b = String(bodyText || '');
+  const reasons = [];
+  const tMatch = t.match(STRICT_INTL_RE);
+  if (tMatch) reasons.push(`제목: "${tMatch[0].trim()}"`);
+  const bMatch = b.match(STRICT_INTL_RE);
+  if (bMatch && (!tMatch || bMatch[0].trim().toLowerCase() !== tMatch[0].trim().toLowerCase())) {
+    reasons.push(`본문: "${bMatch[0].trim()}"`);
+  }
+  const visaTags = extractVisaTags(`${t} ${b}`);
+  if (!reasons.length && !visaTags.length) return null;
+  if (!visaTags.length) {
+    return {
+      tags: ['외국인 관련(원문확인)'],
+      basis: reasons.join(' · ') || '원문 확인 필요',
+    };
+  }
+  const basisParts = [...reasons];
+  if (visaTags.length) basisParts.push(`비자/표기: ${visaTags.join(', ')}`);
+  return { tags: visaTags, basis: basisParts.join(' · ') };
+}
+
+/** Extracts stated Korean/TOPIK/KIIP language requirements from posting text (strict, separated from foreign languages). */
 export function extractKoreanReq(text) {
   const s = String(text || '');
   if (/TOPIK\s*[56]\s*급|토픽\s*[56]\s*급/i.test(s)) return 'TOPIK 5급↑';
   if (/TOPIK\s*4\s*급|토픽\s*4\s*급/i.test(s)) return 'TOPIK 4급↑';
   if (/TOPIK\s*3\s*급|토픽\s*3\s*급/i.test(s)) return 'TOPIK 3급↑';
   if (/TOPIK\s*[12]\s*급|토픽\s*[12]\s*급/i.test(s)) return 'TOPIK 1~2급↑';
-  if (/한국어\s*(?:가능|능통|소통|원활|필수|우수|중급|상급)/.test(s)) return '한국어 가능';
-  if (/외국어\s*(?:가능|능통|우대)|영어\s*(?:가능|능통|우대)|중국어\s*(?:가능|우대)|베트남어\s*(?:가능|우대)/.test(s)) return '외국어 우대';
+  if (/TOPIK|토픽/i.test(s)) return 'TOPIK(급수 원문확인)';
+  if (/KIIP|사회통합프로그램/i.test(s)) return 'KIIP(사회통합)';
+  if (/한국어\s*(?:가능|능통|소통|원활|필수|우수|중급|상급|기본|회화)/.test(s)) return '한국어 가능';
   return '미기재';
+}
+
+/** Extracts all explicitly stated language / exam requirements (TOPIK, KIIP, TOEIC, JLPT, HSK, specific languages). */
+export function extractLangTags(text) {
+  const s = String(text || '');
+  const out = [];
+  const push = (t) => { if (!out.includes(t)) out.push(t); };
+  const kor = extractKoreanReq(s);
+  if (kor !== '미기재') push(kor);
+
+  const toeicM = s.match(/TOEIC\s*(\d{3})\s*(?:점|\+|이상)?/i);
+  if (toeicM) push(`TOEIC ${toeicM[1]}↑`);
+  else if (/\bTOEIC\b|토익/i.test(s)) push('TOEIC');
+
+  if (/\bOPIc\b|오픽/i.test(s)) push('OPIc');
+  if (/\bTOEFL\b|토플/i.test(s)) push('TOEFL');
+  if (/\bIELTS\b|아이엘츠/i.test(s)) push('IELTS');
+
+  const jlptM = s.match(/JLPT\s*N([1-5])/i);
+  if (jlptM) push(`JLPT N${jlptM[1]}`);
+  else if (/\bJLPT\b/i.test(s)) push('JLPT');
+
+  const hskM = s.match(/HSK\s*([1-6])\s*급/i);
+  if (hskM) push(`HSK ${hskM[1]}급`);
+  else if (/\bHSK\b/i.test(s)) push('HSK');
+
+  const langs = [
+    ['영어', /영어\s*(?:가능|능통|우대|필수|회화|비즈니스|우수|원어민|상급|중급)|영문/],
+    ['중국어', /중국어\s*(?:가능|능통|우대|필수|회화|우수|원어민|상급|중급)|중문/],
+    ['일본어', /일본어\s*(?:가능|능통|우대|필수|회화|우수|원어민|상급|중급)|일어\s*(?:가능|능통|우대|필수)/],
+    ['베트남어', /베트남어\s*(?:가능|능통|우대|필수|회화)/],
+    ['러시아어', /러시아어\s*(?:가능|능통|우대|필수|회화)/],
+    ['우즈베크어', /우즈베크?어\s*(?:가능|능통|우대|필수|회화)/],
+    ['몽골어', /몽골어\s*(?:가능|능통|우대|필수|회화)/],
+    ['태국어', /태국어\s*(?:가능|능통|우대|필수|회화)/],
+    ['인도네시아어', /인도네시아어\s*(?:가능|능통|우대|필수|회화)/],
+    ['스페인어', /스페인어\s*(?:가능|능통|우대|필수|회화)/],
+    ['아랍어', /아랍어\s*(?:가능|능통|우대|필수|회화)/],
+  ];
+  for (const [label, re] of langs) if (re.test(s)) push(label);
+  if (!out.length && /외국어\s*(?:가능|능통|우대|필수)|어학\s*(?:우수|가능|우대|계열)/.test(s)) push('외국어 우대');
+  return out;
 }
 
 /** Extracts settlement-friendly welfare perks from posting text. */

@@ -501,12 +501,11 @@
 
   <div class="dlg-section">
     <strong data-i18n="dlgMapTitle">위치 · 지도 확인</strong>
-    <div id="jdlg-map-note" class="note"></div>
-    <div id="jdlg-map-canvas" class="map-canvas" hidden></div>
+    <div id="jdlg-map-note" class="note" data-i18n="mapEmbedNote">구글 지도로 근무지 위치를 표시합니다. 정확한 위치는 원문 공고 주소를 확인하세요.</div>
+    <iframe id="jdlg-gmap-frame" class="map-frame" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <a class="btn" id="jdlg-gmap-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="openGoogleMap">Google 지도에서 열기 ↗</a>
       <button type="button" class="sbtn" id="jdlg-copy" data-i18n="copyQuery">검색어·지역 복사</button>
-      <a class="sbtn" id="jdlg-kakao" href="#" target="_blank" rel="noopener noreferrer" data-i18n="openKakaoMap">카카오맵 검색 ↗</a>
-      <a class="sbtn" id="jdlg-naver" href="#" target="_blank" rel="noopener noreferrer" data-i18n="openNaverMap">네이버지도 검색 ↗</a>
     </div>
     <div id="jdlg-toast" class="toast" role="status" aria-live="polite" hidden></div>
   </div>

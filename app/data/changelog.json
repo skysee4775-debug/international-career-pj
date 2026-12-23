@@ -2,6 +2,19 @@
   "latest_major": "2026.12.23",
   "entries": [
     {
+      "version": "2026.12.23-feedback",
+      "date": "2026-12-23",
+      "kind": "minor",
+      "title": "구글맵 임베드 전환 · 외국인 채용 근거 검증 · 어학/TOPIK 기준 표기 강화",
+      "summary": "사용자 피드백을 반영해 지도를 API 키 없이 즉시 열리는 Google Maps로 교체하고, 외국인 가능 여부 오탐을 제거해 원문 근거(intl_basis)와 어학/TOPIK 기준(lang_reqs)을 투명하게 표시했습니다.",
+      "items": [
+        "공고 상세 모달 지도를 Google Maps iframe 임베드 + Google 지도 열기 링크로 전환 (고용24 근무지 도로명 주소 추출 반영)",
+        "수집기에서 일반 '해외영업' 검색어 및 포털 푸터(패밀리사이트 등) 문구를 제외해 미근거 '외국인 가능' 거짓 양성 제거",
+        "모든 공고에 intl_basis(제목/본문 근거) 기록 및 상세 모달·칩 툴팁 노출, 불명확 시 '외국인 관련(원문확인)'으로 정직 표기",
+        "TOPIK·KIIP·TOEIC·OPIc·JLPT·HSK 및 외국어 우대 기준(lang_reqs)을 추출해 공고 카드에 명시(없으면 '어학: 미기재' 표시)"
+      ]
+    },
+    {
       "version": "2026.12.23-ui",
       "date": "2026-12-23",
       "kind": "minor",

@@ -1,8 +1,8 @@
 {
   "brief_date": "2026-12-23",
-  "brief_label": "2026-12-23 (2회차)",
+  "brief_label": "2026-12-23 (3회차)",
   "next_run": "2026-12-24 10:00",
-  "round": 2,
+  "round": 3,
   "sources": [
     "고용24",
     "잡코리아",
@@ -10,10 +10,10 @@
     "인크루트"
   ],
   "sources_checked": [
-    "고용24: 검색 7/7 성공, 상세 15건 확인, 채택 23건",
-    "잡코리아: 검색 8/8 성공, 상세 10건 확인, 채택 56건",
-    "사람인: 검색 7/7 성공, 사원수 12건 확인, 채택 29건",
-    "인크루트: 검색 5/5 성공, 사원수 6건 확인, 채택 16건"
+    "고용24: 검색 6/6 성공, 상세 30건 확인, 채택 10건",
+    "사람인: 검색 7/7 성공, 사원수 25건 확인, 채택 13건",
+    "인크루트: 검색 5/5 성공, 사원수 15건 확인, 채택 3건",
+    "잡코리아: 검색 8/8 성공, 상세 25건 확인, 채택 50건"
   ],
   "keywords": [
     "외국인",
@@ -28,58 +28,152 @@
   ],
   "items": [
     {
-      "id": "W24-K141212612220025",
-      "company": "케이드림외국인지원센터",
-      "title": "K드림외국인지원센터 직원 채용",
-      "region": "경상북도 구미시 구미대로",
-      "career": "신입",
-      "education": "대졸↑",
+      "id": "W24-233320",
+      "company": "농업회사법인(유)거상",
+      "title": "[일자리매칭플랫폼] 농업회사법인(유)거상 생산(떡생산)직원 채용 및 HACCP 품질관리(팀장급) 채용",
+      "region": "전북 부안군",
+      "career": "신입/경력1년",
+      "education": "학력무관",
       "employment": "정규직",
-      "pay": "월 232만원↑",
-      "deadline": "2027-01-05",
+      "pay": "회사내규에 따름",
+      "deadline": "2026-12-29",
       "note": "",
       "verified": true,
       "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K141212612220025&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
-      "emp_count": 12,
-      "area": "대구·경북",
-      "category": "mfg",
+      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=233320&infoTypeCd=KOS&infoTypeGroup=tb_workinfogubun",
+      "emp_count": 56,
+      "area": "호남",
+      "category": "quality",
       "visa_tags": [
-        "외국인 가능"
+        "외국인 관련(원문확인)"
       ],
+      "intl_basis": "본문: \"외국인\"",
       "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
+        "기숙사",
+        "식사 제공",
+        "주5일",
         "정규직"
       ],
-      "first_seen": "2026-12-22"
+      "first_seen": "2026-12-23"
     },
     {
-      "id": "W24-K140022612220027",
-      "company": "니드테크",
-      "title": "생산직 모집---외국인 비자 F2,F4,F6 (대환영)",
-      "region": "대구광역시 달서구 성서서로",
-      "career": "경력1년",
+      "id": "W24-234236",
+      "company": "(주)부산축산",
+      "title": "[일자리매칭플랫폼] 생산직 모집(신입 지원가능) - (주)부산축산",
+      "region": "부산",
+      "career": "신입/경력",
       "education": "학력무관",
-      "employment": "정규직(기간의 정함 없음)",
-      "pay": "연봉 3,000만원",
-      "deadline": "2027-01-06",
+      "employment": "정규직",
+      "pay": "시급 10,320원 이상",
+      "deadline": "2026-12-31",
       "note": "",
       "verified": true,
       "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K140022612220027&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
-      "emp_count": 30,
-      "area": "대구·경북",
+      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=234236&infoTypeCd=KOS&infoTypeGroup=tb_workinfogubun",
+      "emp_count": 59,
+      "area": "부산·울산·경남",
       "category": "mfg",
       "visa_tags": [
-        "F-2",
-        "F-4",
+        "E-7-4",
+        "F-2-R",
         "F-6"
       ],
+      "intl_basis": "본문: \"외국인\" · 비자/표기: E-7-4, F-2-R, F-6",
       "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "주5일",
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "W24-234250",
+      "company": "상명산업",
+      "title": "[일자리매칭플랫폼] 상명산업 자동차 부품 생산직 모집(주/야 2교대)",
+      "region": "충북",
+      "career": "신입/경력",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "회사내규에 따름",
+      "deadline": "2027-01-22",
+      "note": "",
+      "verified": true,
+      "source": "고용24",
+      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=234250&infoTypeCd=KOS&infoTypeGroup=tb_workinfogubun",
+      "emp_count": 32,
+      "address": "충북 진천군 덕산읍 신척산단4",
+      "area": "충북",
+      "category": "mech",
+      "visa_tags": [
+        "비자 지원",
+        "외국인 가능"
+      ],
+      "intl_basis": "본문: \"외국인\" · 비자/표기: 비자 지원, 외국인 가능",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "통근버스",
+        "식사 제공",
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "W24-55911984",
+      "company": "주식회사 러브코리아",
+      "title": "러브코리아 부산지역 외국인 대상 가이드 모집 (영/중/러시아)",
+      "region": "서울 강남구 등",
+      "career": "경력무관",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "일급 350000 원 ~ 350000 원",
+      "deadline": "2027-02-21",
+      "note": "",
+      "verified": true,
+      "source": "고용24",
+      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55911984&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+      "area": "서울",
+      "category": "it",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
         "정규직"
       ],
-      "first_seen": "2026-12-22"
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "W24-404647",
+      "company": "쑥쑥컴퍼니",
+      "title": "[헤트라스] 패키지 디자인 담당자",
+      "region": "서울 서초구",
+      "career": "경력",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "회사내규에 따름",
+      "deadline": "미기재",
+      "note": "",
+      "verified": true,
+      "source": "고용24",
+      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=404647&infoTypeCd=CWT&infoTypeGroup=tb_workinfogubun",
+      "area": "서울",
+      "category": "office",
+      "visa_tags": [
+        "E-7"
+      ],
+      "intl_basis": "본문: \"외국인\" · 비자/표기: E-7",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
     },
     {
       "id": "W24-K171252612220002",
@@ -98,38 +192,15 @@
       "area": "충북",
       "category": "office",
       "visa_tags": [
-        "외국인 가능"
+        "외국인 관련(원문확인)"
       ],
+      "intl_basis": "제목: \"외국인\"",
       "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
         "정규직"
       ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "W24-234362",
-      "company": "중정산업건설",
-      "title": "[일자리매칭플랫폼] CO2 용접사 사원 모집 / F6외국인 지원 가능",
-      "region": "충북 청주시 흥덕구 등",
-      "career": "경력1년",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "회사내규에 따름",
-      "deadline": "2026-12-31",
-      "note": "",
-      "verified": false,
-      "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=234362&infoTypeCd=KOS&infoTypeGroup=tb_workinfogubun",
-      "area": "충북",
-      "category": "mech",
-      "visa_tags": [
-        "F-6"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
+      "first_seen": "2026-12-23"
     },
     {
       "id": "W24-52127539",
@@ -148,13 +219,15 @@
       "area": "서울",
       "category": "mfg",
       "visa_tags": [
-        "외국인 가능"
+        "외국인 관련(원문확인)"
       ],
+      "intl_basis": "제목: \"외국인\"",
       "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
         "정규직"
       ],
-      "first_seen": "2026-12-22"
+      "first_seen": "2026-12-23"
     },
     {
       "id": "W24-55808476",
@@ -173,13 +246,15 @@
       "area": "부산·울산·경남",
       "category": "mfg",
       "visa_tags": [
-        "외국인 가능"
+        "외국인 관련(원문확인)"
       ],
+      "intl_basis": "제목: \"외국인\"",
       "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
         "정규직"
       ],
-      "first_seen": "2026-12-22"
+      "first_seen": "2026-12-23"
     },
     {
       "id": "W24-51924401",
@@ -200,11 +275,13 @@
       "visa_tags": [
         "D-10"
       ],
+      "intl_basis": "제목: \"D10\" · 비자/표기: D-10",
       "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
         "정규직"
       ],
-      "first_seen": "2026-12-22"
+      "first_seen": "2026-12-23"
     },
     {
       "id": "W24-K180322612210034",
@@ -226,411 +303,13 @@
         "F-4",
         "F-5"
       ],
+      "intl_basis": "비자/표기: F-4, F-5",
       "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
         "정규직"
       ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "W24-K130232612220058",
-      "company": "(주)오복전기",
-      "title": "(주)오복전기 국내영업 및 해외영업관리 사무원 모집",
-      "region": "부산광역시 강서구 녹산산단261로",
-      "career": "경력3년",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "연봉 3,000만원",
-      "deadline": "상시",
-      "note": "",
-      "verified": false,
-      "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K130232612220058&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
-      "area": "부산·울산·경남",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "W24-K180022612220015",
-      "company": "(주)진글라이더",
-      "title": "해외영업팀 정규직 채용",
-      "region": "경기도 용인시 처인구",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "연봉 3,180만원↑",
-      "deadline": "상시",
-      "note": "",
-      "verified": false,
-      "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K180022612220015&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
-      "area": "경기",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "W24-K150012612220007",
-      "company": "아베칼(AVECAL）",
-      "title": "해외영업 정규직 채용",
-      "region": "인천광역시 연수구 송도미래로",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "연봉 3,200만원↑",
-      "deadline": "2027-02-12",
-      "note": "",
-      "verified": false,
-      "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K150012612220007&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
-      "area": "인천",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "W24-K140172612220001",
-      "company": "주식회사 티웰 농업회사법인",
-      "title": "경영관리 및 해외영업 지원 담당자 채용",
-      "region": "경상북도 영천시 금호읍",
-      "career": "경력1년",
-      "education": "대졸↑",
-      "employment": "정규직",
-      "pay": "연봉 3,000만원",
-      "deadline": "상시",
-      "note": "",
-      "verified": false,
-      "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K140172612220001&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
-      "area": "대구·경북",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "W24-231765",
-      "company": "아이코디",
-      "title": "[일자리매칭플랫폼] 아이코디 콘택트렌즈 제조업 해외영업 직원 채용",
-      "region": "전남광주 북구",
-      "career": "신입/경력",
-      "education": "초대졸↑",
-      "employment": "정규직",
-      "pay": "회사내규에 따름",
-      "deadline": "2026-12-31",
-      "note": "",
-      "verified": false,
-      "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=231765&infoTypeCd=KOS&infoTypeGroup=tb_workinfogubun",
-      "area": "호남",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "W24-233083",
-      "company": "(주)더스킨스",
-      "title": "[일자리매칭플랫폼] 국내 / 해외 영업팀 (경력 3년)",
-      "region": "경기 수원시 권선구 등",
-      "career": "경력3년",
-      "education": "초대졸↑",
-      "employment": "정규직",
-      "pay": "회사내규에 따름",
-      "deadline": "2026-12-31",
-      "note": "",
-      "verified": false,
-      "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=233083&infoTypeCd=KOS&infoTypeGroup=tb_workinfogubun",
-      "area": "경기",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "W24-233806",
-      "company": "(주)제이티",
-      "title": "[일자리매칭플랫폼][해외영업2팀] (경력) 채용",
-      "region": "충남 등",
-      "career": "신입/경력3년",
-      "education": "초대졸↑",
-      "employment": "정규직",
-      "pay": "회사내규에 따름",
-      "deadline": "2026-12-31",
-      "note": "",
-      "verified": false,
-      "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=233806&infoTypeCd=KOS&infoTypeGroup=tb_workinfogubun",
-      "area": "충남·대전·세종",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "W24-233964",
-      "company": "(주)옵토웰",
-      "title": "[일자리매칭플랫폼] (주)옵토웰 해외영업원 채용공고",
-      "region": "전북 등",
-      "career": "신입/경력1년",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "회사내규에 따름",
-      "deadline": "2027-01-12",
-      "note": "",
-      "verified": false,
-      "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=233964&infoTypeCd=KOS&infoTypeGroup=tb_workinfogubun",
-      "area": "호남",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "W24-234406",
-      "company": "(주)금아스틸",
-      "title": "[일자리매칭플랫폼] [(주)금아스틸] 해외영업 모집",
-      "region": "경남 김해시",
-      "career": "신입/경력",
-      "education": "초대졸↑",
-      "employment": "정규직",
-      "pay": "회사내규에 따름",
-      "deadline": "2026-12-25",
-      "note": "",
-      "verified": false,
-      "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=234406&infoTypeCd=KOS&infoTypeGroup=tb_workinfogubun",
-      "area": "부산·울산·경남",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "W24-235078",
-      "company": "(주)두양테크",
-      "title": "[일자리매칭플랫폼] 조선 기자재 & 선박엔진 부품 해외영업 신입, 경력 - (주)두양테크",
-      "region": "부산",
-      "career": "신입/경력1년",
-      "education": "초대졸↑",
-      "employment": "정규직",
-      "pay": "회사내규에 따름",
-      "deadline": "2027-01-31",
-      "note": "",
-      "verified": false,
-      "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=235078&infoTypeCd=KOS&infoTypeGroup=tb_workinfogubun",
-      "area": "부산·울산·경남",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "W24-235110",
-      "company": "에너지엔(주)",
-      "title": "[일자리매칭플랫폼] +중진공우수기업+ 에너지엔(주) 해외영업(영어, 일어 가능자) 신입 및 경력자 모집공고",
-      "region": "전북 군산시 등",
-      "career": "경력2년",
-      "education": "초대졸↑",
-      "employment": "정규직",
-      "pay": "회사내규에 따름",
-      "deadline": "2027-02-08",
-      "note": "",
-      "verified": false,
-      "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=235110&infoTypeCd=KOS&infoTypeGroup=tb_workinfogubun",
-      "area": "호남",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "W24-55896609",
-      "company": "보나물류(주)",
-      "title": "(주)로토스 서울영업소 해외영업팀 영업지원 담당자 모집",
-      "region": "서울 영등포구",
-      "career": "신입/경력1년",
-      "education": "초대졸↑",
-      "employment": "정규직",
-      "pay": "회사내규에 따름",
-      "deadline": "2027-01-21",
-      "note": "",
-      "verified": false,
-      "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55896609&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
-      "area": "서울",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "W24-404296",
-      "company": "수집",
-      "title": "[AI Native] K-pop 커머스 글로벌 B2B 해외영업",
-      "region": "서울 강남구",
-      "career": "경력",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "회사내규에 따름",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=404296&infoTypeCd=CWT&infoTypeGroup=tb_workinfogubun",
-      "area": "서울",
-      "category": "it",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "W24-2612220000172",
-      "company": "(주)하이스트컨설팅그룹",
-      "title": "[코스닥 의료기기] 해외영업 (중동 아프리카)",
-      "region": "경기 광명시",
-      "career": "경력4년",
-      "education": "대졸↑",
-      "employment": "정규직",
-      "pay": "회사내규에 따름",
-      "deadline": "2027-01-21",
-      "note": "",
-      "verified": false,
-      "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=2612220000172&infoTypeCd=CIN&infoTypeGroup=tb_workinfogubun",
-      "area": "경기",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "W24-2612220000175",
-      "company": "(주)하이스트컨설팅그룹",
-      "title": "[코스닥 의료기기] 해외영업 포르투칼어",
-      "region": "경기 광명시",
-      "career": "경력6년",
-      "education": "대졸↑",
-      "employment": "정규직",
-      "pay": "회사내규에 따름",
-      "deadline": "2027-01-21",
-      "note": "",
-      "verified": false,
-      "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=2612220000175&infoTypeCd=CIN&infoTypeGroup=tb_workinfogubun",
-      "area": "경기",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "W24-2612220000176",
-      "company": "(주)하이스트컨설팅그룹",
-      "title": "[코스닥 의료기기] 해외영업 러시아어",
-      "region": "경기 광명시",
-      "career": "경력6년",
-      "education": "대졸↑",
-      "employment": "정규직",
-      "pay": "회사내규에 따름",
-      "deadline": "2027-01-21",
-      "note": "",
-      "verified": false,
-      "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=2612220000176&infoTypeCd=CIN&infoTypeGroup=tb_workinfogubun",
-      "area": "경기",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
+      "first_seen": "2026-12-23"
     },
     {
       "id": "JK-50515913",
@@ -653,11 +332,13 @@
       "visa_tags": [
         "외국인 가능"
       ],
+      "intl_basis": "제목: \"외국인\" · 비자/표기: 외국인 가능",
       "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
         "정규직"
       ],
-      "first_seen": "2026-12-22"
+      "first_seen": "2026-12-23"
     },
     {
       "id": "JK-50419212",
@@ -676,13 +357,15 @@
       "area": "인천",
       "category": "mfg",
       "visa_tags": [
-        "외국인 가능"
+        "외국인 관련(원문확인)"
       ],
+      "intl_basis": "제목: \"외국인\"",
       "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
         "정규직"
       ],
-      "first_seen": "2026-12-22"
+      "first_seen": "2026-12-23"
     },
     {
       "id": "JK-50444812",
@@ -701,13 +384,15 @@
       "area": "서울",
       "category": "office",
       "visa_tags": [
-        "외국인 가능"
+        "외국인 관련(원문확인)"
       ],
+      "intl_basis": "제목: \"외국인\"",
       "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
         "정규직"
       ],
-      "first_seen": "2026-12-22"
+      "first_seen": "2026-12-23"
     },
     {
       "id": "JK-50465167",
@@ -728,13 +413,15 @@
       "area": "경기",
       "category": "mfg",
       "visa_tags": [
-        "외국인 가능"
+        "외국인 관련(원문확인)"
       ],
+      "intl_basis": "제목: \"외국인\"",
       "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
         "정규직"
       ],
-      "first_seen": "2026-12-22"
+      "first_seen": "2026-12-23"
     },
     {
       "id": "JK-50465869",
@@ -755,13 +442,15 @@
       "area": "서울",
       "category": "office",
       "visa_tags": [
-        "외국인 가능"
+        "외국인 관련(원문확인)"
       ],
+      "intl_basis": "제목: \"외국인\"",
       "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
         "정규직"
       ],
-      "first_seen": "2026-12-22"
+      "first_seen": "2026-12-23"
     },
     {
       "id": "JK-50514479",
@@ -782,13 +471,15 @@
       "area": "서울",
       "category": "mfg",
       "visa_tags": [
-        "외국인 가능"
+        "외국인 관련(원문확인)"
       ],
+      "intl_basis": "제목: \"외국인\"",
       "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
         "정규직"
       ],
-      "first_seen": "2026-12-22"
+      "first_seen": "2026-12-23"
     },
     {
       "id": "JK-50577633",
@@ -809,13 +500,15 @@
       "area": "인천",
       "category": "mfg",
       "visa_tags": [
-        "외국인 가능"
+        "외국인 관련(원문확인)"
       ],
+      "intl_basis": "제목: \"외국인\"",
       "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
         "정규직"
       ],
-      "first_seen": "2026-12-22"
+      "first_seen": "2026-12-23"
     },
     {
       "id": "JK-50292471",
@@ -838,11 +531,13 @@
       "visa_tags": [
         "외국인 가능"
       ],
+      "intl_basis": "제목: \"외국인\" · 비자/표기: 외국인 가능",
       "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
         "정규직"
       ],
-      "first_seen": "2026-12-22"
+      "first_seen": "2026-12-23"
     },
     {
       "id": "JK-50431445",
@@ -863,13 +558,17 @@
       "area": "서울",
       "category": "mfg",
       "visa_tags": [
-        "외국인 가능"
+        "외국인 관련(원문확인)"
       ],
-      "korean_req": "외국어 우대",
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [
+        "영어"
+      ],
       "perks": [
         "정규직"
       ],
-      "first_seen": "2026-12-22"
+      "first_seen": "2026-12-23"
     },
     {
       "id": "JK-50463643",
@@ -880,9 +579,9 @@
       "education": "학력무관",
       "employment": "정규직",
       "pay": "내규",
-      "deadline": "미기재",
+      "deadline": "2027-01-01",
       "note": "",
-      "verified": false,
+      "verified": true,
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50463643",
       "area": "서울",
@@ -890,11 +589,13 @@
       "visa_tags": [
         "외국인 가능"
       ],
+      "intl_basis": "제목: \"외국인\" · 비자/표기: 외국인 가능",
       "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
         "정규직"
       ],
-      "first_seen": "2026-12-22"
+      "first_seen": "2026-12-23"
     },
     {
       "id": "JK-50532454",
@@ -902,24 +603,28 @@
       "title": "[외국인 채용](주)미르기술 해외영업 신입/경력 모집(한국 근무)",
       "region": "경기 군포시",
       "career": "신입 지원 가능",
-      "education": "학력무관",
+      "education": "대졸↑",
       "employment": "정규직",
       "pay": "내규",
-      "deadline": "미기재",
+      "deadline": "2027-01-14",
       "note": "",
-      "verified": false,
+      "verified": true,
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50532454",
+      "emp_count": 51,
+      "emp_count_label": "51~300명",
       "area": "경기",
       "category": "trade",
       "visa_tags": [
         "외국인 가능"
       ],
+      "intl_basis": "제목: \"외국인\" · 비자/표기: 외국인 가능",
       "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
         "정규직"
       ],
-      "first_seen": "2026-12-22"
+      "first_seen": "2026-12-23"
     },
     {
       "id": "JK-50500733",
@@ -930,21 +635,25 @@
       "education": "학력무관",
       "employment": "정규직",
       "pay": "내규",
-      "deadline": "미기재",
+      "deadline": "2026-12-31",
       "note": "",
-      "verified": false,
+      "verified": true,
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50500733",
+      "emp_count": 1001,
+      "emp_count_label": "1,001~10,000명",
       "area": "호남",
       "category": "mfg",
       "visa_tags": [
-        "외국인 가능"
+        "외국인 관련(원문확인)"
       ],
+      "intl_basis": "제목: \"외국인\"",
       "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
         "정규직"
       ],
-      "first_seen": "2026-12-22"
+      "first_seen": "2026-12-23"
     },
     {
       "id": "JK-50510502",
@@ -955,21 +664,25 @@
       "education": "학력무관",
       "employment": "정규직",
       "pay": "내규",
-      "deadline": "미기재",
+      "deadline": "2026-12-24",
       "note": "",
-      "verified": false,
+      "verified": true,
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50510502",
+      "emp_count": 51,
+      "emp_count_label": "51~300명",
       "area": "경기",
       "category": "mfg",
       "visa_tags": [
-        "외국인 가능"
+        "외국인 관련(원문확인)"
       ],
+      "intl_basis": "제목: \"외국인\"",
       "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
         "정규직"
       ],
-      "first_seen": "2026-12-22"
+      "first_seen": "2026-12-23"
     },
     {
       "id": "JK-50361907",
@@ -977,12 +690,12 @@
       "title": "호텔 프런트 리셉션 외국인 유학생 모집(D10 비자), E-7비자가능",
       "region": "서울 강동구",
       "career": "경력무관",
-      "education": "학력무관",
+      "education": "초대졸↑",
       "employment": "정규직",
       "pay": "내규",
-      "deadline": "미기재",
+      "deadline": "상시",
       "note": "",
-      "verified": false,
+      "verified": true,
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50361907",
       "area": "서울",
@@ -993,86 +706,13 @@
         "비자 지원",
         "외국인 가능"
       ],
+      "intl_basis": "제목: \"외국인\" · 비자/표기: E-7, D-10, 비자 지원, 외국인 가능",
       "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
         "정규직"
       ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50543290",
-      "company": "㈜비나우",
-      "title": "[리더] B2B 해외영업 북미 유럽",
-      "region": "서울 서초구",
-      "career": "경력7년↑",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50543290",
-      "area": "서울",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50543295",
-      "company": "㈜비나우",
-      "title": "[경력] B2B 해외영업 아시아 권역",
-      "region": "서울 서초구 외 5",
-      "career": "경력1년↑",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50543295",
-      "area": "서울",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50543300",
-      "company": "㈜비나우",
-      "title": "[경력] B2B 해외영업 북미 권역",
-      "region": "서울 서초구",
-      "career": "경력1년↑",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50543300",
-      "area": "서울",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
+      "first_seen": "2026-12-23"
     },
     {
       "id": "JK-50418443",
@@ -1091,1995 +731,13 @@
       "area": "서울",
       "category": "office",
       "visa_tags": [
-        "외국인 가능"
+        "외국인 관련(원문확인)"
       ],
+      "intl_basis": "제목: \"외국인\"",
       "korean_req": "미기재",
-      "perks": [
-        "정규직"
+      "lang_reqs": [
+        "일본어"
       ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50230937",
-      "company": "㈜친구아이앤씨",
-      "title": "[외국인 전문 통신회사] 친구모바일 본사/지점에서 중국어와 영어 업무",
-      "region": "서울 금천구",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50230937",
-      "area": "서울",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50562573",
-      "company": "㈜커먼오리진스",
-      "title": "[COOR] 쿠어 글로벌 홀세일MD (해외영업)",
-      "region": "서울 강남구",
-      "career": "신입 지원 가능",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50562573",
-      "area": "서울",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50432469",
-      "company": "중소기업(300명이하)",
-      "title": "[태국인/F-2-R/ E-7 비자 지원] FRP 유리섬유 생산직 채용",
-      "region": "경기 성남시",
-      "career": "경력",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50432469",
-      "area": "경기",
-      "category": "mfg",
-      "visa_tags": [
-        "E-7",
-        "F-2-R",
-        "비자 지원"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50564498",
-      "company": "㈜글로벌엠이엠",
-      "title": "[아이디병원] 글로벌본부 태국팀장 채용(비자 지원 가능)",
-      "region": "서울 강남구",
-      "career": "경력1년↑",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50564498",
-      "area": "서울",
-      "category": "mfg",
-      "visa_tags": [
-        "비자 지원"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50379675",
-      "company": "㈜엑스페릭스",
-      "title": "국내/해외영업지원 (계약직/육아휴직대체)",
-      "region": "서울 송파구",
-      "career": "경력2년↑",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50379675",
-      "area": "서울",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50542750",
-      "company": "스타일투어",
-      "title": "[필리핀/세부] 스타일투어 인턴 채용 (숙소·항공·비자 지원)",
-      "region": "미기재",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50542750",
-      "area": "기타",
-      "category": "mfg",
-      "visa_tags": [
-        "비자 지원"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "기숙사",
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50502088",
-      "company": "오테나의원",
-      "title": "[연4000이상/비자지원] 코디네이터 (중국/대만/영어/태국/일본)",
-      "region": "서울 중구",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50502088",
-      "area": "서울",
-      "category": "mfg",
-      "visa_tags": [
-        "비자 지원"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50553673",
-      "company": "기린성형외과의원",
-      "title": "[기숙사/비자 지원/일본] 성형·의료 일본어 번역 및 통역상담",
-      "region": "서울 서초구",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50553673",
-      "area": "서울",
-      "category": "trade",
-      "visa_tags": [
-        "비자 지원"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "기숙사",
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50500527",
-      "company": "기린성형외과의원",
-      "title": "[기숙사/비자 지원] 기린성형외과 베트남/베트남어 통역·영상편집자 채용",
-      "region": "서울 서초구",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50500527",
-      "area": "서울",
-      "category": "trade",
-      "visa_tags": [
-        "비자 지원"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "기숙사",
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50433035",
-      "company": "㈜키스템프",
-      "title": "[합정역/사원식당/대형 엔터사] 항공 및 비자발급 담당자 채용",
-      "region": "서울 송파구",
-      "career": "경력",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50433035",
-      "area": "서울",
-      "category": "mfg",
-      "visa_tags": [
-        "비자 지원"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50497769",
-      "company": "Language Talent Solutions Sdn Bhd",
-      "title": "[태국 방콬 근무/비자 지원] 여행 플랫폼 고객 서비스 상담원 모집",
-      "region": "미기재",
-      "career": "경력2년↑",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50497769",
-      "area": "기타",
-      "category": "mfg",
-      "visa_tags": [
-        "비자 지원"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50483967",
-      "company": "SUNGDO ENG USA, INC.",
-      "title": "[숙소·차량·비자 지원] 성도이엔지USA 미국 현장 기술인력 상시채용",
-      "region": "미기재",
-      "career": "경력5년↑",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50483967",
-      "area": "기타",
-      "category": "mfg",
-      "visa_tags": [
-        "비자 지원"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "기숙사",
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50556206",
-      "company": "㈜현우테크",
-      "title": "(주)현우테크 미국 현장 플랜트 전공, 계장공 채용 [숙식,차량,비자 지원]",
-      "region": "미기재",
-      "career": "경력10년↑",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50556206",
-      "area": "기타",
-      "category": "mfg",
-      "visa_tags": [
-        "비자 지원"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50287653",
-      "company": "밴스의원 성수",
-      "title": "[밴스의원 성수점] 태국 상담실장 ,통역 코디 (글로벌 태국) 비자 지원",
-      "region": "서울 성동구",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50287653",
-      "area": "서울",
-      "category": "trade",
-      "visa_tags": [
-        "비자 지원"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50574282",
-      "company": "주식회사 아트앤매니지먼트",
-      "title": "중국인 해외영업원 채용 / E-7 비자발급지원 / 중국 무역 영업",
-      "region": "서울 강남구",
-      "career": "신입 지원 가능",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50574282",
-      "area": "서울",
-      "category": "trade",
-      "visa_tags": [
-        "E-7",
-        "비자 지원"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50581856",
-      "company": "㈜미트매니저",
-      "title": "육가공 생산직 추가 모집 ㅣ내-외국인 지원가능",
-      "region": "경기 용인시",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50581856",
-      "area": "경기",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50556080",
-      "company": "㈜조인트크리에이티브",
-      "title": "[화성시 마도면]티슈 제조 오퍼레이터/외국인 지원 가능",
-      "region": "경기 화성시",
-      "career": "경력",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50556080",
-      "area": "경기",
-      "category": "design",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50419090",
-      "company": "㈜아이품",
-      "title": "[내국인, 외국인 무관] 유아매트 생산 라인작업 사상작업자 모집합니다.",
-      "region": "경기 외 4",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50419090",
-      "area": "경기",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50499361",
-      "company": "한국나크㈜",
-      "title": "[한국나크(주)] 외국인 전문기술인력 채용 (화학·재료·전기·전자공학)",
-      "region": "경기 안성시",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50499361",
-      "area": "경기",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50458581",
-      "company": "인터웨이즈",
-      "title": "영어 능숙한 주한 외국인 리로케이션 코디네이터",
-      "region": "서울 용산구",
-      "career": "경력2년↑",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50458581",
-      "area": "서울",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50470556",
-      "company": "㈜유니데카",
-      "title": "외국인 환자 유치 및 마케팅 담당자 모집(프리랜서 가능)",
-      "region": "서울 서초구",
-      "career": "경력1년↑",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50470556",
-      "area": "서울",
-      "category": "office",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50504992",
-      "company": "㈜엠디스퀘어",
-      "title": "[엠디스퀘어] AHPO Global외국인 환자 유치·글로벌 의료관광 마케터 모집",
-      "region": "서울 강남구",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50504992",
-      "area": "서울",
-      "category": "hospitality",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50470501",
-      "company": "㈜유니데카",
-      "title": "외국인 환자 유치 (중국어 가능& 중국마케팅 가능한 분)-프리랜서가능",
-      "region": "서울 서초구 외 1",
-      "career": "경력",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50470501",
-      "area": "서울",
-      "category": "office",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "외국어 우대",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50420027",
-      "company": "에스플래닛",
-      "title": "[인천 송도포스코타워] 외국인(해외) 환자 유치&마케팅 직원",
-      "region": "인천 연수구",
-      "career": "경력1년↑",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50420027",
-      "area": "인천",
-      "category": "office",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50551292",
-      "company": "제이에이치서비스 주식회사",
-      "title": "[홍대/주5일/총무] 외국인 근로자 관리 채용 (영어·태국어 가능자)",
-      "region": "서울 마포구 외 5",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50551292",
-      "area": "서울",
-      "category": "office",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "주5일",
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50499965",
-      "company": "브라더스컴퍼니",
-      "title": "[신사업] 의료관광·외국인환자 유치 사업 책임자 채용 (중국어)",
-      "region": "서울 서초구",
-      "career": "경력3년↑",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50499965",
-      "area": "서울",
-      "category": "hospitality",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50578509",
-      "company": "제이엘인터내셔널",
-      "title": "JL 해외 영업지원 대모집(이탈리아어) - 외국인 대환영",
-      "region": "서울 영등포구",
-      "career": "신입 지원 가능",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50578509",
-      "area": "서울",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50331943",
-      "company": "㈜디코드컴퍼니",
-      "title": "[ASPECA / SIGNATURE9] 국내 해외 영업지원 신입 채용 (외국인 가능)",
-      "region": "서울 강남구",
-      "career": "신입 지원 가능",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50331943",
-      "area": "서울",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50527144",
-      "company": "삼화택시㈜",
-      "title": "특급호텔 외국인 VIP 의전 차량 드라이버 모집",
-      "region": "서울 용산구",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50527144",
-      "area": "서울",
-      "category": "hospitality",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50477338",
-      "company": "㈜페이솔루스",
-      "title": "호텔 투숙 외국인 관광객 안내 및 통역 업무 (인천 영종도)",
-      "region": "인천 영종구 외 1",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50477338",
-      "area": "인천",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50319796",
-      "company": "뉴캐슬 에이전시",
-      "title": "[외국인 선원 에이전트] 외국인 선원 수송 및 실시간 가이드 담당자 채용",
-      "region": "경남 창원시",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50319796",
-      "area": "부산·울산·경남",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50471108",
-      "company": "㈜위드트립",
-      "title": "[부산] 위드트립 외국인 인바운드 상품OTA등록, 기획, 예약관리 등",
-      "region": "부산 강서구",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50471108",
-      "area": "부산·울산·경남",
-      "category": "office",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50550906",
-      "company": "㈜페이솔루스",
-      "title": "호텔 투숙 외국인 관광객 안내 및 통역 업무 (그랜드워커힐)",
-      "region": "서울 광진구",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50550906",
-      "area": "서울",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50293211",
-      "company": "㈜롤링",
-      "title": "외국인학생 케어/액티비티 담당 채용 (영어)",
-      "region": "서울 마포구",
-      "career": "신입 지원 가능",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50293211",
-      "area": "서울",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "JK-50240958",
-      "company": "㈜롤링",
-      "title": "외국인학생 케어/액티비티 담당 채용 (일어)",
-      "region": "서울 마포구",
-      "career": "신입 지원 가능",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50240958",
-      "area": "서울",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55907762",
-      "company": "케이비자행정사사무소",
-      "title": "외국인 무료 체험단 플랫폼 '케비' 영상 마케터 채용",
-      "region": "서울 영등포구",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "계약직·아르바이트",
-      "pay": "내규",
-      "deadline": "2027-02-20",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55907762",
-      "area": "서울",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55907451",
-      "company": "훈앤현",
-      "title": "외국인 환자유치 (중국어 & 중국마케팅 가능한 분)-프리랜서가능",
-      "region": "서울 서초구",
-      "career": "경력1년↑",
-      "education": "학력무관",
-      "employment": "미기재",
-      "pay": "내규",
-      "deadline": "2027-01-21",
-      "note": "",
-      "verified": false,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55907451",
-      "area": "서울",
-      "category": "office",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55906828",
-      "company": "(주)이엠",
-      "title": "(주)이엠 품질팀(수입, 출하검사) 정직원 채용 (외국인 가능)",
-      "region": "경기 안산시 단원구",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "2027-01-21",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55906828",
-      "emp_count": 14,
-      "area": "경기",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55906126",
-      "company": "현대모비스(주)",
-      "title": "[현대모비스/장애인채용] 외국인 임원 번역 계약직 채용",
-      "region": "서울 강남구",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "기간제·계약직",
-      "pay": "내규",
-      "deadline": "2027-01-31",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55906126",
-      "area": "서울",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55900724",
-      "company": "(주)랑스파트너스",
-      "title": "외국인 취업지원 담당자 모집",
-      "region": "부산 해운대구",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "2027-01-20",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55900724",
-      "area": "부산·울산·경남",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55893937",
-      "company": "영진전문대학교",
-      "title": "영진전문대학교 외국인 교수 채용 (2차)",
-      "region": "대구 북구",
-      "career": "신입·경력",
-      "education": "학력무관",
-      "employment": "정규직·파견직",
-      "pay": "내규",
-      "deadline": "2027-01-03",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55893937",
-      "area": "대구·경북",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55880698",
-      "company": "(주)코사",
-      "title": "[양주] 베트남 유학생 관리 담당 채용 (베트남어 원어민)",
-      "region": "경기 양주시",
-      "career": "신입·경력",
-      "education": "대졸↑",
-      "employment": "정규직·계약직",
-      "pay": "내규",
-      "deadline": "2027-01-17",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55880698",
-      "area": "경기",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55879064",
-      "company": "강서대학교",
-      "title": "강서대학교 정규직 직원(국제교류) 채용",
-      "region": "서울 강서구",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "2026-12-30",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55879064",
-      "area": "서울",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55869688",
-      "company": "명지대학교",
-      "title": "명지대학교 국제교류처 계약직원(외국인 학부생 관리)",
-      "region": "서울 서대문구",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "계약직",
-      "pay": "내규",
-      "deadline": "2027-01-06",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55869688",
-      "area": "서울",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55858348",
-      "company": "(주)수앤캐롯츠",
-      "title": "[연매출 5배 성장/TIPS] 외국인 플랫폼 행사·커뮤니티 PM",
-      "region": "서울 광진구",
-      "career": "경력2년↑",
-      "education": "대졸↑",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "2027-01-15",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55858348",
-      "area": "서울",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55854510",
-      "company": "강원대학교",
-      "title": "강원대학교 KNU글로벌인재네트워크센터 기간제 계약직원 채용",
-      "region": "강원 춘천시",
-      "career": "신입",
-      "education": "대졸↑",
-      "employment": "기간제·계약직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55854510",
-      "area": "강원",
-      "category": "it",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55847915",
-      "company": "라온",
-      "title": "KT라온 Global Store 대전점 외국인 직원 채용 / SNS·고객안내",
-      "region": "대전 유성구",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직·아르바이트",
-      "pay": "내규",
-      "deadline": "상시",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55847915",
-      "area": "충남·대전·세종",
-      "category": "office",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55843276",
-      "company": "코리아헤럴드학원",
-      "title": "유학생,국제학교 English Literature, Essay, Reading 강사모집",
-      "region": "서울 중구",
-      "career": "경력2년↑",
-      "education": "대졸↑",
-      "employment": "파트·계약직",
-      "pay": "내규",
-      "deadline": "2027-01-14",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55843276",
-      "area": "서울",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55869608",
-      "company": "(주)뉴트리원",
-      "title": "(주)뉴트리원 중화권 해외영업 담당자",
-      "region": "서울 송파구",
-      "career": "경력3년↑",
-      "education": "초대졸↑",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "상시",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55869608",
-      "area": "서울",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55869234",
-      "company": "(주)쑥쑥컴퍼니",
-      "title": "[헤트라스] 해외영업관리 담당자",
-      "region": "서울 서초구",
-      "career": "경력",
-      "education": "고졸↑",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "2027-01-15",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55869234",
-      "area": "서울",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55869195",
-      "company": "(주)쑥쑥컴퍼니",
-      "title": "[헤트라스] 아시아 해외영업 담당자",
-      "region": "서울 서초구",
-      "career": "경력",
-      "education": "고졸↑",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "2027-01-15",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55869195",
-      "area": "서울",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55867745",
-      "company": "(주)쑥쑥컴퍼니",
-      "title": "[헤트라스] 글로벌 GTM 매니저",
-      "region": "서울 서초구",
-      "career": "경력",
-      "education": "고졸↑",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "2027-01-15",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55867745",
-      "area": "서울",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55889455",
-      "company": "(주)원앤원부동산중개법인",
-      "title": "강남부동산 중개법인 공인중개사, 중개보조원 모집-회사차량지원",
-      "region": "서울 강남구",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "미기재",
-      "pay": "내규",
-      "deadline": "2027-01-20",
-      "note": "",
-      "verified": false,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55889455",
-      "area": "서울",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55856288",
-      "company": "(주)벰로보틱스",
-      "title": "[부산] 중국 영업 담당자 채용 (중국어 가능자/관련 경력 우대)",
-      "region": "부산 강서구",
-      "career": "경력2년↑",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "2027-02-14",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55856288",
-      "area": "부산·울산·경남",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "외국어 우대",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55906469",
-      "company": "(주)컬리",
-      "title": "[컬리 김포센터] 현장사원 채용/F-4,F-5 비자 소지자 가능",
-      "region": "경기 김포시",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "계약직",
-      "pay": "내규",
-      "deadline": "2027-01-21",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55906469",
-      "area": "경기",
-      "category": "mfg",
-      "visa_tags": [
-        "F-4",
-        "F-5"
-      ],
-      "korean_req": "미기재",
-      "perks": [],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55906458",
-      "company": "(주)컬리",
-      "title": "[컬리 김포 물류센터] 현장사원 채용/F-4,F-5 비자 가능",
-      "region": "경기 김포시",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "계약직",
-      "pay": "내규",
-      "deadline": "2027-01-21",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55906458",
-      "area": "경기",
-      "category": "logistics",
-      "visa_tags": [
-        "F-4",
-        "F-5",
-        "비자 지원"
-      ],
-      "korean_req": "미기재",
-      "perks": [],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55906454",
-      "company": "(주)지피클럽",
-      "title": "[지피클럽] JMsolution B2B 해외영업 경력직",
-      "region": "서울 용산구",
-      "career": "경력 3~9년",
-      "education": "대졸↑",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "2027-01-17",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55906454",
-      "area": "서울",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55906444",
-      "company": "(주)컬리",
-      "title": "[컬리 김포센터] 물류 현장사원 채용/F-4,F-5 비자 소지자 가능",
-      "region": "경기 김포시",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "계약직",
-      "pay": "내규",
-      "deadline": "2027-01-21",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55906444",
-      "area": "경기",
-      "category": "logistics",
-      "visa_tags": [
-        "F-4",
-        "F-5"
-      ],
-      "korean_req": "미기재",
-      "perks": [],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55906429",
-      "company": "(주)컬리",
-      "title": "[컬리 김포]물류 현장직 채용/F-4,F-5 비자가능",
-      "region": "경기 김포시",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "계약직",
-      "pay": "내규",
-      "deadline": "2027-01-21",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55906429",
-      "area": "경기",
-      "category": "logistics",
-      "visa_tags": [
-        "F-4",
-        "F-5",
-        "비자 지원"
-      ],
-      "korean_req": "미기재",
-      "perks": [],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55903061",
-      "company": "한국외국인지원센터(주)",
-      "title": "한국외국인지원센터주식회사 중국 담당 직원 모집",
-      "region": "서울 영등포구",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직·계약직",
-      "pay": "내규",
-      "deadline": "2027-02-20",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55903061",
-      "area": "서울",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55893720",
-      "company": "(주)렉시스코리아",
-      "title": "[렉시스코리아] 외국인대상 한국어 교육 강사",
-      "region": "서울 서초구",
-      "career": "경력",
-      "education": "대졸↑",
-      "employment": "미기재",
-      "pay": "내규",
-      "deadline": "2027-01-20",
-      "note": "",
-      "verified": false,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55893720",
-      "area": "서울",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "SRI-55892722",
-      "company": "(주)킴스인더스트리",
-      "title": "[대전본사] 해외영업·해외사업 담당자 (영어 가능자)",
-      "region": "대전 대덕구",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "2027-01-20",
-      "note": "",
-      "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55892722",
-      "area": "충남·대전·세종",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "외국어 우대",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "INC-2612030000012",
-      "company": "커리어커넥트(주)",
-      "title": "대형저축은행 외국인 대출팀원 ( 외국인 신용대출영업 / 계약직)",
-      "region": "서울",
-      "career": "경력",
-      "education": "초대졸↑",
-      "employment": "계약직",
-      "pay": "내규",
-      "deadline": "상시",
-      "note": "",
-      "verified": true,
-      "source": "인크루트",
-      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612030000012",
-      "emp_count": 1,
-      "area": "서울",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "INC-2605190000205",
-      "company": "(주)스타벅스커피코리아",
-      "title": "스타벅스 외국인 바리스타 모집 (Foreign Barista)",
-      "region": "서울 중구",
-      "career": "신입",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": true,
-      "source": "인크루트",
-      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2605190000205",
-      "emp_count": 23984,
-      "area": "서울",
-      "category": "hospitality",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "INC-2611120003043",
-      "company": "주식회사 무신사",
-      "title": "글로벌 마케팅 외국인 인턴 (미국/일본/대만)",
-      "region": "서울 성동구",
-      "career": "신입",
-      "education": "학력무관",
-      "employment": "인턴",
-      "pay": "내규",
-      "deadline": "상시",
-      "note": "",
-      "verified": true,
-      "source": "인크루트",
-      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2611120003043",
-      "emp_count": 2172,
-      "area": "서울",
-      "category": "office",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "INC-2612130000106",
-      "company": "(주)휴먼디지탈",
-      "title": "외국인 General Manager 비서 / 글로벌 럭셔리 호텔 한국 상륙",
-      "region": "서울 중구",
-      "career": "경력 3~10년",
-      "education": "초대졸↑",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "상시",
-      "note": "",
-      "verified": true,
-      "source": "인크루트",
-      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612130000106",
-      "emp_count": 40,
-      "area": "서울",
-      "category": "hospitality",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "INC-2612010002258",
-      "company": "제이비우리캐피탈(주)",
-      "title": "[JB우리캐피탈] 외국인 금융지점 중고여신 영업계약직 채용",
-      "region": "경기 수원시 권선구",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "계약직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": true,
-      "source": "인크루트",
-      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612010002258",
-      "area": "경기",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [],
-      "first_seen": "2026-12-22",
-      "emp_count": 501,
-      "emp_count_label": "501~1,000명"
-    },
-    {
-      "id": "INC-2612110001892",
-      "company": "성문전자(주)",
-      "title": "생산직 모집 (검사공정) 평택소재 (F비자 외국인 가능)",
-      "region": "경기 평택시",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": true,
-      "source": "인크루트",
-      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612110001892",
-      "emp_count": 64,
-      "area": "경기",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "INC-2611300000702",
-      "company": "주식회사 천영파트너스",
-      "title": "동구혁신도시 / 외국인 가능 / 초보가능 ( 미싱 . 커튼 . 블라인그)",
-      "region": "대구",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "상시",
-      "note": "",
-      "verified": true,
-      "source": "인크루트",
-      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2611300000702",
-      "area": "대구·경북",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "INC-2611230000566",
-      "company": "(주)엘마르코리아",
-      "title": "HR컨설턴트 & 인재서치 담당 모집( 외국인 가능)",
-      "region": "서울 서초구",
-      "career": "경력 2년↑",
-      "education": "학력무관",
-      "employment": "위촉직 외",
-      "pay": "내규",
-      "deadline": "상시",
-      "note": "",
-      "verified": true,
-      "source": "인크루트",
-      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2611230000566",
-      "area": "서울",
-      "category": "mfg",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "INC-2612170000536",
-      "company": "(주)조인트크리에이티브",
-      "title": "[화성시 마도면] 티슈 제조 오퍼레이터 기술자분 채용 / 외국인 지원 가능",
-      "region": "경기 화성시 만세구 외",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": true,
-      "source": "인크루트",
-      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612170000536",
-      "area": "경기",
-      "category": "design",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "INC-2611300000706",
-      "company": "주식회사 천영파트너스",
-      "title": "자동차헤드램프 조립/피더/사출/생산기술 [환경최상/통근운행] 합버 외국인 대환영",
-      "region": "경북 칠곡군 외",
-      "career": "신입",
-      "education": "학력무관",
-      "employment": "정규직 외",
-      "pay": "내규",
-      "deadline": "상시",
-      "note": "",
-      "verified": true,
-      "source": "인크루트",
-      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2611300000706",
-      "area": "대구·경북",
-      "category": "mech",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "INC-2611300000712",
-      "company": "주식회사 천영파트너스",
-      "title": "성주-네비게이션 제전투입/품질관리(연차/퇴직금/통근운행) 초보자.합법 외국인 가능",
-      "region": "대구 달서구 외",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "상시",
-      "note": "",
-      "verified": true,
-      "source": "인크루트",
-      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2611300000712",
-      "area": "대구·경북",
-      "category": "quality",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "INC-2612110000154",
-      "company": "(주)잡바이블",
-      "title": "단순 조립 사원 모집/ 주간고정/ 자차출근/ F 비자 가능/ 월350이상",
-      "region": "충남 천안시 서북구 외",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "계약직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": true,
-      "source": "인크루트",
-      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612110000154",
-      "area": "충남·대전·세종",
-      "category": "mfg",
-      "visa_tags": [
-        "비자 지원"
-      ],
-      "korean_req": "미기재",
-      "perks": [],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "INC-2612160001610",
-      "company": "(주)잡바이블",
-      "title": "단순 포장 모집 / 주간근무 / 경력 무관 / F 비자 가능 / 통근, 기숙사 가능",
-      "region": "경기 오산시 외",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "계약직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": true,
-      "source": "인크루트",
-      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612160001610",
-      "area": "경기",
-      "category": "logistics",
-      "visa_tags": [
-        "비자 지원"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "기숙사"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "INC-2612020004632",
-      "company": "라인서치",
-      "title": "유명 코스닥 반도체 해외영업 주니어 (E)",
-      "region": "경기 성남시 분당구",
-      "career": "경력 1~3년",
-      "education": "대졸↑",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": true,
-      "source": "인크루트",
-      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612020004632",
-      "area": "경기",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "INC-2612090000886",
-      "company": "온리원파트너스(주)",
-      "title": "[바이오제약기업] 해외영업지원 채용",
-      "region": "서울",
-      "career": "경력 1~3년",
-      "education": "학력무관",
-      "employment": "계약직",
-      "pay": "내규",
-      "deadline": "상시",
-      "note": "",
-      "verified": true,
-      "source": "인크루트",
-      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612090000886",
-      "area": "서울",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [],
-      "first_seen": "2026-12-22"
-    },
-    {
-      "id": "W24-2612230000011",
-      "company": "(주)스카우트파트너스",
-      "title": "반도체디스플레이전자재료.박막코팅.소재.증착.해외영업(국내외)",
-      "region": "서울",
-      "career": "경력1년",
-      "education": "대졸↑",
-      "employment": "정규직",
-      "pay": "회사내규에 따름",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=2612230000011&infoTypeCd=CIN&infoTypeGroup=tb_workinfogubun",
-      "area": "서울",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-23"
-    },
-    {
-      "id": "W24-404579",
-      "company": "라이프위드코퍼레이션",
-      "title": "[피캄] 글로벌 세일즈 본부장 (해외영업)",
-      "region": "서울 강남구",
-      "career": "경력",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "회사내규에 따름",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=404579&infoTypeCd=CWT&infoTypeGroup=tb_workinfogubun",
-      "area": "서울",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-23"
-    },
-    {
-      "id": "W24-235504",
-      "company": "(주)지에스티산업",
-      "title": "[일자리매칭플랫폼] (주)지에스티산업 해외영업 신입 채용",
-      "region": "충북 진천군",
-      "career": "신입",
-      "education": "초대졸↑",
-      "employment": "정규직",
-      "pay": "회사내규에 따름",
-      "deadline": "2027-01-17",
-      "note": "",
-      "verified": false,
-      "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=235504&infoTypeCd=KOS&infoTypeGroup=tb_workinfogubun",
-      "area": "충북",
-      "category": "trade",
-      "visa_tags": [
-        "외국인 가능"
-      ],
-      "korean_req": "미기재",
       "perks": [
         "정규직"
       ],
@@ -3102,9 +760,40 @@
       "area": "서울",
       "category": "mfg",
       "visa_tags": [
-        "외국인 가능"
+        "외국인 관련(원문확인)"
       ],
+      "intl_basis": "제목: \"외국인\"",
       "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50432469",
+      "company": "중소기업(300명이하)",
+      "title": "[태국인/F-2-R/ E-7 비자 지원] FRP 유리섬유 생산직 채용",
+      "region": "경기 성남시",
+      "career": "경력",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50432469",
+      "area": "경기",
+      "category": "mfg",
+      "visa_tags": [
+        "E-7",
+        "F-2-R",
+        "비자 지원"
+      ],
+      "intl_basis": "제목: \"F-2-R\" · 비자/표기: E-7, F-2-R, 비자 지원",
+      "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
         "정규직"
       ],
@@ -3127,19 +816,297 @@
       "area": "서울",
       "category": "mfg",
       "visa_tags": [
-        "외국인 가능"
+        "외국인 관련(원문확인)"
       ],
-      "korean_req": "미기재",
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "TOPIK(급수 원문확인)",
+      "lang_reqs": [
+        "TOPIK(급수 원문확인)"
+      ],
       "perks": [
         "정규직"
       ],
       "first_seen": "2026-12-23"
     },
     {
-      "id": "JK-50392891",
-      "company": "패숀팩토리주식회사",
-      "title": "패숀팩토리(주) 해외 영업 신입/경력 모집, 영어필수, 국적 무관",
+      "id": "JK-50564498",
+      "company": "㈜글로벌엠이엠",
+      "title": "[아이디병원] 글로벌본부 태국팀장 채용(비자 지원 가능)",
+      "region": "서울 강남구",
+      "career": "경력1년↑",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50564498",
+      "area": "서울",
+      "category": "mfg",
+      "visa_tags": [
+        "비자 지원"
+      ],
+      "intl_basis": "제목: \"비자 지원\" · 비자/표기: 비자 지원",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50542750",
+      "company": "스타일투어",
+      "title": "[필리핀/세부] 스타일투어 인턴 채용 (숙소·항공·비자 지원)",
+      "region": "미기재",
+      "career": "경력무관",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50542750",
+      "area": "기타",
+      "category": "mfg",
+      "visa_tags": [
+        "비자 지원"
+      ],
+      "intl_basis": "제목: \"비자 지원\" · 비자/표기: 비자 지원",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "기숙사",
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50502088",
+      "company": "오테나의원",
+      "title": "[연4000이상/비자지원] 코디네이터 (중국/대만/영어/태국/일본)",
+      "region": "서울 중구",
+      "career": "경력무관",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50502088",
+      "area": "서울",
+      "category": "mfg",
+      "visa_tags": [
+        "비자 지원"
+      ],
+      "intl_basis": "제목: \"비자지원\" · 비자/표기: 비자 지원",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50553673",
+      "company": "기린성형외과의원",
+      "title": "[기숙사/비자 지원/일본] 성형·의료 일본어 번역 및 통역상담",
+      "region": "서울 서초구",
+      "career": "경력무관",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50553673",
+      "area": "서울",
+      "category": "trade",
+      "visa_tags": [
+        "비자 지원"
+      ],
+      "intl_basis": "제목: \"비자 지원\" · 비자/표기: 비자 지원",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "기숙사",
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50500527",
+      "company": "기린성형외과의원",
+      "title": "[기숙사/비자 지원] 기린성형외과 베트남/베트남어 통역·영상편집자 채용",
+      "region": "서울 서초구",
+      "career": "경력무관",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50500527",
+      "area": "서울",
+      "category": "trade",
+      "visa_tags": [
+        "비자 지원"
+      ],
+      "intl_basis": "제목: \"비자 지원\" · 비자/표기: 비자 지원",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "기숙사",
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50433035",
+      "company": "㈜키스템프",
+      "title": "[합정역/사원식당/대형 엔터사] 항공 및 비자발급 담당자 채용",
       "region": "서울 송파구",
+      "career": "경력",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50433035",
+      "area": "서울",
+      "category": "mfg",
+      "visa_tags": [
+        "비자 지원"
+      ],
+      "intl_basis": "제목: \"비자발급\" · 비자/표기: 비자 지원",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50497769",
+      "company": "Language Talent Solutions Sdn Bhd",
+      "title": "[태국 방콬 근무/비자 지원] 여행 플랫폼 고객 서비스 상담원 모집",
+      "region": "미기재",
+      "career": "경력2년↑",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50497769",
+      "area": "기타",
+      "category": "mfg",
+      "visa_tags": [
+        "비자 지원"
+      ],
+      "intl_basis": "제목: \"비자 지원\" · 비자/표기: 비자 지원",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50483967",
+      "company": "SUNGDO ENG USA, INC.",
+      "title": "[숙소·차량·비자 지원] 성도이엔지USA 미국 현장 기술인력 상시채용",
+      "region": "미기재",
+      "career": "경력5년↑",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50483967",
+      "area": "기타",
+      "category": "mfg",
+      "visa_tags": [
+        "비자 지원"
+      ],
+      "intl_basis": "제목: \"비자 지원\" · 비자/표기: 비자 지원",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "기숙사",
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50556206",
+      "company": "㈜현우테크",
+      "title": "(주)현우테크 미국 현장 플랜트 전공, 계장공 채용 [숙식,차량,비자 지원]",
+      "region": "미기재",
+      "career": "경력10년↑",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50556206",
+      "area": "기타",
+      "category": "mfg",
+      "visa_tags": [
+        "비자 지원"
+      ],
+      "intl_basis": "제목: \"비자 지원\" · 비자/표기: 비자 지원",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50287653",
+      "company": "밴스의원 성수",
+      "title": "[밴스의원 성수점] 태국 상담실장 ,통역 코디 (글로벌 태국) 비자 지원",
+      "region": "서울 성동구",
+      "career": "경력무관",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50287653",
+      "area": "서울",
+      "category": "trade",
+      "visa_tags": [
+        "비자 지원"
+      ],
+      "intl_basis": "제목: \"비자 지원\" · 비자/표기: 비자 지원",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50574282",
+      "company": "주식회사 아트앤매니지먼트",
+      "title": "중국인 해외영업원 채용 / E-7 비자발급지원 / 중국 무역 영업",
+      "region": "서울 강남구",
       "career": "신입 지원 가능",
       "education": "학력무관",
       "employment": "정규직",
@@ -3148,61 +1115,775 @@
       "note": "",
       "verified": false,
       "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50392891",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50574282",
       "area": "서울",
       "category": "trade",
       "visa_tags": [
-        "외국인 가능"
+        "E-7",
+        "비자 지원"
       ],
+      "intl_basis": "제목: \"E-7\" · 비자/표기: E-7, 비자 지원",
       "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
         "정규직"
       ],
       "first_seen": "2026-12-23"
     },
     {
-      "id": "SRI-55911984",
-      "company": "주식회사 러브코리아",
-      "title": "러브코리아 부산지역 외국인 대상 가이드 모집 (영/중/러시아)",
+      "id": "JK-50581856",
+      "company": "㈜미트매니저",
+      "title": "육가공 생산직 추가 모집 ㅣ내-외국인 지원가능",
+      "region": "경기 용인시",
+      "career": "경력무관",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50581856",
+      "area": "경기",
+      "category": "mfg",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50556080",
+      "company": "㈜조인트크리에이티브",
+      "title": "[화성시 마도면]티슈 제조 오퍼레이터/외국인 지원 가능",
+      "region": "경기 화성시",
+      "career": "경력",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50556080",
+      "area": "경기",
+      "category": "design",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50419090",
+      "company": "㈜아이품",
+      "title": "[내국인, 외국인 무관] 유아매트 생산 라인작업 사상작업자 모집합니다.",
+      "region": "경기 외 4",
+      "career": "경력무관",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50419090",
+      "area": "경기",
+      "category": "mfg",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50499361",
+      "company": "한국나크㈜",
+      "title": "[한국나크(주)] 외국인 전문기술인력 채용 (화학·재료·전기·전자공학)",
+      "region": "경기 안성시",
+      "career": "경력무관",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50499361",
+      "area": "경기",
+      "category": "mfg",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50458581",
+      "company": "인터웨이즈",
+      "title": "영어 능숙한 주한 외국인 리로케이션 코디네이터",
+      "region": "서울 용산구",
+      "career": "경력2년↑",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50458581",
+      "area": "서울",
+      "category": "mfg",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50470556",
+      "company": "㈜유니데카",
+      "title": "외국인 환자 유치 및 마케팅 담당자 모집(프리랜서 가능)",
+      "region": "서울 서초구",
+      "career": "경력1년↑",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50470556",
+      "area": "서울",
+      "category": "office",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50504992",
+      "company": "㈜엠디스퀘어",
+      "title": "[엠디스퀘어] AHPO Global외국인 환자 유치·글로벌 의료관광 마케터 모집",
       "region": "서울 강남구",
       "career": "경력무관",
       "education": "학력무관",
-      "employment": "미기재",
+      "employment": "정규직",
       "pay": "내규",
-      "deadline": "2027-02-21",
+      "deadline": "미기재",
       "note": "",
       "verified": false,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55911984",
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50504992",
+      "area": "서울",
+      "category": "hospitality",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50470501",
+      "company": "㈜유니데카",
+      "title": "외국인 환자 유치 (중국어 가능& 중국마케팅 가능한 분)-프리랜서가능",
+      "region": "서울 서초구 외 1",
+      "career": "경력",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50470501",
+      "area": "서울",
+      "category": "office",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [
+        "중국어"
+      ],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50420027",
+      "company": "에스플래닛",
+      "title": "[인천 송도포스코타워] 외국인(해외) 환자 유치&마케팅 직원",
+      "region": "인천 연수구",
+      "career": "경력1년↑",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50420027",
+      "area": "인천",
+      "category": "office",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50551292",
+      "company": "제이에이치서비스 주식회사",
+      "title": "[홍대/주5일/총무] 외국인 근로자 관리 채용 (영어·태국어 가능자)",
+      "region": "서울 마포구 외 5",
+      "career": "경력무관",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50551292",
+      "area": "서울",
+      "category": "office",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [
+        "태국어"
+      ],
+      "perks": [
+        "주5일",
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50499965",
+      "company": "브라더스컴퍼니",
+      "title": "[신사업] 의료관광·외국인환자 유치 사업 책임자 채용 (중국어)",
+      "region": "서울 서초구",
+      "career": "경력3년↑",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50499965",
+      "area": "서울",
+      "category": "hospitality",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50578509",
+      "company": "제이엘인터내셔널",
+      "title": "JL 해외 영업지원 대모집(이탈리아어) - 외국인 대환영",
+      "region": "서울 영등포구",
+      "career": "신입 지원 가능",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50578509",
+      "area": "서울",
+      "category": "trade",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50331943",
+      "company": "㈜디코드컴퍼니",
+      "title": "[ASPECA / SIGNATURE9] 국내 해외 영업지원 신입 채용 (외국인 가능)",
+      "region": "서울 강남구",
+      "career": "신입 지원 가능",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50331943",
       "area": "서울",
       "category": "trade",
       "visa_tags": [
         "외국인 가능"
       ],
+      "intl_basis": "제목: \"외국인\" · 비자/표기: 외국인 가능",
       "korean_req": "미기재",
-      "perks": [],
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
       "first_seen": "2026-12-23"
     },
     {
-      "id": "SRI-55908459",
-      "company": "강남비엘에스의원",
-      "title": "[피부과]3개국어-영어,중국어,한국어가능 코디네이터-외국인환영",
-      "region": "서울 강남구",
+      "id": "JK-50550906",
+      "company": "㈜페이솔루스",
+      "title": "호텔 투숙 외국인 관광객 안내 및 통역 업무 (그랜드워커힐)",
+      "region": "서울 광진구",
+      "career": "경력무관",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50550906",
+      "area": "서울",
+      "category": "trade",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50527144",
+      "company": "삼화택시㈜",
+      "title": "특급호텔 외국인 VIP 의전 차량 드라이버 모집",
+      "region": "서울 용산구",
+      "career": "경력무관",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50527144",
+      "area": "서울",
+      "category": "hospitality",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50477338",
+      "company": "㈜페이솔루스",
+      "title": "호텔 투숙 외국인 관광객 안내 및 통역 업무 (인천 영종도)",
+      "region": "인천 영종구 외 1",
+      "career": "경력무관",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50477338",
+      "area": "인천",
+      "category": "trade",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50319796",
+      "company": "뉴캐슬 에이전시",
+      "title": "[외국인 선원 에이전트] 외국인 선원 수송 및 실시간 가이드 담당자 채용",
+      "region": "경남 창원시",
+      "career": "경력무관",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50319796",
+      "area": "부산·울산·경남",
+      "category": "mfg",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50471108",
+      "company": "㈜위드트립",
+      "title": "[부산] 위드트립 외국인 인바운드 상품OTA등록, 기획, 예약관리 등",
+      "region": "부산 강서구",
+      "career": "경력무관",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50471108",
+      "area": "부산·울산·경남",
+      "category": "office",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50293211",
+      "company": "㈜롤링",
+      "title": "외국인학생 케어/액티비티 담당 채용 (영어)",
+      "region": "서울 마포구",
+      "career": "신입 지원 가능",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50293211",
+      "area": "서울",
+      "category": "mfg",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "JK-50240958",
+      "company": "㈜롤링",
+      "title": "외국인학생 케어/액티비티 담당 채용 (일어)",
+      "region": "서울 마포구",
+      "career": "신입 지원 가능",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": false,
+      "source": "잡코리아",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50240958",
+      "area": "서울",
+      "category": "mfg",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "SRI-55900724",
+      "company": "(주)랑스파트너스",
+      "title": "외국인 취업지원 담당자 모집",
+      "region": "부산 해운대구",
+      "career": "경력무관",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "2027-01-20",
+      "note": "",
+      "verified": true,
+      "source": "사람인",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55900724",
+      "area": "부산·울산·경남",
+      "category": "mfg",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "SRI-55893937",
+      "company": "영진전문대학교",
+      "title": "영진전문대학교 외국인 교수 채용 (2차)",
+      "region": "대구 북구",
+      "career": "신입·경력",
+      "education": "학력무관",
+      "employment": "정규직·파견직",
+      "pay": "내규",
+      "deadline": "2027-01-03",
+      "note": "",
+      "verified": true,
+      "source": "사람인",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55893937",
+      "area": "대구·경북",
+      "category": "design",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "SRI-55880698",
+      "company": "(주)코사",
+      "title": "[양주] 베트남 유학생 관리 담당 채용 (베트남어 원어민)",
+      "region": "경기 양주시",
+      "career": "신입·경력",
+      "education": "대졸↑",
+      "employment": "정규직·계약직",
+      "pay": "내규",
+      "deadline": "2027-01-17",
+      "note": "",
+      "verified": true,
+      "source": "사람인",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55880698",
+      "area": "경기",
+      "category": "mfg",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"유학생\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "SRI-55879064",
+      "company": "강서대학교",
+      "title": "강서대학교 정규직 직원(국제교류) 채용",
+      "region": "서울 강서구",
+      "career": "경력무관",
+      "education": "학력무관",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "2026-12-30",
+      "note": "",
+      "verified": true,
+      "source": "사람인",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55879064",
+      "area": "서울",
+      "category": "mfg",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "본문: \"유학생\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "SRI-55869688",
+      "company": "명지대학교",
+      "title": "명지대학교 국제교류처 계약직원(외국인 학부생 관리)",
+      "region": "서울 서대문구",
       "career": "경력무관",
       "education": "학력무관",
       "employment": "계약직",
       "pay": "내규",
-      "deadline": "2027-01-21",
+      "deadline": "2027-01-06",
       "note": "",
       "verified": true,
       "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55908459",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55869688",
+      "area": "서울",
+      "category": "office",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "SRI-55858348",
+      "company": "(주)수앤캐롯츠",
+      "title": "[연매출 5배 성장/TIPS] 외국인 플랫폼 행사·커뮤니티 PM",
+      "region": "서울 광진구",
+      "career": "경력2년↑",
+      "education": "대졸↑",
+      "employment": "정규직",
+      "pay": "내규",
+      "deadline": "2027-01-15",
+      "note": "",
+      "verified": true,
+      "source": "사람인",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55858348",
+      "area": "서울",
+      "category": "office",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "SRI-55847915",
+      "company": "라온",
+      "title": "KT라온 Global Store 대전점 외국인 직원 채용 / SNS·고객안내",
+      "region": "대전 유성구",
+      "career": "경력무관",
+      "education": "학력무관",
+      "employment": "정규직·아르바이트",
+      "pay": "내규",
+      "deadline": "상시",
+      "note": "",
+      "verified": true,
+      "source": "사람인",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55847915",
+      "area": "충남·대전·세종",
+      "category": "office",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [
+        "정규직"
+      ],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "SRI-55843276",
+      "company": "코리아헤럴드학원",
+      "title": "유학생,국제학교 English Literature, Essay, Reading 강사모집",
+      "region": "서울 중구",
+      "career": "경력2년↑",
+      "education": "대졸↑",
+      "employment": "파트·계약직",
+      "pay": "내규",
+      "deadline": "2027-01-14",
+      "note": "",
+      "verified": true,
+      "source": "사람인",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55843276",
       "area": "서울",
       "category": "mfg",
       "visa_tags": [
-        "외국인 가능"
+        "외국인 관련(원문확인)"
       ],
-      "korean_req": "한국어 가능",
+      "intl_basis": "제목: \"유학생\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [],
       "first_seen": "2026-12-23"
     },
@@ -3223,9 +1904,11 @@
       "area": "대구·경북",
       "category": "trade",
       "visa_tags": [
-        "외국인 가능"
+        "외국인 관련(원문확인)"
       ],
+      "intl_basis": "제목: \"외국인\"",
       "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [],
       "first_seen": "2026-12-23"
     },
@@ -3246,59 +1929,113 @@
       "area": "서울",
       "category": "office",
       "visa_tags": [
-        "외국인 가능"
+        "외국인 관련(원문확인)"
       ],
+      "intl_basis": "제목: \"외국인\"",
       "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [],
       "first_seen": "2026-12-23"
     },
     {
-      "id": "SRI-55912070",
-      "company": "(주)HR컨설팅그룹",
-      "title": "[중견기업] 데이터센터 해외영업 (차장급 이상)",
-      "region": "경기 수원시 영통구",
-      "career": "경력3년↑",
-      "education": "초대졸↑",
-      "employment": "정규직",
+      "id": "SRI-55907762",
+      "company": "케이비자행정사사무소",
+      "title": "외국인 무료 체험단 플랫폼 '케비' 영상 마케터 채용",
+      "region": "서울 영등포구",
+      "career": "경력무관",
+      "education": "학력무관",
+      "employment": "계약직·아르바이트",
       "pay": "내규",
-      "deadline": "2027-01-07",
+      "deadline": "2027-02-20",
       "note": "",
       "verified": true,
       "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55912070",
-      "area": "경기",
-      "category": "it",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55907762",
+      "area": "서울",
+      "category": "office",
       "visa_tags": [
-        "외국인 가능"
+        "외국인 관련(원문확인)"
       ],
+      "intl_basis": "제목: \"외국인\"",
       "korean_req": "미기재",
-      "perks": [
-        "정규직"
-      ],
+      "lang_reqs": [],
+      "perks": [],
       "first_seen": "2026-12-23"
     },
     {
-      "id": "SRI-55907948",
-      "company": "(주)메트로코리아",
-      "title": "(주)메트로코리아 해외영업 경력직 채용(중국/일본)",
-      "region": "서울 강남구",
-      "career": "경력 1~10년",
-      "education": "학력무관",
-      "employment": "정규직",
+      "id": "SRI-55893720",
+      "company": "(주)렉시스코리아",
+      "title": "[렉시스코리아] 외국인대상 한국어 교육 강사",
+      "region": "서울 서초구",
+      "career": "경력",
+      "education": "대졸↑",
+      "employment": "미기재",
       "pay": "내규",
-      "deadline": "상시",
+      "deadline": "2027-01-20",
+      "note": "",
+      "verified": false,
+      "source": "사람인",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55893720",
+      "area": "서울",
+      "category": "mfg",
+      "visa_tags": [
+        "외국인 관련(원문확인)"
+      ],
+      "intl_basis": "제목: \"외국인\"",
+      "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "INC-2612110000154",
+      "company": "(주)잡바이블",
+      "title": "단순 조립 사원 모집/ 주간고정/ 자차출근/ F 비자 가능/ 월350이상",
+      "region": "충남 천안시 서북구 외",
+      "career": "경력무관",
+      "education": "학력무관",
+      "employment": "계약직",
+      "pay": "내규",
+      "deadline": "미기재",
       "note": "",
       "verified": true,
-      "source": "사람인",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55907948",
-      "area": "서울",
-      "category": "trade",
+      "source": "인크루트",
+      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612110000154",
+      "area": "충남·대전·세종",
+      "category": "mfg",
       "visa_tags": [
-        "외국인 가능"
+        "비자 지원"
       ],
+      "intl_basis": "제목: \"비자 가능\" · 비자/표기: 비자 지원",
       "korean_req": "미기재",
+      "lang_reqs": [],
+      "perks": [],
+      "first_seen": "2026-12-23"
+    },
+    {
+      "id": "INC-2612160001610",
+      "company": "(주)잡바이블",
+      "title": "단순 포장 모집 / 주간근무 / 경력 무관 / F 비자 가능 / 통근, 기숙사 가능",
+      "region": "경기 오산시 외",
+      "career": "경력무관",
+      "education": "학력무관",
+      "employment": "계약직",
+      "pay": "내규",
+      "deadline": "미기재",
+      "note": "",
+      "verified": true,
+      "source": "인크루트",
+      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612160001610",
+      "area": "경기",
+      "category": "logistics",
+      "visa_tags": [
+        "비자 지원"
+      ],
+      "intl_basis": "제목: \"비자 가능\" · 비자/표기: 비자 지원",
+      "korean_req": "미기재",
+      "lang_reqs": [],
       "perks": [
-        "정규직"
+        "기숙사"
       ],
       "first_seen": "2026-12-23"
     }

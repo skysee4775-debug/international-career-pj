@@ -109,7 +109,8 @@
     },
     "visaTags": {
       "비자 지원": "비자 지원",
-      "외국인 가능": "외국인 가능"
+      "외국인 가능": "외국인 가능",
+      "외국인 관련(원문확인)": "외국인 관련(원문확인)"
     },
     "koreanReq": {
       "TOPIK 5급↑": "TOPIK 5급↑",
@@ -118,7 +119,9 @@
       "TOPIK 1~2급↑": "TOPIK 1~2급↑",
       "한국어 가능": "한국어 가능",
       "외국어 우대": "외국어 우대",
-      "미기재": "미기재"
+      "미기재": "미기재",
+      "TOPIK(급수 원문확인)": "TOPIK(급수 원문확인)",
+      "KIIP(사회통합)": "KIIP(사회통합)"
     },
     "perks": {
       "기숙사": "기숙사",
@@ -277,7 +280,12 @@
     "navPrep": "면접 · 체크리스트",
     "navPrepSub": "10문항 Q&A·공식 사이트",
     "navOps": "패치노트 · 실행 이력",
-    "navOpsSub": "자동 수집·업데이트"
+    "navOpsSub": "자동 수집·업데이트",
+    "openGoogleMap": "Google 지도에서 열기 ↗",
+    "mapEmbedNote": "구글 지도로 근무지 위치를 표시합니다. 정확한 위치는 원문 공고 주소를 확인하세요.",
+    "metaIntlBasis": "외국인 채용 근거",
+    "metaLangReqs": "어학 · TOPIK 기준",
+    "langNoneChip": "어학: 미기재"
   },
   "en": {
     "title": "Global Career Map",
@@ -389,7 +397,8 @@
     },
     "visaTags": {
       "비자 지원": "Visa Support",
-      "외국인 가능": "Foreigners Welcome"
+      "외국인 가능": "Foreigners Welcome",
+      "외국인 관련(원문확인)": "Foreigner-related (verify)"
     },
     "koreanReq": {
       "TOPIK 5급↑": "TOPIK 5+",
@@ -398,7 +407,9 @@
       "TOPIK 1~2급↑": "TOPIK 1–2+",
       "한국어 가능": "Korean Required",
       "외국어 우대": "Foreign Lang. Preferred",
-      "미기재": "Not specified"
+      "미기재": "Not specified",
+      "TOPIK(급수 원문확인)": "TOPIK (check level)",
+      "KIIP(사회통합)": "KIIP"
     },
     "perks": {
       "기숙사": "Dormitory",
@@ -557,7 +568,12 @@
     "navPrep": "Interview & Checklist",
     "navPrepSub": "10 Q&As & official sites",
     "navOps": "Updates & Sync Log",
-    "navOpsSub": "Auto-sync & patch notes"
+    "navOpsSub": "Auto-sync & patch notes",
+    "openGoogleMap": "Open in Google Maps ↗",
+    "mapEmbedNote": "Location shown via Google Maps. Verify exact workplace address on the original posting.",
+    "metaIntlBasis": "Eligibility Evidence",
+    "metaLangReqs": "Language / TOPIK",
+    "langNoneChip": "Lang: N/A"
   },
   "vi": {
     "title": "Bản đồ Nghề nghiệp Toàn cầu",
@@ -669,7 +685,8 @@
     },
     "visaTags": {
       "비자 지원": "Hỗ trợ visa",
-      "외국인 가능": "Nhận người nước ngoài"
+      "외국인 가능": "Nhận người nước ngoài",
+      "외국인 관련(원문확인)": "Liên quan NNN (xem gốc)"
     },
     "koreanReq": {
       "TOPIK 5급↑": "TOPIK 5+",
@@ -678,7 +695,9 @@
       "TOPIK 1~2급↑": "TOPIK 1–2+",
       "한국어 가능": "Biết tiếng Hàn",
       "외국어 우대": "Ưu tiên ngoại ngữ",
-      "미기재": "Không ghi"
+      "미기재": "Không ghi",
+      "TOPIK(급수 원문확인)": "TOPIK (xem cấp)",
+      "KIIP(사회통합)": "KIIP"
     },
     "perks": {
       "기숙사": "Ký túc xá",
@@ -837,7 +856,12 @@
     "navPrep": "Phỏng vấn · Checklist",
     "navPrepSub": "10 câu hỏi & web chính thức",
     "navOps": "Cập nhật · Nhật ký",
-    "navOpsSub": "Tự động thu thập"
+    "navOpsSub": "Tự động thu thập",
+    "openGoogleMap": "Mở trên Google Maps ↗",
+    "mapEmbedNote": "Vị trí hiển thị bằng Google Maps. Vui lòng kiểm tra địa chỉ chính xác tại tin gốc.",
+    "metaIntlBasis": "Căn cứ tuyển người nước ngoài",
+    "metaLangReqs": "Ngoại ngữ / TOPIK",
+    "langNoneChip": "Ngoại ngữ: Chưa ghi"
   },
   "zh": {
     "title": "全球职业地图",
@@ -949,7 +973,8 @@
     },
     "visaTags": {
       "비자 지원": "支持签证",
-      "외국인 가능": "可招外国人"
+      "외국인 가능": "可招外国人",
+      "외국인 관련(원문확인)": "涉外岗位(需核对原帖)"
     },
     "koreanReq": {
       "TOPIK 5급↑": "TOPIK 5级↑",
@@ -958,7 +983,9 @@
       "TOPIK 1~2급↑": "TOPIK 1~2级↑",
       "한국어 가능": "需懂韩语",
       "외국어 우대": "外语优先",
-      "미기재": "未注明"
+      "미기재": "未注明",
+      "TOPIK(급수 원문확인)": "TOPIK(等级需核对)",
+      "KIIP(사회통합)": "KIIP(社会统合)"
     },
     "perks": {
       "기숙사": "提供宿舍",
@@ -1117,7 +1144,12 @@
     "navPrep": "面试 · 清单",
     "navPrepSub": "10题问答与官方网站",
     "navOps": "更新日志 · 采集记录",
-    "navOpsSub": "自动采集与版本记录"
+    "navOpsSub": "自动采集与版本记录",
+    "openGoogleMap": "在 Google 地图中打开 ↗",
+    "mapEmbedNote": "通过 Google 地图显示工作地点，准确地址请核对原帖。",
+    "metaIntlBasis": "招收外国人依据",
+    "metaLangReqs": "语言 / TOPIK 标准",
+    "langNoneChip": "语言: 未注明"
   },
   "ja": {
     "title": "グローバル・キャリアマップ",
@@ -1229,7 +1261,8 @@
     },
     "visaTags": {
       "비자 지원": "ビザ支援",
-      "외국인 가능": "外国人可"
+      "외국인 가능": "外国人可",
+      "외국인 관련(원문확인)": "外国人関連(原文確認)"
     },
     "koreanReq": {
       "TOPIK 5급↑": "TOPIK 5級↑",
@@ -1238,7 +1271,9 @@
       "TOPIK 1~2급↑": "TOPIK 1〜2級↑",
       "한국어 가능": "韓国語可",
       "외국어 우대": "外国語優遇",
-      "미기재": "未記載"
+      "미기재": "未記載",
+      "TOPIK(급수 원문확인)": "TOPIK(級数は原文確認)",
+      "KIIP(사회통합)": "KIIP(社会統合)"
     },
     "perks": {
       "기숙사": "寮あり",
@@ -1397,7 +1432,12 @@
     "navPrep": "面接 · チェックリスト",
     "navPrepSub": "10問Q&A・公式サイト",
     "navOps": "更新履歴 · 実行ログ",
-    "navOpsSub": "自動収集・更新情報"
+    "navOpsSub": "自動収集・更新情報",
+    "openGoogleMap": "Google マップで開く ↗",
+    "mapEmbedNote": "Google マップで勤務地を表示しています。正確な住所は原文求人をご確認ください。",
+    "metaIntlBasis": "外国人採用の根拠",
+    "metaLangReqs": "語学・TOPIK 基準",
+    "langNoneChip": "語学: 未記載"
   },
   "uz": {
     "title": "Global Karyera Xaritasi",
@@ -1509,7 +1549,8 @@
     },
     "visaTags": {
       "비자 지원": "Viza ko‘magi",
-      "외국인 가능": "Chet elliklar mumkin"
+      "외국인 가능": "Chet elliklar mumkin",
+      "외국인 관련(원문확인)": "Chet ellik (aslini tekshiring)"
     },
     "koreanReq": {
       "TOPIK 5급↑": "TOPIK 5+",
@@ -1518,7 +1559,9 @@
       "TOPIK 1~2급↑": "TOPIK 1–2+",
       "한국어 가능": "Koreys tili kerak",
       "외국어 우대": "Chet tili ustun",
-      "미기재": "Ko‘rsatilmagan"
+      "미기재": "Ko‘rsatilmagan",
+      "TOPIK(급수 원문확인)": "TOPIK (darajani tekshiring)",
+      "KIIP(사회통합)": "KIIP"
     },
     "perks": {
       "기숙사": "Yotoqxona",
@@ -1677,7 +1720,12 @@
     "navPrep": "Suhbat · Ro‘yxat",
     "navPrepSub": "10 savol va rasmiy saytlar",
     "navOps": "Yangilik · Loglar",
-    "navOpsSub": "Avto-yig‘ish tarixi"
+    "navOpsSub": "Avto-yig‘ish tarixi",
+    "openGoogleMap": "Google Maps’da ochish ↗",
+    "mapEmbedNote": "Google Maps orqali joylashuv ko‘rsatiladi. Aniq manzilni asl e’londa tekshiring.",
+    "metaIntlBasis": "Chet elliklar uchun asos",
+    "metaLangReqs": "Til / TOPIK talabi",
+    "langNoneChip": "Til: Ko‘rsatilmagan"
   },
   "mn": {
     "title": "Глобал Карьер Газрын Зураг",
@@ -1789,7 +1837,8 @@
     },
     "visaTags": {
       "비자 지원": "Виз дэмжинэ",
-      "외국인 가능": "Гадаад хүн авна"
+      "외국인 가능": "Гадаад хүн авна",
+      "외국인 관련(원문확인)": "Гадаад холбоотой (эх зар шалга)"
     },
     "koreanReq": {
       "TOPIK 5급↑": "TOPIK 5+",
@@ -1798,7 +1847,9 @@
       "TOPIK 1~2급↑": "TOPIK 1–2+",
       "한국어 가능": "Солонгос хэлтэй",
       "외국어 우대": "Гадаад хэл давуу",
-      "미기재": "Бичээгүй"
+      "미기재": "Бичээгүй",
+      "TOPIK(급수 원문확인)": "TOPIK (түвшинг шалга)",
+      "KIIP(사회통합)": "KIIP"
     },
     "perks": {
       "기숙사": "Дотуур байр",
@@ -1957,6 +2008,11 @@
     "navPrep": "Ярилцлага · Жагсаалт",
     "navPrepSub": "10 асуулт, албан сайт",
     "navOps": "Шинэчлэл · Түүх",
-    "navOpsSub": "Автомат цуглуулга"
+    "navOpsSub": "Автомат цуглуулга",
+    "openGoogleMap": "Google Maps дээр нээх ↗",
+    "mapEmbedNote": "Google Maps-аар байршил харуулна. Яг хаягийг эх зараас шалгана уу.",
+    "metaIntlBasis": "Гадаад ажилтны үндэслэл",
+    "metaLangReqs": "Хэл / TOPIK шаардлага",
+    "langNoneChip": "Хэл: Бичээгүй"
   }
 }

@@ -6,11 +6,13 @@ import {
   applyEmpInfo,
   classifyIntlCategory,
   daysUntil,
+  extractAddressFromText,
   extractIncruitCompanyUrl,
+  extractIntlEvidence,
   extractKoreanReq,
+  extractLangTags,
   extractPayFromText,
   extractPerks,
-  extractVisaTags,
   getKstNow,
   isDryRun,
   nextMonOrThuKst,
@@ -23,6 +25,7 @@ import {
   propagateEmpCountsByCompany,
   readJson,
   sanitizeSearchUrl,
+  stripBoilerplateHtml,
   writeJson,
   writeOutputs,
 } from './common.mjs';
@@ -30,9 +33,9 @@ import {
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const { today, dow } = getKstNow();
 const dryRun = isDryRun();
+const freshRun = process.argv.includes('--fresh');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const INTL_SIGNAL_RE = /외국인|유학생|E-?7|E-?7-?4|F-?2-?R|D-?10|비자\s*(?:지원|발급|전환|가능)|TOPIK|토픽|다문화|해외\s*영업|통번역|글로벌\s*인재/i;
 const EXCLUDE_RE = /재개발|재건축|불법|도박|성인|유흥|다단계|대리운전|택배\s*지입/i;
 
 function decodeHtml(str) {
@@ -96,16 +99,20 @@ function parseWork24Pay(raw) {
 function enrichPosting(c, detailText = '') {
   const full = `${c.company} ${c.title} ${c.sector || ''} ${c.note || ''} ${detailText}`;
   if (EXCLUDE_RE.test(full)) return null;
-  const visaTags = extractVisaTags(full);
-  if (!visaTags.length && !INTL_SIGNAL_RE.test(full)) return null;
+  const ev = extractIntlEvidence(`${c.company} ${c.title}`, `${c.sector || ''} ${c.note || ''} ${detailText}`);
+  if (!ev) return null;
   if ((!c.pay || c.pay === '내규' || c.pay === '미기재') && detailText) {
     const foundPay = extractPayFromText(detailText);
     if (foundPay) c.pay = foundPay;
   }
+  const addr = extractAddressFromText(detailText);
+  if (addr) c.address = addr;
   c.area = parseArea(c.region);
   c.category = classifyIntlCategory(c.title, `${c.note || ''} ${detailText}`, c.sector);
-  c.visa_tags = visaTags.length ? visaTags : ['외국인 가능'];
+  c.visa_tags = ev.tags;
+  c.intl_basis = ev.basis;
   c.korean_req = extractKoreanReq(full);
+  c.lang_reqs = extractLangTags(full);
   c.perks = extractPerks(full, c.employment);
   c.first_seen = c.first_seen || today;
   delete c.sector;
@@ -113,7 +120,7 @@ function enrichPosting(c, detailText = '') {
 }
 
 async function collectWork24(existingIds, checks) {
-  const keywords = ['외국인', '유학생', 'E-7', 'F-2-R', 'TOPIK', '비자 지원', '해외영업'];
+  const keywords = ['외국인', '유학생', 'E-7', 'F-2-R', 'TOPIK', '비자 지원'];
   const rawList = [];
   let okQ = 0;
   for (const kw of keywords) {
@@ -162,15 +169,15 @@ async function collectWork24(existingIds, checks) {
   let detailCount = 0;
   for (const c of uniq.values()) {
     let detailTxt = '';
-    if (!existingIds.has(c.id) && detailCount < 15) {
+    if (!existingIds.has(c.id) && detailCount < 30) {
       try {
         const h = await fetchHtml(c.url);
         detailCount++;
         applyEmpInfo(c, parseEmpCountFromWork24(h));
         if (/기간의 정함이 없는/.test(h)) c.employment = '정규직(기간의 정함 없음)';
-        detailTxt = decodeHtml(h).slice(0, 6000);
+        detailTxt = stripBoilerplateHtml(h).slice(0, 6000);
         c.verified = true;
-        await sleep(250);
+        await sleep(200);
       } catch {
         // leave unverified
       }
@@ -221,7 +228,7 @@ async function collectJobKorea(existingIds, checks) {
   let detailCount = 0;
   for (const c of uniq.values()) {
     let detailTxt = '';
-    if (!existingIds.has(c.id) && detailCount < 10) {
+    if (!existingIds.has(c.id) && detailCount < 25) {
       try {
         const h = await fetchHtml(c.url);
         detailCount++;
@@ -234,11 +241,12 @@ async function collectJobKorea(existingIds, checks) {
             if (jp.educationRequirements) c.education = normalizeEdu(jp.educationRequirements);
             const vt = String(jp.validThrough || '').slice(0, 10);
             if (ISO_DATE_RE.test(vt)) c.deadline = vt >= addDaysIso(today, 180) ? '상시' : vt;
-            detailTxt += ' ' + String(jp.description || '').slice(0, 1500);
+            detailTxt += ' ' + stripBoilerplateHtml(String(jp.description || '')).slice(0, 2500);
           } catch { /* ignore */ }
         }
+        if (!detailTxt.trim()) detailTxt = stripBoilerplateHtml(h).slice(0, 4000);
         c.verified = true;
-        await sleep(300);
+        await sleep(250);
       } catch { /* ignore */ }
     }
     const enriched = enrichPosting(c, detailTxt);
@@ -301,7 +309,7 @@ async function collectSaramin(existingIds, checks) {
   for (const c of uniq.values()) {
     let detailTxt = '';
     const recM = c.url.match(/rec_idx=(\d+)/);
-    if (!existingIds.has(c.id) && empCount < 12 && recM) {
+    if (!existingIds.has(c.id) && empCount < 25 && recM) {
       try {
         const res = await fetch('https://www.saramin.co.kr/zf_user/jobs/relay/view-ajax', {
           method: 'POST',
@@ -314,9 +322,9 @@ async function collectSaramin(existingIds, checks) {
           empCount++;
           const ajaxHtml = await res.text();
           applyEmpInfo(c, parseEmpCountFromSaraminAjax(ajaxHtml));
-          detailTxt = decodeHtml(ajaxHtml).slice(0, 6000);
+          detailTxt = stripBoilerplateHtml(ajaxHtml).slice(0, 6000);
         }
-        await sleep(250);
+        await sleep(200);
       } catch { /* ignore */ }
     }
     const enriched = enrichPosting(c, detailTxt);
@@ -374,17 +382,17 @@ async function collectIncruit(existingIds, checks) {
   let empCount = 0;
   for (const c of uniq.values()) {
     let detailTxt = '';
-    if (!existingIds.has(c.id) && empCount < 6) {
+    if (!existingIds.has(c.id) && empCount < 15) {
       try {
         const h = await fetchHtml(c.url, 'euc-kr');
-        detailTxt = decodeHtml(h).slice(0, 6000);
+        detailTxt = stripBoilerplateHtml(h).slice(0, 6000);
         const coUrl = extractIncruitCompanyUrl(h);
         if (coUrl) {
           const ch = await fetchHtml(coUrl, 'euc-kr');
           empCount++;
           applyEmpInfo(c, parseEmpCountFromIncruitCompany(ch));
         }
-        await sleep(250);
+        await sleep(200);
       } catch { /* ignore */ }
     }
     const enriched = enrichPosting(c, detailTxt);
@@ -396,7 +404,7 @@ async function collectIncruit(existingIds, checks) {
 
 // ---------- 실행 ----------
 const data = readJson(DATA_PATH);
-const existing = Array.isArray(data.items) ? data.items : [];
+const existing = freshRun ? [] : (Array.isArray(data.items) ? data.items : []);
 const existingIds = new Set(existing.map((x) => String(x.id)));
 const existingKeys = new Set(existing.map((x) => `${normCo(x.company)}|${String(x.title || '').replace(/\s+/g, '')}`));
 const checks = [];

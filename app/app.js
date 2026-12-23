@@ -21,12 +21,12 @@
     ['done', 'stDone'],
   ];
   const VISA_COMPAT = {
-    'D-2': ['D-10', 'E-7', 'F-2-R', '비자 지원', '외국인 가능'],
-    'D-10': ['D-10', 'E-7', 'F-2-R', '비자 지원', '외국인 가능'],
-    'E-7': ['E-7', 'F-2-R', 'F-2', '비자 지원', '외국인 가능'],
-    'E-9': ['E-7-4', 'F-2-R', '비자 지원', '외국인 가능'],
-    'F-2': ['F-2', 'F-2-R', 'E-7', 'E-7-4', '비자 지원', '외국인 가능'],
-    'F-4': ['F-4', 'F-2', 'F-2-R', 'E-7', 'E-7-4', '비자 지원', '외국인 가능'],
+    'D-2': ['D-10', 'E-7', 'F-2-R', '비자 지원', '외국인 가능', '외국인 관련(원문확인)'],
+    'D-10': ['D-10', 'E-7', 'F-2-R', '비자 지원', '외국인 가능', '외국인 관련(원문확인)'],
+    'E-7': ['E-7', 'F-2-R', 'F-2', '비자 지원', '외국인 가능', '외국인 관련(원문확인)'],
+    'E-9': ['E-7-4', 'F-2-R', '비자 지원', '외국인 가능', '외국인 관련(원문확인)'],
+    'F-2': ['F-2', 'F-2-R', 'E-7', 'E-7-4', '비자 지원', '외국인 가능', '외국인 관련(원문확인)'],
+    'F-4': ['F-4', 'F-2', 'F-2-R', 'E-7', 'E-7-4', '비자 지원', '외국인 가능', '외국인 관련(원문확인)'],
   };
   const TOPIK_REQ_LEVEL = {
     'TOPIK 5급↑': 5,
@@ -457,15 +457,22 @@
       const d = dday(it.deadline);
       const dTxt = d === null ? (it.deadline === '상시' ? t('dOpen') : t('dUnknown')) : (d === 0 ? 'D-day' : 'D-' + d);
       const isSaved = S.saved.has(String(it.id));
+      const basisTip = it.intl_basis ? ` title="${esc(it.intl_basis)}"` : '';
       const visas = (it.visa_tags || []).map((v) => {
         const isRoute = ['D-10', 'E-7', 'E-7-4', 'F-2-R'].includes(v);
+        const cls = v === '외국인 관련(원문확인)' ? 'chip warn' : 'chip visa';
         return isRoute
-          ? `<button type="button" class="chip visa" data-visa-jump="${esc(v)}">${esc(tVal('visaTags', v))}</button>`
-          : `<span class="chip visa">${esc(tVal('visaTags', v))}</span>`;
+          ? `<button type="button" class="${cls}"${basisTip} data-visa-jump="${esc(v)}">${esc(tVal('visaTags', v))}</button>`
+          : `<span class="${cls}"${basisTip}>${esc(tVal('visaTags', v))}</span>`;
       }).join('');
       const perks = (it.perks || []).map((p) => `<span class="chip ok">${esc(tVal('perks', p))}</span>`).join('');
       const empTxt = it.emp_count ? (it.emp_count_label || `${Number(it.emp_count).toLocaleString()}명`) : '';
-      const korChip = it.korean_req && it.korean_req !== '미기재' ? `<span class="chip warn">${esc(tVal('koreanReq', it.korean_req))}</span>` : '';
+      const langArr = Array.isArray(it.lang_reqs) && it.lang_reqs.length
+        ? it.lang_reqs
+        : (it.korean_req && it.korean_req !== '미기재' ? [it.korean_req] : []);
+      const langChips = langArr.length
+        ? langArr.slice(0, 3).map((lr) => `<span class="chip warn">${esc(tVal('koreanReq', lr))}</span>`).join('')
+        : `<span class="chip">${esc(t('langNoneChip'))}</span>`;
       const app = S.apps[String(it.id)];
       const stChip = app && app.status !== 'saved' ? `<span class="chip t3">${esc(statusLabel(app.status))}</span>` : '';
       return `<article class="job-card">
@@ -476,7 +483,7 @@
           </div>
           <span class="dday${d !== null && d <= 7 ? ' u' : ''}">${esc(dTxt)}</span>
         </div>
-        <div class="badges"><span class="chip">${esc(catName(it.category))}</span>${visas}${korChip}${perks}${stChip}</div>
+        <div class="badges"><span class="chip">${esc(catName(it.category))}</span>${visas}${langChips}${perks}${stChip}</div>
         <div class="job-meta"><span>${esc(it.region || t('dUnknown'))}</span><span>${esc(it.career || t('careerAny'))}</span><span>${esc(it.pay || t('payNeg'))}</span><span>${esc(it.source || '')}</span></div>
         <div class="job-acts">
           <a class="btn" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">${esc(t('viewPost'))}</a>
@@ -487,47 +494,16 @@
     }).join('');
   }
 
-  function loadKakaoAndRenderMap(query) {
-    const key = String(S.config?.kakaoMapAppKey || '').trim();
-    const canvas = $('#jdlg-map-canvas');
+  function renderGoogleMap(query) {
+    const hlMap = { ko: 'ko', en: 'en', vi: 'vi', zh: 'zh-CN', ja: 'ja', uz: 'uz', mn: 'mn' };
+    const hl = hlMap[S.lang] || 'ko';
+    const q = String(query || '').trim();
+    const frame = $('#jdlg-gmap-frame');
+    const link = $('#jdlg-gmap-link');
     const note = $('#jdlg-map-note');
-    if (!key) {
-      canvas.hidden = true;
-      note.textContent = t('mapNoKey');
-      return;
-    }
-    canvas.hidden = false;
-    note.textContent = t('mapKeyHint');
-    const render = () => {
-      if (!window.kakao || !window.kakao.maps || !window.kakao.maps.services) {
-        canvas.hidden = true;
-        note.textContent = t('mapNoKey');
-        return;
-      }
-      const ps = new window.kakao.maps.services.Places();
-      ps.keywordSearch(query, (data, status) => {
-        if (status !== window.kakao.maps.services.Status.OK || !data.length) {
-          canvas.hidden = true;
-          note.textContent = query;
-          return;
-        }
-        const pos = new window.kakao.maps.LatLng(data[0].y, data[0].x);
-        const map = new window.kakao.maps.Map(canvas, { center: pos, level: 5 });
-        new window.kakao.maps.Marker({ map, position: pos });
-        note.textContent = data[0].road_address_name || data[0].address_name || query;
-      });
-    };
-    if (S.kakaoLoaded) {
-      render();
-      return;
-    }
-    const s = document.createElement('script');
-    s.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(key)}&libraries=services&autoload=false`;
-    s.onload = () => {
-      window.kakao.maps.load(() => { S.kakaoLoaded = true; render(); });
-    };
-    s.onerror = () => { canvas.hidden = true; note.textContent = t('mapNoKey'); };
-    document.head.appendChild(s);
+    if (frame) frame.src = `https://maps.google.com/maps?q=${encodeURIComponent(q)}&hl=${encodeURIComponent(hl)}&z=15&output=embed`;
+    if (link) link.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+    if (note) note.textContent = `${q ? q + ' — ' : ''}${t('mapEmbedNote')}`;
   }
 
   function openJobDlg(id) {
@@ -537,16 +513,20 @@
     const empTxt = it.emp_count ? (it.emp_count_label || `${Number(it.emp_count).toLocaleString()}명`) : t('dUnknown');
     $('#jdlg-co').textContent = it.company;
     $('#jdlg-title').textContent = it.title;
-    const visas = (it.visa_tags || []).map((v) => `<span class="chip visa">${esc(tVal('visaTags', v))}</span>`).join('');
+    const visas = (it.visa_tags || []).map((v) => `<span class="${v === '외국인 관련(원문확인)' ? 'chip warn' : 'chip visa'}">${esc(tVal('visaTags', v))}</span>`).join('');
     const perks = (it.perks || []).map((p) => `<span class="chip ok">${esc(tVal('perks', p))}</span>`).join('');
     $('#jdlg-badges').innerHTML = `<span class="chip">${esc(catName(it.category))}</span>${visas}${perks}`;
+    const langDisplay = Array.isArray(it.lang_reqs) && it.lang_reqs.length
+      ? it.lang_reqs.map((lr) => tVal('koreanReq', lr)).join(', ')
+      : tVal('koreanReq', it.korean_req || '미기재');
     const rows = [
-      [t('fArea'), it.region || t('dUnknown')],
+      [t('metaIntlBasis'), it.intl_basis || '원문 확인 필요'],
+      [t('metaLangReqs'), langDisplay],
+      [t('fArea'), it.address || it.region || t('dUnknown')],
       [t('metaDetailPay'), it.pay || t('payNeg')],
       [t('metaDetailSize'), empTxt],
       [t('metaDetailEdu'), it.education || t('dUnknown')],
       [t('metaDetailEmp'), it.employment || t('dUnknown')],
-      [t('metaDetailKorean'), tVal('koreanReq', it.korean_req || '미기재')],
       [t('metaDetailDeadline'), it.deadline === '상시' ? t('dOpen') : (it.deadline || t('dUnknown'))],
       [t('metaDetailSource'), `${it.source || ''} · ${it.first_seen || ''}`],
     ];
@@ -554,11 +534,9 @@
     $('#jdlg-url').href = safeUrl(it.url);
     $('#jdlg-save').textContent = S.saved.has(S.activeJobId) ? t('savedBtn') : t('saveBtn');
 
-    const mapQuery = [it.region && it.region !== '미기재' ? it.region : '', it.company].filter(Boolean).join(' ').trim();
-    $('#jdlg-kakao').href = `https://map.kakao.com/?q=${encodeURIComponent(mapQuery)}`;
-    $('#jdlg-naver').href = `https://map.naver.com/p/search/${encodeURIComponent(mapQuery)}`;
+    const mapQuery = it.address || [it.region && it.region !== '미기재' ? it.region : '', it.company].filter(Boolean).join(' ').trim();
     $('#jdlg-copy').dataset.copyText = mapQuery;
-    loadKakaoAndRenderMap(mapQuery);
+    renderGoogleMap(mapQuery);
 
     const existing = S.apps[S.activeJobId];
     $('#jdlg-status').value = existing?.status || 'saved';
