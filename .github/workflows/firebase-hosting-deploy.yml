@@ -8,13 +8,19 @@ on:
 
 jobs:
   deploy:
-    if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_GLOBAL_CAREER != '' }}
     runs-on: ubuntu-latest
+    env:
+      HAS_FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_GLOBAL_CAREER != '' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Skip notice (secret missing)
+        if: env.HAS_FIREBASE_SA != 'true'
+        run: echo "FIREBASE_SERVICE_ACCOUNT_GLOBAL_CAREER secret is not configured yet. Skipping Firebase Hosting deploy."
+
       - name: Deploy live site
+        if: env.HAS_FIREBASE_SA == 'true'
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
