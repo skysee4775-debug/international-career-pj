@@ -298,7 +298,11 @@
     "vpColBase": "충족(주중)",
     "vpColBonus": "우대(주중)",
     "vpColBreak": "주말 · 방학",
-    "vpD2Note": "성적 C(2.0)↑ · 동시 최대 2곳 · 반드시 출입국 최종 승인 후 근무 시작 (건설·유흥·배달대행 금지, 제조업 원칙 제한·TOPIK 4급↑ 예외 등 HiKorea·1345 최신 기준 확인)"
+    "vpD2Note": "성적 C(2.0)↑ · 동시 최대 2곳 · 반드시 출입국 최종 승인 후 근무 시작 (건설·유흥·배달대행 금지, 제조업 원칙 제한·TOPIK 4급↑ 예외 등 HiKorea·1345 최신 기준 확인)",
+    "pagerPrev": "← 이전",
+    "pagerNext": "다음 →",
+    "pagerFmt": "표시 {from}~{to}건 / 전체 {total}건 ({page}/{pages}페이지)",
+    "vpAllOpt": "전체 비자"
   },
   "en": {
     "title": "Global Career Map",
@@ -599,7 +603,11 @@
     "vpColBase": "Met (Wkday)",
     "vpColBonus": "Bonus (Wkday)",
     "vpColBreak": "Wknd / Break",
-    "vpD2Note": "GPA C(2.0)+ · Max 2 workplaces · Start ONLY after final approval (Construction/nightlife/delivery banned; manufacturing restricted—check TOPIK 4+ exception on HiKorea 1345)"
+    "vpD2Note": "GPA C(2.0)+ · Max 2 workplaces · Start ONLY after final approval (Construction/nightlife/delivery banned; manufacturing restricted—check TOPIK 4+ exception on HiKorea 1345)",
+    "pagerPrev": "← Prev",
+    "pagerNext": "Next →",
+    "pagerFmt": "Showing {from}–{to} / {total} ({page}/{pages})",
+    "vpAllOpt": "All Visas"
   },
   "vi": {
     "title": "Bản đồ Nghề nghiệp Toàn cầu",
@@ -900,7 +908,11 @@
     "vpColBase": "Đạt (T2–6)",
     "vpColBonus": "Ưu đãi (T2–6)",
     "vpColBreak": "Cuối tuần / Nghỉ",
-    "vpD2Note": "Điểm C(2.0)+ · Tối đa 2 nơi · Chỉ đi làm SAU khi có duyệt chính thức (Cấm xây dựng/giải trí/giao hàng; sản xuất hạn chế—xem HiKorea 1345)"
+    "vpD2Note": "Điểm C(2.0)+ · Tối đa 2 nơi · Chỉ đi làm SAU khi có duyệt chính thức (Cấm xây dựng/giải trí/giao hàng; sản xuất hạn chế—xem HiKorea 1345)",
+    "pagerPrev": "← Trước",
+    "pagerNext": "Sau →",
+    "pagerFmt": "Hiển thị {from}–{to} / {total} ({page}/{pages})",
+    "vpAllOpt": "Tất cả visa"
   },
   "zh": {
     "title": "全球职业地图",
@@ -1201,7 +1213,11 @@
     "vpColBase": "达标(平日)",
     "vpColBonus": "优待(平日)",
     "vpColBreak": "周末 / 假期",
-    "vpD2Note": "成绩C(2.0)↑ · 最多2处 · 须获最终批准后方可上岗（严禁建筑/娱乐/外卖配送；制造业原则受限—请核对 HiKorea 1345）"
+    "vpD2Note": "成绩C(2.0)↑ · 最多2处 · 须获最终批准后方可上岗（严禁建筑/娱乐/外卖配送；制造业原则受限—请核对 HiKorea 1345）",
+    "pagerPrev": "← 上一页",
+    "pagerNext": "下一页 →",
+    "pagerFmt": "显示 {from}–{to} / 共 {total} 条（第 {page}/{pages} 页）",
+    "vpAllOpt": "全部签证"
   },
   "ja": {
     "title": "グローバル・キャリアマップ",
@@ -1502,7 +1518,11 @@
     "vpColBase": "充足(平日)",
     "vpColBonus": "優遇(平日)",
     "vpColBreak": "週末・休暇",
-    "vpD2Note": "成績C(2.0)↑・最大2か所・必ず最終承認後に勤務開始（建設/風俗/配達代行禁止、製造業原則制限—HiKorea 1345確認）"
+    "vpD2Note": "成績C(2.0)↑・最大2か所・必ず最終承認後に勤務開始（建設/風俗/配達代行禁止、製造業原則制限—HiKorea 1345確認）",
+    "pagerPrev": "← 前へ",
+    "pagerNext": "次へ →",
+    "pagerFmt": "表示 {from}〜{to}件 / 全 {total}件（{page}/{pages}ページ）",
+    "vpAllOpt": "すべてのビザ"
   },
   "uz": {
     "title": "Global Karyera Xaritasi",
@@ -1803,7 +1823,11 @@
     "vpColBase": "Bajarilsa",
     "vpColBonus": "Imtiyoz",
     "vpColBreak": "Ta’til / Dam olish",
-    "vpD2Note": "Baho C(2.0)+ · Maks 2 joy · Yakuniy ruxsatdan keyin boshlang (Qurilish/yetkazib berish taqiqlangan — HiKorea 1345)"
+    "vpD2Note": "Baho C(2.0)+ · Maks 2 joy · Yakuniy ruxsatdan keyin boshlang (Qurilish/yetkazib berish taqiqlangan — HiKorea 1345)",
+    "pagerPrev": "← Oldingi",
+    "pagerNext": "Keyingi →",
+    "pagerFmt": "{from}–{to} / {total} ({page}/{pages})",
+    "vpAllOpt": "Barcha vizalar"
   },
   "mn": {
     "title": "Глобал Карьер Газрын Зураг",
@@ -2104,6 +2128,10 @@
     "vpColBase": "Хангасан",
     "vpColBonus": "Давуу",
     "vpColBreak": "Амралтын өдөр",
-    "vpD2Note": "Дүн C(2.0)+ · Дээд тал 2 газар · Эцсийн зөвшөөрөл гарсны дараа эхэл (Барилга/хүргэлт хориотой — HiKorea 1345)"
+    "vpD2Note": "Дүн C(2.0)+ · Дээд тал 2 газар · Эцсийн зөвшөөрөл гарсны дараа эхэл (Барилга/хүргэлт хориотой — HiKorea 1345)",
+    "pagerPrev": "← Өмнөх",
+    "pagerNext": "Дараах →",
+    "pagerFmt": "{from}–{to} / нийт {total} ({page}/{pages})",
+    "vpAllOpt": "Бүх виз"
   }
 }

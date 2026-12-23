@@ -67,9 +67,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font
 .tb-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pill-btn{font:inherit;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 1px 2px rgba(15,23,42,.03);white-space:nowrap}
 .pill-btn:hover{border-color:var(--accent);color:var(--accent)}
-.pill-select-wrap{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px 0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);box-shadow:0 1px 2px rgba(15,23,42,.03)}
-.pill-lbl{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
-.pill-select{font:inherit;border:0;background:transparent;color:var(--ink);font-size:13px;font-weight:700;padding:6px 4px;cursor:pointer;outline:none;min-height:36px}
 .sb-open-btn{display:none}
 .lang-wrap{position:relative}
 .lang-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:168px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px;display:grid;gap:2px;z-index:50}
@@ -97,12 +94,33 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font
 .sbtn.danger{color:var(--urg);border-color:var(--line)}
 .sbtn.danger:hover{border-color:var(--urg);background:var(--urg-bg);color:var(--urg)}
 
-/* 빠른 시작 진단 카드 */
+/* 빠른 시작 진단 카드 (상단 입력 / 하단 요약) */
 .quick-card{display:grid;gap:14px}
 .quick-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .quick-head h2{margin:0;font-size:20px;letter-spacing:-.02em}
 .quick-badge{background:var(--accent-bg);color:var(--accent);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
-.pf-result-box{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:14px;background:var(--sunken);border:1px solid var(--line)}
+.pf-inputs-3col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:740px){.pf-inputs-3col{grid-template-columns:1fr}}
+.pf-result-card{display:grid;gap:12px}
+
+/* 페이지네이션 */
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:8px 0 4px}
+.pg-btn{font:inherit;min-width:40px;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13.5px;font-weight:600;cursor:pointer}
+.pg-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.pg-btn[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .pg-btn[aria-current="page"]{color:#0d111d}
+.pg-btn:disabled{opacity:.42;cursor:not-allowed}
+
+/* 아코디언 카드 & F-2-R 시·도 아코디언 */
+.acc-card > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:17.5px;font-weight:700;min-height:40px;user-select:none}
+.acc-card > summary::-webkit-details-marker{display:none}
+.acc-chev{flex:none;color:var(--muted);font-size:14px;transition:transform .16s ease}
+.acc-card:not([open]) > summary .acc-chev{transform:rotate(-90deg)}
+.f2r-acc-list{display:grid;gap:8px}
+.f2r-acc{border:1px solid var(--line);border-radius:12px;background:var(--sunken);padding:4px 12px}
+.f2r-acc > summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:6px 0;font-weight:700;font-size:14px}
+.f2r-acc > summary::-webkit-details-marker{display:none}
+.f2r-acc .f2r-tags{padding:4px 0 10px}
 
 /* 채용공고 */
 .scope-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}

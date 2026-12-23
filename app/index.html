@@ -134,19 +134,6 @@
         </div>
       </div>
       <div class="tb-ctrl">
-        <label class="pill-select-wrap" for="hd-visa-select">
-          <span class="pill-lbl" data-i18n="quickVisaLbl">내 비자</span>
-          <select id="hd-visa-select" class="pill-select">
-            <option value="" data-i18n="quickVisaPh">비자 고르기</option>
-            <option value="D-2">D-2</option>
-            <option value="D-10">D-10</option>
-            <option value="E-7">E-7</option>
-            <option value="E-9">E-9</option>
-            <option value="F-2">F-2 / F-2-R</option>
-            <option value="F-4">F-4</option>
-            <option value="OTHER">OTHER</option>
-          </select>
-        </label>
         <div class="lang-wrap">
           <button type="button" class="pill-btn" id="lang-btn" aria-haspopup="listbox" aria-expanded="false">🌐 한국어 ▾</button>
           <div class="lang-menu" id="lang-menu" role="listbox" hidden></div>
@@ -188,6 +175,7 @@
         </div>
         <div id="jobs-count" class="note"></div>
         <div id="jobs-list" class="jobs-grid"></div>
+        <nav id="jobs-pager" class="pager" aria-label="페이지 이동"></nav>
       </section>
 
       <!-- 2. 내 지원관리 -->
@@ -220,77 +208,77 @@
         <div id="tr-list" class="tr-list"></div>
       </section>
 
-      <!-- 3. 내 진로·비자 진단 -->
+      <!-- 3. 내 진로·비자 진단 (상단 입력 / 하단 요약 수직 2단 배치) -->
       <section class="panel" id="p-profile" role="tabpanel" aria-labelledby="nav-profile" hidden>
         <div class="card quick-card">
           <div class="quick-head">
             <span class="quick-badge" data-i18n="quickStartBadge">빠른 시작</span>
             <h2 data-i18n="quickStartTitle">비자와 TOPIK · 희망 직무만 고르세요</h2>
           </div>
-          <div class="grid2">
-            <div style="display:grid;gap:10px;align-content:start">
-              <div class="fld">
-                <label for="pf-visa" data-i18n="pfVisaLabel">현재 체류자격 (비자)</label>
-                <select id="pf-visa">
-                  <option value="" data-i18n="pfOptNone">선택 안 함</option>
-                  <option value="D-2" data-i18n="visaOpt_D2">D-2 (유학 · 재학/졸업예정)</option>
-                  <option value="D-10" data-i18n="visaOpt_D10">D-10 (구직)</option>
-                  <option value="E-7" data-i18n="visaOpt_E7">E-7 (특정활동)</option>
-                  <option value="E-9" data-i18n="visaOpt_E9">E-9 (비전문취업)</option>
-                  <option value="F-2" data-i18n="visaOpt_F2">F-2 / F-2-R (거주·지역특화형)</option>
-                  <option value="F-4" data-i18n="visaOpt_F4">F-4 (재외동포)</option>
-                  <option value="OTHER" data-i18n="visaOpt_OTHER">기타 체류자격</option>
-                </select>
-              </div>
-              <div class="fld">
-                <label for="pf-topik" data-i18n="pfTopikLabel">한국어 능력 (TOPIK)</label>
-                <select id="pf-topik">
-                  <option value="" data-i18n="pfOptNone">선택 안 함</option>
-                  <option value="0" data-i18n="topikOpt_0">준비 중 / 미취득</option>
-                  <option value="2" data-i18n="topikOpt_2">TOPIK 1~2급</option>
-                  <option value="3" data-i18n="topikOpt_3">TOPIK 3급</option>
-                  <option value="4" data-i18n="topikOpt_4">TOPIK 4급</option>
-                  <option value="5" data-i18n="topikOpt_5">TOPIK 5~6급</option>
-                </select>
-              </div>
-              <div class="fld">
-                <label for="pf-area" data-i18n="pfAreaLabel">희망 근무 지역</label>
-                <select id="pf-area">
-                  <option value="" data-i18n="pfAreaAny">지역 무관</option>
-                  <option value="서울">서울</option>
-                  <option value="경기">경기</option>
-                  <option value="인천">인천</option>
-                  <option value="충남·대전·세종">충남·대전·세종</option>
-                  <option value="충북">충북</option>
-                  <option value="부산·울산·경남">부산·울산·경남</option>
-                  <option value="대구·경북">대구·경북</option>
-                  <option value="호남">호남</option>
-                  <option value="강원">강원</option>
-                  <option value="제주">제주</option>
-                </select>
-              </div>
-              <div class="fld">
-                <label data-i18n="pfCatsLabel">희망 직무군 (중복 선택 · 타전공 포함)</label>
-                <div class="tag-grid" id="pf-cats"></div>
-              </div>
+          <div class="pf-inputs-3col">
+            <div class="fld">
+              <label for="pf-visa" data-i18n="pfVisaLabel">현재 체류자격 (비자)</label>
+              <select id="pf-visa">
+                <option value="" data-i18n="pfOptNone">선택 안 함</option>
+                <option value="D-2" data-i18n="visaOpt_D2">D-2 (유학 · 재학/졸업예정)</option>
+                <option value="D-10" data-i18n="visaOpt_D10">D-10 (구직)</option>
+                <option value="E-7" data-i18n="visaOpt_E7">E-7 (특정활동)</option>
+                <option value="E-9" data-i18n="visaOpt_E9">E-9 (비전문취업)</option>
+                <option value="F-2" data-i18n="visaOpt_F2">F-2 / F-2-R (거주·지역특화형)</option>
+                <option value="F-4" data-i18n="visaOpt_F4">F-4 (재외동포)</option>
+                <option value="OTHER" data-i18n="visaOpt_OTHER">기타 체류자격</option>
+              </select>
             </div>
-
-            <div class="pf-result-box">
-              <h3 style="margin:0;font-size:16px" data-i18n="pfSummaryTitle">내 조건 요약 · 연결 경로</h3>
-              <div id="pf-summary" style="padding:12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:14px"></div>
-              <div id="pf-visa-guide"></div>
-              <div id="pf-visas" style="display:grid;gap:8px"></div>
-              <div id="pf-toast" class="toast" role="status" aria-live="polite" hidden></div>
-              <div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px solid var(--line)">
-                <button type="button" class="btn" id="pf-go-jobs" data-i18n="pfGoJobs">내 조건 맞춤 공고 보기 →</button>
-                <button type="button" class="sbtn" id="pf-export" data-i18n="pfExport">백업 저장</button>
-                <button type="button" class="sbtn" id="pf-import" data-i18n="pfImport">불러오기</button>
-                <button type="button" class="sbtn" id="pf-reset" data-i18n="pfReset">초기화</button>
-                <input type="file" id="pf-file" accept=".json,application/json" hidden>
-              </div>
-              <p class="note" data-i18n="pfPrivacy">모든 입력과 체크리스트 진행도는 내 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. 합격 확률이나 점수는 매기지 않고 필터·참고 경로로만 연결합니다.</p>
+            <div class="fld">
+              <label for="pf-topik" data-i18n="pfTopikLabel">한국어 능력 (TOPIK)</label>
+              <select id="pf-topik">
+                <option value="" data-i18n="pfOptNone">선택 안 함</option>
+                <option value="0" data-i18n="topikOpt_0">준비 중 / 미취득</option>
+                <option value="2" data-i18n="topikOpt_2">TOPIK 1~2급</option>
+                <option value="3" data-i18n="topikOpt_3">TOPIK 3급</option>
+                <option value="4" data-i18n="topikOpt_4">TOPIK 4급</option>
+                <option value="5" data-i18n="topikOpt_5">TOPIK 5~6급</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="pf-area" data-i18n="pfAreaLabel">희망 근무 지역</label>
+              <select id="pf-area">
+                <option value="" data-i18n="pfAreaAny">지역 무관</option>
+                <option value="서울">서울</option>
+                <option value="경기">경기</option>
+                <option value="인천">인천</option>
+                <option value="충남·대전·세종">충남·대전·세종</option>
+                <option value="충북">충북</option>
+                <option value="부산·울산·경남">부산·울산·경남</option>
+                <option value="대구·경북">대구·경북</option>
+                <option value="호남">호남</option>
+                <option value="강원">강원</option>
+                <option value="제주">제주</option>
+              </select>
             </div>
           </div>
+          <div class="fld">
+            <label data-i18n="pfCatsLabel">희망 직무군 (중복 선택 · 타전공 포함)</label>
+            <div class="tag-grid" id="pf-cats"></div>
+          </div>
+        </div>
+
+        <div class="card pf-result-card">
+          <div class="sec-head">
+            <h2 data-i18n="pfSummaryTitle">내 조건 요약 · 연결 경로</h2>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <button type="button" class="btn" id="pf-go-jobs" data-i18n="pfGoJobs">내 조건 맞춤 공고 보기 →</button>
+              <button type="button" class="sbtn" id="pf-export" data-i18n="pfExport">백업 저장</button>
+              <button type="button" class="sbtn" id="pf-import" data-i18n="pfImport">불러오기</button>
+              <button type="button" class="sbtn" id="pf-reset" data-i18n="pfReset">초기화</button>
+              <input type="file" id="pf-file" accept=".json,application/json" hidden>
+            </div>
+          </div>
+          <div id="pf-summary" style="padding:12px 14px;border-radius:10px;background:var(--sunken);border:1px solid var(--line);font-size:14px"></div>
+          <div id="pf-visa-guide"></div>
+          <div id="pf-visas" style="display:grid;gap:8px"></div>
+          <div id="pf-toast" class="toast" role="status" aria-live="polite" hidden></div>
+          <p class="note" data-i18n="pfPrivacy">모든 입력과 체크리스트 진행도는 내 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. 합격 확률이나 점수는 매기지 않고 필터·참고 경로로만 연결합니다.</p>
         </div>
       </section>
 
@@ -298,68 +286,86 @@
       <section class="panel" id="p-visa" role="tabpanel" aria-labelledby="nav-visa" hidden>
         <div class="banner" id="visa-disclaimer"></div>
         <div class="card" style="display:grid;gap:12px">
-          <h2 style="margin:0;font-size:18px" data-i18n="vpAllTitle">비자별 취업 · 아르바이트 가능 범위 한눈에 보기</h2>
+          <div class="sec-head">
+            <h2 style="margin:0;font-size:18px" data-i18n="vpAllTitle">비자별 취업 · 아르바이트 가능 범위 한눈에 보기</h2>
+          </div>
+          <div class="scope-row" id="vp-filter-row"></div>
           <div id="vp-all-grid" class="vp-grid"></div>
         </div>
-        <div class="card" style="display:grid;gap:10px">
-          <h2 style="margin:0;font-size:18px" data-i18n="vpD2TableTitle">D-2 유학생 시간제취업(아르바이트) 허용 시간표</h2>
-          <div class="table-wrap">
-            <table class="e7-table" id="vp-d2-table">
-              <thead>
-                <tr>
-                  <th data-i18n="vpColProg">과정 · 학년</th>
-                  <th data-i18n="vpColLang">한국어 기준</th>
-                  <th data-i18n="vpColLow">미충족(주중)</th>
-                  <th data-i18n="vpColBase">충족(주중)</th>
-                  <th data-i18n="vpColBonus">우대(주중)</th>
-                  <th data-i18n="vpColBreak">주말 · 방학</th>
-                </tr>
-              </thead>
-              <tbody id="vp-d2-tbody"></tbody>
-            </table>
+        <details class="card acc-card" id="vp-d2-acc">
+          <summary>
+            <span data-i18n="vpD2TableTitle">D-2 유학생 시간제취업(아르바이트) 허용 시간표</span>
+            <span class="acc-chev" aria-hidden="true">▾</span>
+          </summary>
+          <div style="display:grid;gap:10px;margin-top:12px">
+            <div class="table-wrap">
+              <table class="e7-table" id="vp-d2-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="vpColProg">과정 · 학년</th>
+                    <th data-i18n="vpColLang">한국어 기준</th>
+                    <th data-i18n="vpColLow">미충족(주중)</th>
+                    <th data-i18n="vpColBase">충족(주중)</th>
+                    <th data-i18n="vpColBonus">우대(주중)</th>
+                    <th data-i18n="vpColBreak">주말 · 방학</th>
+                  </tr>
+                </thead>
+                <tbody id="vp-d2-tbody"></tbody>
+              </table>
+            </div>
+            <p class="note" data-i18n="vpD2Note">성적 C(2.0)↑ · 동시 최대 2곳 · 반드시 출입국 최종 승인 후 근무 시작 (건설·유흥·배달대행 금지, 제조업 원칙 제한·TOPIK 4급↑ 예외 등 HiKorea·1345 최신 기준 확인)</p>
           </div>
-          <p class="note" data-i18n="vpD2Note">성적 C(2.0)↑ · 동시 최대 2곳 · 반드시 출입국 최종 승인 후 근무 시작 (건설·유흥·배달대행 금지, 제조업 원칙 제한·TOPIK 4급↑ 예외 등 HiKorea·1345 최신 기준 확인)</p>
-        </div>
+        </details>
         <div class="route-list" id="visa-list"></div>
       </section>
 
-      <!-- 5. F-2-R · E-7 조회 -->
+      <!-- 5. F-2-R · E-7 조회 (아코디언 정리) -->
       <section class="panel" id="p-visa-lookup" role="tabpanel" aria-labelledby="nav-visa-lookup" hidden>
-        <div class="card" style="display:grid;gap:12px">
-          <div class="sec-head">
-            <h2 data-i18n="f2rTitle">F-2-R 인구감소지역 89개 시·군·구 조회</h2>
-            <span class="chip visa" id="f2r-count"></span>
+        <details class="card acc-card" id="f2r-acc-wrap" open>
+          <summary>
+            <span style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+              <span data-i18n="f2rTitle">F-2-R 인구감소지역 89개 시·군·구 조회</span>
+              <span class="chip visa" id="f2r-count"></span>
+            </span>
+            <span class="acc-chev" aria-hidden="true">▾</span>
+          </summary>
+          <div style="display:grid;gap:12px;margin-top:12px">
+            <div class="banner" id="f2r-disclaimer"></div>
+            <div class="search-row">
+              <input type="search" id="f2r-q" data-i18n-ph="f2rSearchPh" placeholder="시·군·구 이름 검색 (예: 안동, 제천, 밀양)" autocomplete="off">
+              <select id="f2r-prov"></select>
+            </div>
+            <div id="f2r-grid" class="f2r-acc-list"></div>
+            <div id="f2r-sources" style="display:flex;flex-wrap:wrap;gap:8px"></div>
           </div>
-          <div class="banner" id="f2r-disclaimer"></div>
-          <div class="search-row">
-            <input type="search" id="f2r-q" data-i18n-ph="f2rSearchPh" placeholder="시·군·구 이름 검색 (예: 안동, 제천, 밀양)" autocomplete="off">
-            <select id="f2r-prov"></select>
-          </div>
-          <div id="f2r-grid" class="f2r-grid"></div>
-          <div id="f2r-sources" style="display:flex;flex-wrap:wrap;gap:8px"></div>
-        </div>
+        </details>
 
-        <div class="card" style="display:grid;gap:12px">
-          <div class="sec-head">
-            <h2 data-i18n="e7Title">E-7 직무군별 대표 직종 코드 참고표</h2>
-            <select id="e7-cat" class="sbtn" aria-label="직무군 필터"></select>
+        <details class="card acc-card" id="e7-acc-wrap">
+          <summary>
+            <span data-i18n="e7Title">E-7 직무군별 대표 직종 코드 참고표</span>
+            <span class="acc-chev" aria-hidden="true">▾</span>
+          </summary>
+          <div style="display:grid;gap:12px;margin-top:12px">
+            <div style="display:flex;justify-content:flex-end">
+              <select id="e7-cat" class="sbtn" aria-label="직무군 필터"></select>
+            </div>
+            <div class="banner" id="e7-disclaimer"></div>
+            <ul id="e7-tips" class="note" style="margin:0;padding-left:18px;display:grid;gap:4px"></ul>
+            <div class="table-wrap">
+              <table class="e7-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="e7ColCat">직무군</th>
+                    <th data-i18n="e7ColVisa">유형</th>
+                    <th data-i18n="e7ColCode">대표 코드</th>
+                    <th data-i18n="e7ColName">직종명 / 참고</th>
+                  </tr>
+                </thead>
+                <tbody id="e7-tbody"></tbody>
+              </table>
+            </div>
           </div>
-          <div class="banner" id="e7-disclaimer"></div>
-          <ul id="e7-tips" class="note" style="margin:0;padding-left:18px;display:grid;gap:4px"></ul>
-          <div class="table-wrap">
-            <table class="e7-table">
-              <thead>
-                <tr>
-                  <th data-i18n="e7ColCat">직무군</th>
-                  <th data-i18n="e7ColVisa">유형</th>
-                  <th data-i18n="e7ColCode">대표 코드</th>
-                  <th data-i18n="e7ColName">직종명 / 참고</th>
-                </tr>
-              </thead>
-              <tbody id="e7-tbody"></tbody>
-            </table>
-          </div>
-        </div>
+        </details>
       </section>
 
       <!-- 6. 이력서 · 자기소개서 (A4 2페이지) -->

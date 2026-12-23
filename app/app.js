@@ -34,6 +34,7 @@
     'TOPIK 3급↑': 3,
     'TOPIK 1~2급↑': 1,
   };
+  const PAGE_SIZE = 10;
   const EMPTY_RESUME = {
     name_ko: '', name_en: '', nat: '', visa: '', univ: '', dept: '',
     phone: '', contact: '', email: '', sign_date: '',
@@ -61,6 +62,8 @@
     scope: 'all',
     q: '',
     sort: 'deadline',
+    jobPage: 1,
+    vpFilter: 'all',
     filters: {
       category: new Set(),
       area: new Set(),
@@ -376,6 +379,7 @@
       if (inp.type !== 'checkbox') return;
       if (inp.checked) cur.add(inp.value); else cur.delete(inp.value);
       inp.closest('.opt').classList.toggle('on', inp.checked);
+      S.jobPage = 1;
       renderJobs();
     };
     const dlg = $('#filter-dlg');
@@ -443,19 +447,30 @@
       return (dday(a.deadline) ?? 9999) - (dday(b.deadline) ?? 9999);
     });
 
-    $('#jobs-count').textContent = all.length ? tFmt('jobsCount', { shown: list.length, total: all.length }) : '';
+    const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+    if (S.jobPage > totalPages) S.jobPage = totalPages;
+    if (S.jobPage < 1) S.jobPage = 1;
+    const startIdx = (S.jobPage - 1) * PAGE_SIZE;
+    const pageItems = list.slice(startIdx, startIdx + PAGE_SIZE);
+
+    $('#jobs-count').textContent = all.length
+      ? (list.length ? tFmt('pagerFmt', { from: startIdx + 1, to: startIdx + pageItems.length, total: list.length, page: S.jobPage, pages: totalPages }) : tFmt('jobsCount', { shown: 0, total: all.length }))
+      : '';
     const host = $('#jobs-list');
+    const pager = $('#jobs-pager');
     if (!all.length) {
       host.style.gridTemplateColumns = '1fr';
       host.innerHTML = `<div class="card empty"><h3>${esc(t('emptyTitle'))}</h3><p class="note">${esc(t('emptyDesc'))}</p></div>`;
+      if (pager) pager.innerHTML = '';
       return;
     }
     host.style.gridTemplateColumns = '';
     if (!list.length) {
       host.innerHTML = `<div class="card empty" style="grid-column:1/-1"><p class="note">${esc(t('noMatch'))}</p></div>`;
+      if (pager) pager.innerHTML = '';
       return;
     }
-    host.innerHTML = list.map((it) => {
+    host.innerHTML = pageItems.map((it) => {
       const d = dday(it.deadline);
       const dTxt = d === null ? (it.deadline === '상시' ? t('dOpen') : t('dUnknown')) : (d === 0 ? 'D-day' : 'D-' + d);
       const isSaved = S.saved.has(String(it.id));
@@ -495,6 +510,18 @@
         </div>
       </article>`;
     }).join('');
+
+    if (pager) {
+      if (totalPages <= 1) {
+        pager.innerHTML = '';
+      } else {
+        const nums = [];
+        for (let i = 1; i <= totalPages; i++) {
+          nums.push(`<button type="button" class="pg-btn" data-page="${i}"${i === S.jobPage ? ' aria-current="page"' : ''}>${i}</button>`);
+        }
+        pager.innerHTML = `<button type="button" class="pg-btn" data-page="${S.jobPage - 1}"${S.jobPage <= 1 ? ' disabled' : ''}>${esc(t('pagerPrev'))}</button>${nums.join('')}<button type="button" class="pg-btn" data-page="${S.jobPage + 1}"${S.jobPage >= totalPages ? ' disabled' : ''}>${esc(t('pagerNext'))}</button>`;
+      }
+    }
   }
 
   function renderGoogleMap(query) {
@@ -670,8 +697,6 @@
 
   function renderProfile() {
     $('#pf-visa').value = S.profile.visa;
-    const hdVisa = $('#hd-visa-select');
-    if (hdVisa) hdVisa.value = S.profile.visa;
     $('#pf-topik').value = S.profile.topik;
     $('#pf-area').value = S.profile.area;
     $('#pf-cats').innerHTML = S.cats.map((c) => {
@@ -717,9 +742,19 @@
 
   // ---------- 4. 비자·정주 노선도 · F-2-R · E-7 ----------
   function renderVisas() {
+    const filterRow = $('#vp-filter-row');
     const allGrid = $('#vp-all-grid');
-    if (allGrid && S.visaPerms?.visas) {
-      allGrid.innerHTML = S.visaPerms.visas.map(renderVisaPermBox).join('');
+    if (S.visaPerms?.visas) {
+      if (filterRow) {
+        filterRow.innerHTML = [
+          `<button type="button" class="sbtn" data-vpf="all" aria-pressed="${S.vpFilter === 'all'}">${esc(t('vpAllOpt'))}</button>`,
+          ...S.visaPerms.visas.map((v) => `<button type="button" class="sbtn" data-vpf="${esc(v.code)}" aria-pressed="${S.vpFilter === v.code}">${esc(v.code)}</button>`),
+        ].join('');
+      }
+      if (allGrid) {
+        const list = S.vpFilter === 'all' ? S.visaPerms.visas : S.visaPerms.visas.filter((v) => v.code === S.vpFilter);
+        allGrid.innerHTML = list.map(renderVisaPermBox).join('');
+      }
     }
     const d2Body = $('#vp-d2-tbody');
     if (d2Body && S.visaPerms?.d2_parttime_table) {
@@ -749,6 +784,7 @@
 
     const q = S.f2rQuery.toLowerCase();
     let shownCount = 0;
+    const autoOpen = Boolean(q || S.f2rProv);
     const cards = [];
     groups.forEach((g) => {
       if (S.f2rProv && g.id !== S.f2rProv) return;
@@ -757,13 +793,16 @@
         : g.districts;
       if (!dists.length) return;
       shownCount += dists.length;
-      cards.push(`<div class="f2r-card">
-        <div class="f2r-head">
-          <b>${esc(g.province_ko)} (${dists.length})</b>
-          <button type="button" class="chip visa" data-f2r-area="${esc(g.area)}">${esc(t('f2rViewJobs'))}</button>
-        </div>
+      cards.push(`<details class="f2r-acc"${autoOpen ? ' open' : ''}>
+        <summary>
+          <span>${esc(g.province_ko)} (${dists.length})</span>
+          <span style="display:inline-flex;align-items:center;gap:8px">
+            <button type="button" class="chip visa" data-f2r-area="${esc(g.area)}">${esc(t('f2rViewJobs'))}</button>
+            <span class="acc-chev" aria-hidden="true">▾</span>
+          </span>
+        </summary>
         <div class="f2r-tags">${dists.map((d) => `<span class="chip">${esc(d)}</span>`).join('')}</div>
-      </div>`);
+      </details>`);
     });
     $('#f2r-count').textContent = tFmt('f2rCount', { n: shownCount, total: totalAll });
     $('#f2r-grid').innerHTML = cards.length ? cards.join('') : `<p class="note">${esc(t('f2rEmpty'))}</p>`;
@@ -1036,24 +1075,25 @@
       if (e.key === 'Escape') setDrawerOpen(false);
     });
     $('#ops-pill').onclick = () => { showTab('p-ops'); window.scrollTo(0, 0); };
-    $('#hd-visa-select').onchange = (e) => {
-      S.profile.visa = e.target.value;
-      saveProfile();
-      renderProfile();
-      renderJobs();
-    };
 
     // Jobs
     $('#scope-row').onclick = (e) => {
       const b = e.target.closest('[data-scope]'); if (!b) return;
-      S.scope = b.dataset.scope; renderJobs();
+      S.scope = b.dataset.scope; S.jobPage = 1; renderJobs();
     };
     $('#clear-filters').onclick = () => {
       Object.values(S.filters).forEach((s) => s.clear());
-      S.q = ''; $('#q-input').value = ''; renderJobs();
+      S.q = ''; $('#q-input').value = ''; S.jobPage = 1; renderJobs();
     };
-    $('#q-input').oninput = (e) => { S.q = e.target.value.trim(); renderJobs(); };
-    $('#sort-select').onchange = (e) => { S.sort = e.target.value; renderJobs(); };
+    $('#q-input').oninput = (e) => { S.q = e.target.value.trim(); S.jobPage = 1; renderJobs(); };
+    $('#sort-select').onchange = (e) => { S.sort = e.target.value; S.jobPage = 1; renderJobs(); };
+    $('#jobs-pager').onclick = (e) => {
+      const b = e.target.closest('[data-page]');
+      if (!b || b.disabled) return;
+      S.jobPage = Number(b.dataset.page) || 1;
+      renderJobs();
+      $('#p-jobs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
     $('#fbar').onclick = (e) => { const b = e.target.closest('[data-fk]'); if (b) openFilterDlg(b.dataset.fk); };
     $('#fdlg-close').onclick = () => $('#filter-dlg').close();
     $('#fdlg-ok').onclick = () => $('#filter-dlg').close();
@@ -1215,15 +1255,23 @@
       r.readAsText(f, 'utf-8');
     };
 
-    // F-2-R & E-7
+    // Visa permissions filter, F-2-R & E-7
+    $('#vp-filter-row').onclick = (e) => {
+      const b = e.target.closest('[data-vpf]'); if (!b) return;
+      S.vpFilter = b.dataset.vpf;
+      renderVisas();
+    };
     $('#f2r-q').oninput = (e) => { S.f2rQuery = e.target.value.trim(); renderF2r(); };
     $('#f2r-prov').onchange = (e) => { S.f2rProv = e.target.value; renderF2r(); };
     $('#f2r-grid').onclick = (e) => {
       const b = e.target.closest('[data-f2r-area]'); if (!b) return;
+      e.preventDefault();
+      e.stopPropagation();
       Object.values(S.filters).forEach((s) => s.clear());
       S.filters.area.add(b.dataset.f2rArea);
       S.scope = 'all';
-      showTab('tab-jobs');
+      S.jobPage = 1;
+      showTab('p-jobs');
       renderJobs();
       window.scrollTo(0, 0);
     };
