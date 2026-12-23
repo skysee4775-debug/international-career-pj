@@ -1,9 +1,9 @@
 {
   "name": "global-career-map",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "외국인 유학생 대상 통합(타전공 포함) 채용공고·비자·진로 안내 정적 웹앱 (AMC 커리어맵 검증 자산 추출 뼈대)",
+  "description": "외국인 유학생 대상 통합(타전공 포함) 채용공고·지원관리·비자·정주·이력서·면접 커리어 서포트 정적 웹앱",
   "scripts": {
     "dev": "npx serve app -l 4173",
     "collect": "node scripts/collect-intl-jobs.mjs",
@@ -12,6 +12,6 @@
     "sync": "node scripts/auto-sync-all.mjs",
     "changelog:collect": "node scripts/collect-weekly-changes.mjs",
     "changelog:sync": "node scripts/sync-changelog.mjs",
-    "verify": "node -e \"import('node:fs').then(fs=>{for(const f of ['package.json','firebase.json','app/manifest.webmanifest','app/data.json','app/ops/runs.json',...fs.readdirSync('app/data').filter(x=>x.endsWith('.json')).map(x=>'app/data/'+x)]){JSON.parse(fs.readFileSync(f,'utf8'));console.log('OK',f);}});\""
+    "verify": "node scripts/verify-all.mjs"
   }
 }

@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "updated": "2026-12-23",
+  "questions": [
+    {
+      "id": "intro",
+      "q_ko": "1분 자기소개를 해주세요.",
+      "i18n": {
+        "ko": { "tip": "이름·국적·전공(또는 경험)·핵심 강점·지원 이유 순서로 간결하게 구성하세요.", "points": ["현재 학적/졸업예정일과 비자 상태 한 줄 언급", "한국어로 수행한 대표 경험 1가지", "이 직무에 기여하고 싶은 강점"] },
+        "en": { "q": "Please introduce yourself in 1 minute.", "tip": "Structure: Name, nationality, major/experience, key strength, and motivation.", "points": ["Mention degree/graduation date and visa status briefly", "Share one relevant experience done in Korea", "State how your strength helps this role"] },
+        "vi": { "q": "Hãy tự giới thiệu bản thân trong 1 phút.", "tip": "Cấu trúc: Tên, quốc tịch, chuyên ngành, điểm mạnh và lý do ứng tuyển.", "points": ["Nêu ngắn gọn ngày tốt nghiệp và visa", "Chia sẻ 1 kinh nghiệm thực tế tại Hàn", "Nêu đóng góp cho vị trí ứng tuyển"] },
+        "zh": { "q": "请做1分钟自我介绍。", "tip": "按姓名、国籍、专业、核心优势、应聘理由顺序简洁表达。", "points": ["简述毕业时间与签证状态", "举出1项在韩实际经历", "说明能为岗位带来的价值"] },
+        "ja": { "q": "1分間で自己紹介をしてください。", "tip": "氏名・国籍・専攻・強み・志望理由の順で簡潔にまとめます。", "points": ["卒業予定日とビザを一言添える", "韓国での実体験を1つ挙げる", "応募職種への貢献を伝える"] },
+        "uz": { "q": "1 daqiqada o‘zingizni tanishtiring.", "tip": "Ism, davlat, yo‘nalish, kuchli tomon va sabab tartibida gapiring.", "points": ["Bitirish sanasi va vizani qisqa ayting", "Koreyadagi 1 ta tajribani misol qiling", "Lavozimga qanday foyda keltirishingizni ayting"] },
+        "mn": { "q": "1 минутад өөрийгөө танилцуулна уу.", "tip": "Нэр, улс, мэргэжил, давуу тал, шалтгааны дарааллаар товч ярь.", "points": ["Төгсөх огноо, визээ товч дурдах", "Солонгост хийсэн 1 туршлага хэлэх", "Энэ ажилд оруулах хувь нэмрээ хэлэх"] }
+      }
+    },
+    {
+      "id": "motivation",
+      "q_ko": "우리 회사에 지원한 이유는 무엇인가요?",
+      "i18n": {
+        "ko": { "tip": "회사의 실제 제품·서비스·근무 지역과 본인의 경험/목표를 연결하세요.", "points": ["회사 사업 내용에서 인상 깊었던 점", "내 전공·언어·실무 경험과의 접점", "입사 후 배우고 싶은 역량"] },
+        "en": { "q": "Why did you apply to our company?", "tip": "Connect the company’s products, services, or location with your goals.", "points": ["One concrete thing you know about the business", "Link to your major, language, or past work", "What you want to contribute or learn"] },
+        "vi": { "q": "Tại sao bạn ứng tuyển vào công ty chúng tôi?", "tip": "Kết nối sản phẩm/dịch vụ của công ty với mục tiêu cá nhân.", "points": ["Một điểm cụ thể bạn tìm hiểu về công ty", "Liên hệ với chuyên ngành/ngoại ngữ của bạn", "Điều bạn muốn đóng góp sau khi vào làm"] },
+        "zh": { "q": "你为什么应聘我们公司？", "tip": "将公司业务、产品或地区与个人经验及目标结合。", "points": ["提到对公司业务的了解", "与专业、语言或经历的契合点", "入职后的贡献与成长方向"] },
+        "ja": { "q": "当社を志望した理由は何ですか？", "tip": "事業内容や勤務地と自身の経験・目標を結びつけます。", "points": ["会社について具体的に調べた点", "専攻・語学・経験との接点", "入社後に取り組みたいこと"] },
+        "uz": { "q": "Nega bizning kompaniyaga topshirdingiz?", "tip": "Kompaniya faoliyati bilan o‘z tajribangizni bog‘lang.", "points": ["Kompaniya haqida bilgan aniq fakt", "Yo‘nalish yoki til bilimingiz bilan bog‘liqligi", "Ishga kirgach qo‘shmoqchi bo‘lgan hissangiz"] },
+        "mn": { "q": "Манай компанид яагаад өргөдөл гаргасан бэ?", "tip": "Компанийн үйл ажиллагааг өөрийн туршлага, зорилготой холбо.", "points": ["Компанийн тухай мэдэж авсан тодорхой зүйл", "Мэргэжил, хэлтэй хэрхэн уялддаг вэ", "Ажилд ороод хийхийг хүссэн зүйл"] }
+      }
+    },
+    {
+      "id": "stay_plan",
+      "q_ko": "졸업 후 한국에서 얼마나 일하고 싶나요?",
+      "i18n": {
+        "ko": { "tip": "기업은 장기 근속 가능성을 가장 궁금해합니다. 현실적인 정주 계획을 밝히세요.", "points": ["한국에서 꾸준히 경력을 쌓고 싶은 의지", "희망하는 근무 기간·커리어 목표", "지역 정주·생활 적응 준비 상태"] },
+        "en": { "q": "How long do you plan to work in Korea after graduation?", "tip": "Employers care about retention—share a realistic long-term plan.", "points": ["Desire to build steady career experience in Korea", "Concrete tenure/growth goal", "Readiness to adapt to local life and workplace"] },
+        "vi": { "q": "Bạn dự định làm việc tại Hàn Quốc bao lâu sau tốt nghiệp?", "tip": "Công ty quan tâm đến gắn bó lâu dài—hãy nêu kế hoạch thực tế.", "points": ["Mong muốn phát triển sự nghiệp ổn định", "Mục tiêu thời gian làm việc cụ thể", "Sự sẵn sàng thích nghi cuộc sống tại địa phương"] },
+        "zh": { "q": "毕业后打算在韩国工作多久？", "tip": "企业最关注稳定性，请表达务实的长期规划。", "points": ["希望在韩持续积累职业经验", "明确的阶段成长目标", "对当地生活与工作的适应准备"] },
+        "ja": { "q": "卒業後、韓国でどのくらい働きたいですか？", "tip": "企業は長期定着を重視します。現実的な計画を伝えましょう。", "points": ["韓国で着実にキャリアを積みたい意欲", "具体的な勤務・成長目標", "地域生活への適応準備"] },
+        "uz": { "q": "Bitirgandan so‘ng Koreyada qancha muddat ishlamoqchisiz?", "tip": "Ish beruvchi uzoq muddatli barqarorlikni qadrlaydi.", "points": ["Koreyada barqaror tajriba orttirish niyati", "Aniq kasbiy maqsad", "Mahalliy hayotga moslashishga tayyorlik"] },
+        "mn": { "q": "Төгссөний дараа Солонгост хэр удаан ажиллах төлөвлөгөөтэй вэ?", "tip": "Тогтвортой ажиллах боломжоо бодитой тайлбарлаарай.", "points": ["Туршлагаа тууштай хуримтлуулах хүсэл", "Ойрын болон урт хугацааны зорилго", "Орон нутгийн амьдралд дасан зохицох бэлтгэл"] }
+      }
+    },
+    {
+      "id": "visa_ready",
+      "q_ko": "현재 비자 상태와 취업 비자 전환 준비 상황을 설명해 주세요.",
+      "i18n": {
+        "ko": { "tip": "비자 만료일, 준비 중인 서류, HiKorea 기준 확인 여부를 정확하고 솔직하게 말하세요.", "points": ["현재 비자와 만료 예정일", "TOPIK/KIIP·졸업증명서 등 보유 서류", "회사와 함께 절차 확인하겠다는 태도"] },
+        "en": { "q": "Please explain your current visa status and readiness to switch to a work visa.", "tip": "Be accurate about expiry dates, documents ready, and willingness to coordinate with HR.", "points": ["Current visa type and expiration date", "Ready documents (degree, TOPIK/KIIP)", "Proactive attitude to follow HiKorea guidance with HR"] },
+        "vi": { "q": "Hãy cho biết tình trạng visa hiện tại và việc chuẩn bị đổi visa lao động.", "tip": "Trả lời chính xác ngày hết hạn, giấy tờ đã có và sẵn sàng phối hợp nhân sự.", "points": ["Loại visa hiện tại và ngày hết hạn", "Hồ sơ đã chuẩn bị (bằng, TOPIK/KIIP)", "Chủ động phối hợp theo hướng dẫn HiKorea"] },
+        "zh": { "q": "请说明目前的签证状态及工作签证转换准备情况。", "tip": "如实说明到期日、已备材料及配合人事办理的态度。", "points": ["当前签证与到期时间", "已有材料（学位、TOPIK/KIIP等）", "愿与HR按HiKorea流程共同推进"] },
+        "ja": { "q": "現在のビザと就労ビザへの切替準備状況を教えてください。", "tip": "在留期限・準備書類・人事との連携姿勢を正確に答えます。", "points": ["現在のビザ種類と有効期限", "TOPIK/KIIP・卒業証明など保有書類", "HiKorea基準に沿って企業と進める姿勢"] },
+        "uz": { "q": "Hozirgi vizangiz va ish vizasiga o‘tish tayyorgarligingiz haqida ayting.", "tip": "Muddat, tayyor hujjatlar va HR bilan hamkorlikni aniq tushuntiring.", "points": ["Joriy viza turi va tugash sanasi", "Tayyor hujjatlar (diplom, TOPIK/KIIP)", "HiKorea tartibida kompaniya bilan ishlash"] },
+        "mn": { "q": "Одоогийн виз болон ажлын виз рүү шилжих бэлтгэлээ тайлбарлана уу.", "tip": "Хугацаа, бэлэн бичиг баримт, хүний нөөцтэй хамтрах байдлаа тодорхой хэл.", "points": ["Одоогийн виз ба дуусах огноо", "Бэлэн баримтууд (диплом, TOPIK/KIIP)", "HiKorea журмаар хамтран шийдвэрлэх"] }
+      }
+    },
+    {
+      "id": "korean_comm",
+      "q_ko": "한국어 소통 능력은 어느 정도인가요? 못 알아들으면 어떻게 하나요?",
+      "i18n": {
+        "ko": { "tip": "과장하지 말고 현재 수준 + 오해를 줄이는 실제 습관(메모·재확인)을 강조하세요.", "points": ["보유 TOPIK 급수 및 일상/업무 소통 수준", "모르는 표현은 정중히 다시 여쭤보고 메모", "업무 용어를 미리 익히는 노력"] },
+        "en": { "q": "How is your Korean communication level, and what do you do if you miss something?", "tip": "Be honest about your level and highlight habits that prevent mistakes.", "points": ["TOPIK level and daily/workplace comfort", "Ask politely to repeat and take notes", "Actively study job-specific vocabulary"] },
+        "vi": { "q": "Khả năng giao tiếp tiếng Hàn của bạn thế nào? Nếu nghe chưa rõ bạn sẽ làm gì?", "tip": "Trung thực về trình độ và nhấn mạnh thói quen ghi chép, xác nhận lại.", "points": ["Trình độ TOPIK và giao tiếp công việc", "Hỏi lại lịch sự và ghi chú cẩn thận", "Chủ động học từ vựng chuyên ngành"] },
+        "zh": { "q": "你的韩语沟通能力如何？没听懂时会怎么处理？", "tip": "如实说明水平，并强调记录与复核确认的习惯。", "points": ["TOPIK等级与日常/工作沟通程度", "礼貌请对方复述并做笔记", "提前学习行业专业词汇"] },
+        "ja": { "q": "韓国語でのコミュニケーション力はどうですか？聞き取れない時は？", "tip": "誇張せず、ミスを防ぐ確認・メモの習慣を伝えます。", "points": ["TOPIK級数と日常・業務の会話力", "丁寧に聞き返してメモを取る", "業務特有の用語を予習する姿勢"] },
+        "uz": { "q": "Koreys tilida muloqot darajangiz qanday? Tushunmay qolsangiz nima qilasiz?", "tip": "Darajangizni rost ayting va xatoni oldini oluvchi odatlarni ko‘rsating.", "points": ["TOPIK darajasi va ish muloqoti", "Odob bilan qayta so‘rash va yozib olish", "Soha atamalarini o‘rganish"] },
+        "mn": { "q": "Солонгос хэлний харилцааны түвшин хэр вэ? Ойлгоогүй үед яах вэ?", "tip": "Бодит түвшин болон тэмдэглэх, лавлах зуршлаа онцол.", "points": ["TOPIK түвшин ба ажлын харилцаа", "Эелдгээр дахин асууж тэмдэглэх", "Мэргэжлийн үг хэллэг суралцах"] }
+      }
+    },
+    {
+      "id": "strength",
+      "q_ko": "본인의 가장 큰 장점과 보완하고 싶은 점은 무엇인가요?",
+      "i18n": {
+        "ko": { "tip": "장점은 직무와 연결되는 행동 사례로, 단점은 개선 중인 실천 방법으로 답하세요.", "points": ["직무에 도움이 되는 장점 1가지 + 근거 사례", "솔직한 보완점 1가지", "현재 실천 중인 개선 습관"] },
+        "en": { "q": "What is your biggest strength and one area you want to improve?", "tip": "Back your strength with an example, and show how you are improving the weakness.", "points": ["1 job-relevant strength with a short story", "1 honest area to improve", "Active steps you take to improve"] },
+        "vi": { "q": "Điểm mạnh lớn nhất và điểm cần cải thiện của bạn là gì?", "tip": "Gắn điểm mạnh với ví dụ cụ thể và nêu cách khắc phục điểm yếu.", "points": ["1 điểm mạnh gắn với công việc + ví dụ", "1 điểm cần cải thiện trung thực", "Hành động đang thực hiện để cải thiện"] },
+        "zh": { "q": "你最大的优点和想改进的地方是什么？", "tip": "优点配事例，缺点说明正在改进的做法。", "points": ["1项与岗位相关的优点及实例", "1项坦诚的不足", "目前正在践行的改善方法"] },
+        "ja": { "q": "ご自身の最大の長所と改善したい点は何ですか？", "tip": "長所は実例付きで、短所は改善中の行動とセットで答えます。", "points": ["仕事に活きる長所1つ＋根拠", "正直な改善点1つ", "現在実践している工夫"] },
+        "uz": { "q": "Eng katta kuchli tomoningiz va rivojlantirmoqchi bo‘lgan jihat?", "tip": "Kuchli tomonni misol bilan, kamchilikni tuzatish rejasi bilan ayting.", "points": ["Ishga foydali 1 ta kuchli tomon + misol", "1 ta rost kamchilik", "Yaxshilash uchun qilayotgan harakat"] },
+        "mn": { "q": "Хамгийн том давуу тал болон сайжруулахыг хүссэн зүйл?", "tip": "Давуу талаа жишээгээр, дутагдлаа засах арга замтайгаа хэл.", "points": ["Ажилд хэрэгтэй 1 давуу тал + жишээ", "1 бодит сайжруулах зүйл", "Одоо хэрэгжүүлж буй алхам"] }
+      }
+    },
+    {
+      "id": "challenge",
+      "q_ko": "한국 생활이나 팀 프로젝트에서 어려웠던 경험과 해결 과정은?",
+      "i18n": {
+        "ko": { "tip": "상황(S) → 행동(A) → 결과(R) 구조로 3~4문장으로 정리하면 명확합니다.", "points": ["어떤 문제가 발생했는지 한 문장", "내가 직접 취한 구체적 행동", "배운 점 또는 결과"] },
+        "en": { "q": "Tell us about a challenge you faced in Korea or a team project and how you solved it.", "tip": "Use a crisp Situation → Action → Result structure.", "points": ["Describe the challenge in 1 sentence", "Focus on your specific action", "Share the outcome or lesson"] },
+        "vi": { "q": "Kể về một khó khăn trong cuộc sống tại Hàn hoặc làm việc nhóm và cách giải quyết.", "tip": "Dùng cấu trúc Tình huống → Hành động → Kết quả.", "points": ["Mô tả khó khăn ngắn gọn", "Hành động cụ thể bạn đã làm", "Kết quả và bài học rút ra"] },
+        "zh": { "q": "请分享在韩生活或团队项目中遇到的困难及解决过程。", "tip": "用情境(S)→行动(A)→结果(R)简洁表达。", "points": ["一句话说明问题", "你采取的具体行动", "最终结果或收获"] },
+        "ja": { "q": "韓国生活やチーム活動で大変だった経験と解決方法を教えてください。", "tip": "状況→行動→結果の順で簡潔に伝えます。", "points": ["課題を一文で説明", "自分が取った具体的な行動", "結果や学び"] },
+        "uz": { "q": "Koreyada yoki jamoaviy ishda uchragan qiyinchilik va uni qanday hal qilganingiz?", "tip": "Vaziyat → Harakat → Natija tartibida javob bering.", "points": ["Muammoni qisqa tushuntiring", "O‘zingiz qilgan aniq harakat", "Natija va xulosa"] },
+        "mn": { "q": "Солонгост амьдрах эсвэл багийн ажилд тулгарсан бэрхшээл, шийдвэрлэсэн туршлага?", "tip": "Нөхцөл → Үйлдэл → Үр дүн бүтцээр хариул.", "points": ["Асуудлыг 1 өгүүлбэрээр", "Өөрийн хийсэн тодорхой үйлдэл", "Үр дүн эсвэл сургамж"] }
+      }
+    },
+    {
+      "id": "work_cond",
+      "q_ko": "교대근무, 주말 근무, 또는 지방 근무가 가능한가요?",
+      "i18n": {
+        "ko": { "tip": "입사 후 갈등을 막으려면 가능한 범위와 조건(기숙사·통근 등)을 분명히 답하세요.", "points": ["가능/조율 필요 여부를 솔직하게 답변", "기숙사·통근버스 등 정주 조건 문의", "근무 시작 가능일 함께 언급"] },
+        "en": { "q": "Are you able to do shift work, weekend shifts, or regional relocation?", "tip": "Answer honestly to avoid mismatches later—ask about housing/commute if relevant.", "points": ["State clearly what works for you", "Check dorm/shuttle availability if needed", "Mention your earliest start date"] },
+        "vi": { "q": "Bạn có thể làm ca, làm cuối tuần hoặc đi làm ở tỉnh không?", "tip": "Trả lời thẳng thắn và hỏi rõ về ký túc xá/xe đưa đón nếu cần.", "points": ["Nêu rõ khả năng đáp ứng", "Hỏi về ký túc xá hoặc hỗ trợ đi lại", "Nêu ngày có thể bắt đầu làm việc"] },
+        "zh": { "q": "能否接受倒班、周末班或外地工作？", "tip": "如实回答避免入职后矛盾，可一并确认宿舍或班车条件。", "points": ["明确说明可接受范围", "视需要确认宿舍/班车支持", "顺便告知可入职日期"] },
+        "ja": { "q": "交代勤務・週末勤務・地方勤務は可能ですか？", "tip": "ミスマッチを防ぐため、可能な範囲と寮・通勤条件を確認します。", "points": ["対応可否を正直に伝える", "寮や送迎バスの有無を確認", "勤務開始可能日も添える"] },
+        "uz": { "q": "Smenali, dam olish kunlari yoki boshqa hududda ishlay olasizmi?", "tip": "Aniq va rost javob bering, yotoqxona/avtobus haqida so‘rashingiz mumkin.", "points": ["Qaysi jadval mos kelishini ayting", "Yotoqxona/transportni aniqlashtiring", "Ish boshlash sanangizni ayting"] },
+        "mn": { "q": "Ээлжийн, амралтын өдрийн эсвэл орон нутагт ажиллах боломжтой юу?", "tip": "Үнэн зөв хариулж, дотуур байр/унааны нөхцөлийг тодруулаарай.", "points": ["Боломжтой нөхцөлөө тодорхой хэл", "Дотуур байр, автобус лавлах", "Эхлэх боломжтой өдрөө дурдах"] }
+      }
+    },
+    {
+      "id": "role_fit",
+      "q_ko": "이 직무에서 가장 중요하다고 생각하는 것은 무엇인가요?",
+      "i18n": {
+        "ko": { "tip": "채용공고의 주요 업무·자격요건 키워드 2가지를 골라 본인 태도와 연결하세요.", "points": ["공고에 나온 핵심 역량 1~2개 인용", "정확성·안전·협업 등 현장 가치", "본인이 그걸 실천했던 작은 사례"] },
+        "en": { "q": "What do you think is most important in this role?", "tip": "Pick 1–2 keywords from the posting and tie them to your attitude.", "points": ["Cite 1–2 key duties from the job ad", "Highlight reliability, safety, or teamwork", "Give a brief example showing that habit"] },
+        "vi": { "q": "Theo bạn điều gì quan trọng nhất ở vị trí này?", "tip": "Chọn 1–2 từ khóa từ tin tuyển dụng và gắn với thái độ làm việc.", "points": ["Nhắc lại 1–2 yêu cầu chính của tin", "Nhấn mạnh chính xác, an toàn, phối hợp", "Đưa ví dụ ngắn bạn đã làm tốt"] },
+        "zh": { "q": "你认为这个岗位最重要的是什么？", "tip": "提取招聘启事中的1~2个关键词并与自身态度结合。", "points": ["引用岗位核心职责关键词", "强调准确、安全或团队协作", "补充一个体现该品质的小例子"] },
+        "ja": { "q": "この職種で最も大切だと思うことは何ですか？", "tip": "求人の主要業務キーワードを1〜2個選び、自身の姿勢と結びつけます。", "points": ["求人にある要件を1〜2点引用", "正確性・安全・協調性などの価値", "実践した小さなエピソード"] },
+        "uz": { "q": "Bu lavozimda eng muhim narsa nima deb o‘ylaysiz?", "tip": "E’londagi 1–2 kalit so‘zni tanlab, o‘z odatlaringizga bog‘lang.", "points": ["E’londagi asosiy talabni ayting", "Aniqlik, xavfsizlik yoki jamoaviylik", "Buni ko‘rsatadigan qisqa misol"] },
+        "mn": { "q": "Энэ албан тушаалд хамгийн чухал зүйл юу гэж бодож байна вэ?", "tip": "Зарын 1–2 түлхүүр үгийг сонгож өөрийн хандлагатай холбо.", "points": ["Зарын гол шаардлагыг дурдах", "Нягт нямбай, аюулгүй байдал, багийн ажил", "Үүнийг батлах товч жишээ"] }
+      }
+    },
+    {
+      "id": "last_q",
+      "q_ko": "마지막으로 회사에 궁금한 점이 있나요?",
+      "i18n": {
+        "ko": { "tip": "‘없습니다’ 대신 업무 적응·교육·비자 절차 관련 질문을 1~2개 준비하세요.", "points": ["입사 초기 교육·업무 적응 방식 질문", "비자 전환 시 필요한 회사 서류·일정 문의", "함께 일하게 될 팀 분위기 질문"] },
+        "en": { "q": "Do you have any questions for us?", "tip": "Prepare 1–2 thoughtful questions on onboarding, team workflow, or visa steps.", "points": ["Ask about onboarding/training for new hires", "Ask about timeline/documents for visa transition", "Ask about team communication style"] },
+        "vi": { "q": "Cuối cùng bạn có câu hỏi nào cho công ty không?", "tip": "Chuẩn bị 1–2 câu hỏi về đào tạo, công việc hoặc thủ tục visa.", "points": ["Hỏi về đào tạo cho nhân viên mới", "Hỏi về tiến độ/giấy tờ hỗ trợ visa", "Hỏi về cách phối hợp trong nhóm"] },
+        "zh": { "q": "最后你对公司有什么问题吗？", "tip": "准备1~2个关于入职培训、团队协作或签证流程的问题。", "points": ["询问入职初期培训方式", "询问签证办理所需材料与时间", "询问团队沟通风格"] },
+        "ja": { "q": "最後に質問はありますか？", "tip": "研修・業務・ビザ手続きに関する質問を1〜2個用意しましょう。", "points": ["入社初期の研修・フォロー体制", "ビザ切替に必要な書類・スケジュール", "チームの連携・雰囲気"] },
+        "uz": { "q": "Oxirida kompaniyaga savollaringiz bormi?", "tip": "Moslashuv, ta’lim yoki viza jarayoni haqida 1–2 ta savol tayyorlang.", "points": ["Yangi xodim uchun o‘qitish tartibi", "Viza hujjatlari va muddatlari", "Jamoa bilan ishlash uslubi"] },
+        "mn": { "q": "Төгсгөлд нь асуух зүйл байна уу?", "tip": "Сургалт, багийн ажил эсвэл визийн явцын талаар 1–2 асуулт бэлтгэ.", "points": ["Шинэ ажилтны дасгалжуулалт, сургалт", "Виз шилжүүлэх бичиг баримт, хугацаа", "Багийн харилцаа, орчин"] }
+      }
+    }
+  ]
+}

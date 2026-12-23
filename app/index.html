@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>글로벌 커리어맵 — 외국인 유학생 채용·비자·진로 가이드</title>
-<meta name="description" content="타전공 포함 외국인 유학생을 위한 채용공고·비자·정주 경로 통합 가이드">
+<meta name="description" content="타전공 포함 외국인 유학생을 위한 채용공고·지원관리·비자·정주·이력서·면접 통합 가이드">
 <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#2a5fc8">
@@ -15,138 +15,7 @@
   document.documentElement.setAttribute('data-theme', t);
 })();
 </script>
-<style>
-:root{
-  --bg:#f3f5f3; --surface:#ffffff; --sunken:#e9ede9; --ink:#17201c; --muted:#56635c; --line:#d3dbd6;
-  --accent:#2a5fc8; --accent-bg:#eef3fe; --t1:#0a7357; --t2:#9a5c00; --t3:#6b4fbb;
-  --ok:#1f6e3a; --ok-bg:#e3f2e7; --warn:#a24b12; --warn-bg:#fbeee3; --urg:#b42318; --urg-bg:#fef3f2;
-  --glow:0 1px 0 rgba(23,32,28,.04),0 4px 12px rgba(23,32,28,.06);
-  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
-  --mono:ui-monospace,Menlo,Consolas,monospace;
-  color-scheme:light;
-}
-:root[data-theme="dark"]{
-  --bg:#0e1120; --surface:#161a2e; --sunken:#1f2442; --ink:#e9ecf8; --muted:#a6aecb; --line:#2e3560;
-  --accent:#7cb0ff; --accent-bg:#1d2846; --t1:#41d3a6; --t2:#f5b748; --t3:#b59cff;
-  --ok:#82dca0; --ok-bg:#183326; --warn:#f4a676; --warn-bg:#3b2619; --urg:#fda29b; --urg-bg:#3d1d1c;
-  --glow:0 0 0 1px rgba(87,148,247,.25),0 6px 18px rgba(0,0,0,.35);
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;padding:0 max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
-.wrap{max-width:1120px;margin:0 auto}
-header.hd{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;justify-content:space-between;padding:24px 0 14px;border-bottom:1px solid var(--line)}
-.hd-title h1{margin:0;font-size:clamp(24px,4vw,32px);line-height:1.2;letter-spacing:-.02em}
-.hd-sub{margin:4px 0 0;color:var(--accent);font-weight:700;font-size:15px}
-.hd-lede{margin:4px 0 0;color:var(--muted);font-size:13.5px;max-width:60ch}
-.hd-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.sbtn,.btn,.chip-btn{font:inherit;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;text-decoration:none}
-.sbtn:hover,.chip-btn:hover{border-color:var(--accent)}
-.btn{background:var(--accent);border-color:var(--accent);color:#fff;min-height:44px;padding:8px 16px}
-:root[data-theme="dark"] .btn{color:#0e1120}
-.lang-wrap{position:relative}
-.lang-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:168px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--glow);padding:6px;display:grid;gap:2px;z-index:40}
-.lang-opt{font:inherit;border:0;background:transparent;color:var(--ink);text-align:left;padding:8px 10px;min-height:40px;border-radius:8px;cursor:pointer;font-size:13.5px}
-.lang-opt:hover,.lang-opt[aria-selected="true"]{background:var(--accent-bg);color:var(--accent);font-weight:700}
-
-nav.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0}
-nav.tabs button{font:inherit;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-weight:700;font-size:14px;cursor:pointer}
-nav.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-:root[data-theme="dark"] nav.tabs button[aria-selected="true"]{color:#0e1120}
-
-.panel{display:grid;gap:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--glow);min-width:0}
-.note{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
-.banner{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600}
-
-/* 채용공고 */
-.scope-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.scope-row button[aria-pressed="true"]{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
-.search-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.search-row input{flex:1 1 220px;min-width:0;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 12px;font:inherit}
-.search-row select{flex:0 0 auto;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 12px;font:inherit;font-size:13.5px;font-weight:600}
-.fbar{display:flex;flex-wrap:wrap;gap:8px}
-.fb{font:inherit;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
-.fb.on{border-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
-.fb b{background:var(--accent);color:#fff;border-radius:999px;min-width:18px;height:18px;display:inline-grid;place-items:center;font-size:11px;padding:0 5px}
-:root[data-theme="dark"] .fb b{color:#0e1120}
-.jobs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media (max-width:860px){.jobs-grid{grid-template-columns:1fr}}
-.job-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;align-content:start;box-shadow:var(--glow);min-width:0}
-.job-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.job-co{font-size:13px;font-weight:700;color:var(--accent);overflow-wrap:anywhere}
-.job-tit{margin:2px 0 0;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
-.dday{flex:none;border-radius:10px;background:var(--sunken);color:var(--ink);padding:4px 9px;font-size:12px;font-weight:700;text-align:center;font-family:var(--mono);white-space:nowrap}
-.dday.u{background:var(--urg-bg);color:var(--urg)}
-.badges{display:flex;flex-wrap:wrap;gap:6px}
-.chip{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:var(--sunken);color:var(--muted)}
-.chip.visa{background:var(--accent-bg);color:var(--accent)}
-.chip.ok{background:var(--ok-bg);color:var(--ok)}
-.chip.warn{background:var(--warn-bg);color:var(--warn)}
-.job-meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px}
-.job-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.empty{text-align:center;padding:34px 18px;display:grid;gap:8px;justify-items:center}
-.empty h3{margin:0;font-size:18px}
-
-/* 필터 모달 */
-dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:18px;width:min(520px,calc(100vw - 24px));max-height:85vh;overflow:auto;box-shadow:0 16px 48px rgba(0,0,0,.22)}
-dialog::backdrop{background:rgba(15,23,42,.45)}
-.dlg-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px;margin:12px 0}
-.opt{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px;cursor:pointer;font-size:13.5px}
-.opt input{width:17px;height:17px;accent-color:var(--accent)}
-.opt.on{border-color:var(--accent);background:var(--accent-bg);color:var(--accent);font-weight:600}
-
-/* 2단 진단 카드 */
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:stretch}
-@media (max-width:860px){.grid2{grid-template-columns:1fr}}
-.fld{display:grid;gap:6px;margin-bottom:10px}
-.fld label{font-size:13px;font-weight:700;color:var(--muted)}
-.fld select,.fld input{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 10px;font:inherit;width:100%}
-.tag-grid{display:flex;flex-wrap:wrap;gap:6px}
-.tag-btn{font:inherit;min-height:40px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12.5px;cursor:pointer}
-.tag-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-:root[data-theme="dark"] .tag-btn[aria-pressed="true"]{color:#0e1120}
-.visa-link-btn{font:inherit;width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13.5px;cursor:pointer}
-.visa-link-btn:hover{border-color:var(--accent);background:var(--accent-bg)}
-.visa-link-hint{color:var(--accent);font-weight:700;font-size:12.5px;white-space:nowrap}
-.toast{padding:8px 12px;border-radius:10px;background:var(--ok-bg);color:var(--ok);font-size:13px;font-weight:600}
-.toast.err{background:var(--urg-bg);color:var(--urg)}
-
-/* 비자 노선도 */
-.route-list{display:grid;gap:12px}
-.route{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--t1);border-radius:12px;padding:14px 16px;box-shadow:var(--glow)}
-.route[data-code="D-10"]{border-left-color:var(--t2)}
-.route[data-code="E-7"],.route[data-code="F-2-R"],.route[data-code="E-7-4"]{border-left-color:var(--accent)}
-.route summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:40px;font-weight:700;font-size:16px}
-.route summary::-webkit-details-marker{display:none}
-.route ul{margin:8px 0 6px;padding-left:20px;display:grid;gap:4px;font-size:14px}
-
-/* 가이드 · 체크리스트 · 실행이력 · 패치노트 */
-.sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
-.site{display:grid;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--sunken);text-decoration:none;color:var(--ink)}
-.site:hover{border-color:var(--accent)}
-.site b{color:var(--accent)}
-.sec-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
-.sec-head h2{margin:0;font-size:18px}
-.ck-group{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--sunken);display:grid;gap:8px}
-.ck-list{display:grid;gap:6px}
-.ck-item{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;cursor:pointer;min-height:36px;padding:4px 0}
-.ck-item input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--accent)}
-.ck-item.done span{text-decoration:line-through;color:var(--muted)}
-.runs-fold summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;min-height:40px;font-weight:700;font-size:17px}
-.runs-fold summary::-webkit-details-marker{display:none}
-.run-row{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--sunken);display:grid;gap:4px;font-size:13px}
-.run-row ul{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:12.5px}
-.cl-item{border-left:4px solid var(--accent);padding:10px 14px;background:var(--sunken);border-radius:0 10px 10px 0;display:grid;gap:4px}
-.cl-item h4{margin:0;font-size:15px}
-.cl-item ul{margin:4px 0 0;padding-left:18px;font-size:13.5px}
-footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
-@media (max-width:460px){
-  body{padding:0 12px 48px}
-  .search-row select{width:100%}
-}
-</style>
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <div class="wrap">
@@ -167,9 +36,10 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-si
 
   <nav class="tabs" role="tablist">
     <button type="button" role="tab" id="tab-jobs" aria-selected="true" aria-controls="p-jobs" data-i18n="tabJobs">채용공고</button>
+    <button type="button" role="tab" id="tab-tracker" aria-selected="false" aria-controls="p-tracker" data-i18n="tabTracker">내 지원관리</button>
     <button type="button" role="tab" id="tab-profile" aria-selected="false" aria-controls="p-profile" data-i18n="tabProfile">내 진로·비자 진단</button>
     <button type="button" role="tab" id="tab-visa" aria-selected="false" aria-controls="p-visa" data-i18n="tabVisa">비자·정주 노선도</button>
-    <button type="button" role="tab" id="tab-guide" aria-selected="false" aria-controls="p-guide" data-i18n="tabGuide">취업 가이드 · 패치노트</button>
+    <button type="button" role="tab" id="tab-guide" aria-selected="false" aria-controls="p-guide" data-i18n="tabGuide">취업 준비 · 가이드</button>
   </nav>
 
   <main>
@@ -200,7 +70,37 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-si
       <div id="jobs-list" class="jobs-grid"></div>
     </section>
 
-    <!-- 2. 내 진로·비자 진단 -->
+    <!-- 2. 내 지원관리 -->
+    <section class="panel" id="p-tracker" role="tabpanel" aria-labelledby="tab-tracker" hidden>
+      <div class="card" style="display:grid;gap:12px">
+        <div class="sec-head">
+          <div>
+            <h2 data-i18n="trTitle">내 지원관리</h2>
+            <p class="note" data-i18n="trDesc">찜한 공고와 직접 추가한 외부 공고의 지원 상태·일정·메모를 브라우저에 저장합니다.</p>
+          </div>
+          <button type="button" class="sbtn" id="tr-export-csv" data-i18n="trExportCsv">CSV 내보내기</button>
+        </div>
+        <div class="scope-row" id="tr-filter-row"></div>
+        <div id="tr-toast" class="toast" role="status" aria-live="polite" hidden></div>
+      </div>
+
+      <div class="card" style="display:grid;gap:10px">
+        <h3 style="margin:0;font-size:16px" data-i18n="trAddTitle">외부 공고 직접 추가</h3>
+        <form id="tr-add-form" class="tr-form">
+          <input type="text" id="tr-co" data-i18n-ph="trCompanyPh" placeholder="회사명" required>
+          <input type="text" id="tr-role" data-i18n-ph="trRolePh" placeholder="공고 제목 / 직무" required>
+          <input type="text" id="tr-region" data-i18n-ph="trRegionPh" placeholder="지역 (예: 경기 화성)">
+          <input type="url" id="tr-url" data-i18n-ph="trUrlPh" placeholder="원문 URL (선택)">
+          <div style="grid-column:1/-1;display:flex;justify-content:flex-end">
+            <button type="submit" class="btn" data-i18n="trAddBtn">+ 공고 추가</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="tr-list" class="tr-list"></div>
+    </section>
+
+    <!-- 3. 내 진로·비자 진단 -->
     <section class="panel" id="p-profile" role="tabpanel" aria-labelledby="tab-profile" hidden>
       <div class="grid2">
         <div class="card" style="display:flex;flex-direction:column;gap:12px">
@@ -267,19 +167,103 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-si
       </div>
     </section>
 
-    <!-- 3. 비자·정주 노선도 -->
+    <!-- 4. 비자·정주 노선도 -->
     <section class="panel" id="p-visa" role="tabpanel" aria-labelledby="tab-visa" hidden>
       <div class="banner" id="visa-disclaimer"></div>
       <div class="route-list" id="visa-list"></div>
+
+      <!-- F-2-R 인구감소지역 89개 시·군·구 조회기 -->
+      <div class="card" style="display:grid;gap:12px">
+        <div class="sec-head">
+          <h2 data-i18n="f2rTitle">F-2-R 인구감소지역 89개 시·군·구 조회</h2>
+          <span class="chip visa" id="f2r-count"></span>
+        </div>
+        <div class="banner" id="f2r-disclaimer"></div>
+        <div class="search-row">
+          <input type="search" id="f2r-q" data-i18n-ph="f2rSearchPh" placeholder="시·군·구 이름 검색 (예: 안동, 제천, 밀양)" autocomplete="off">
+          <select id="f2r-prov"></select>
+        </div>
+        <div id="f2r-grid" class="f2r-grid"></div>
+        <div id="f2r-sources" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+      </div>
+
+      <!-- E-7 대표 직종 코드 참고표 -->
+      <div class="card" style="display:grid;gap:12px">
+        <div class="sec-head">
+          <h2 data-i18n="e7Title">E-7 직무군별 대표 직종 코드 참고표</h2>
+          <select id="e7-cat" class="sbtn" aria-label="직무군 필터"></select>
+        </div>
+        <div class="banner" id="e7-disclaimer"></div>
+        <ul id="e7-tips" class="note" style="margin:0;padding-left:18px;display:grid;gap:4px"></ul>
+        <div class="table-wrap">
+          <table class="e7-table">
+            <thead>
+              <tr>
+                <th data-i18n="e7ColCat">직무군</th>
+                <th data-i18n="e7ColVisa">유형</th>
+                <th data-i18n="e7ColCode">대표 코드</th>
+                <th data-i18n="e7ColName">직종명 / 참고</th>
+              </tr>
+            </thead>
+            <tbody id="e7-tbody"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
-    <!-- 4. 취업 가이드 · 패치노트 -->
+    <!-- 5. 취업 준비 · 가이드 -->
     <section class="panel" id="p-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
-      <div class="card" style="display:grid;gap:12px">
+      <!-- 한국식 이력서 상단·요약 빌더 -->
+      <div class="card" id="resume-card" style="display:grid;gap:12px">
+        <div class="sec-head no-print">
+          <div>
+            <h2 data-i18n="rsTitle">한국식 이력서 상단 · 경험 요약 빌더</h2>
+            <p class="note" data-i18n="rsDesc">이력서 상단에 넣을 핵심 정보와 경험 3줄을 정리해 복사하거나 PDF로 인쇄하세요. (브라우저 로컬 저장)</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button type="button" class="btn" id="rs-copy" data-i18n="rsCopy">정리본 복사</button>
+            <button type="button" class="sbtn" id="rs-print" data-i18n="rsPrint">인쇄 / PDF 저장</button>
+            <button type="button" class="sbtn" id="rs-reset" data-i18n="rsReset">내용 초기화</button>
+          </div>
+        </div>
+        <div id="rs-toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+        <div class="rs-grid no-print">
+          <div class="fld"><label for="rs-name" data-i18n="rsName">이름 (또는 영문명)</label><input id="rs-name" type="text"></div>
+          <div class="fld"><label for="rs-nat" data-i18n="rsNat">국적</label><input id="rs-nat" type="text"></div>
+          <div class="fld"><label for="rs-visa" data-i18n="rsVisa">현재 비자 · 만료일</label><input id="rs-visa" type="text"></div>
+          <div class="fld"><label for="rs-grad" data-i18n="rsGrad">학교 · 졸업(예정)일</label><input id="rs-grad" type="text"></div>
+          <div class="fld"><label for="rs-major" data-i18n="rsMajor">전공</label><input id="rs-major" type="text"></div>
+          <div class="fld"><label for="rs-lang" data-i18n="rsLang">TOPIK / KIIP / 외국어</label><input id="rs-lang" type="text"></div>
+          <div class="fld" style="grid-column:1/-1"><label for="rs-license" data-i18n="rsLicense">자격증 · 운전면허</label><input id="rs-license" type="text"></div>
+          <div class="fld" style="grid-column:1/-1"><label for="rs-exp" data-i18n="rsExp">핵심 경험 3줄 (프로젝트·알바·실습)</label><textarea id="rs-exp"></textarea></div>
+        </div>
+        <div class="no-print" style="font-size:13px;font-weight:700;color:var(--muted)" data-i18n="rsPreview">복사용 한국어 정리본</div>
+        <pre id="resume-print-area" class="rs-preview"></pre>
+      </div>
+
+      <!-- 면접 질문 연습장 -->
+      <div class="card" id="guide-iq-card" style="display:grid;gap:12px">
+        <div class="sec-head">
+          <div>
+            <h2 data-i18n="iqTitle">유학생 한국어 면접 질문 연습장 (10문항)</h2>
+            <p class="note" data-i18n="iqDesc">자주 나오는 질문에 나만의 답변을 미리 작성해 연습하세요. 입력 내용은 자동 저장됩니다.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+            <span class="chip ok" id="iq-prog">작성 0 / 10</span>
+            <button type="button" class="sbtn" id="iq-reset" data-i18n="iqReset">답변 초기화</button>
+          </div>
+        </div>
+        <div id="iq-list" class="iq-list"></div>
+      </div>
+
+      <!-- 주요 공식 사이트 -->
+      <div class="card" id="guide-sites-card" style="display:grid;gap:12px">
         <h2 style="margin:0;font-size:18px" data-i18n="guideSitesTitle">주요 외국인 채용 · 비자 공식 사이트</h2>
         <div class="sites" id="guide-sites"></div>
       </div>
-      <div class="card" style="display:grid;gap:12px">
+
+      <!-- 취업 준비 체크리스트 -->
+      <div class="card" id="guide-check-card" style="display:grid;gap:12px">
         <div class="sec-head">
           <h2 data-i18n="guideCheckTitle">취업 준비 체크리스트</h2>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
@@ -289,7 +273,9 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-si
         </div>
         <div id="guide-check" style="display:grid;gap:10px"></div>
       </div>
-      <div class="card">
+
+      <!-- 자동 수집·점검 실행 이력 -->
+      <div class="card" id="guide-runs-card">
         <details class="runs-fold" id="runs-fold">
           <summary>
             <span data-i18n="guideRunsTitle">자동 수집 · 점검 실행 이력</span>
@@ -298,7 +284,9 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-si
           <div id="guide-runs" style="display:grid;gap:8px;margin-top:10px"></div>
         </details>
       </div>
-      <div class="card" style="display:grid;gap:10px">
+
+      <!-- 공지사항 · 주간 패치노트 -->
+      <div class="card" id="guide-cl-card" style="display:grid;gap:10px">
         <h2 style="margin:0;font-size:18px" data-i18n="guideClTitle">공지사항 · 주간 패치노트</h2>
         <p class="note" data-i18n="guideClNote">매주 금요일 지난주 대비 변경 내역을 기록합니다.</p>
         <div id="guide-cl" style="display:grid;gap:10px"></div>
@@ -311,6 +299,7 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-si
   </footer>
 </div>
 
+<!-- 필터 모달 -->
 <dialog id="filter-dlg" aria-labelledby="fdlg-title">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
     <h3 id="fdlg-title" style="margin:0;font-size:17px">필터</h3>
@@ -323,551 +312,47 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-si
   </div>
 </dialog>
 
-<script>
-(function(){
-  'use strict';
-  const LANGS = [['ko','한국어'],['en','English'],['vi','Tiếng Việt'],['zh','中文'],['ja','日本語'],['uz','Oʻzbekcha'],['mn','Монгол']];
-  const KEYS = { theme:'gc-theme', lang:'gc-lang', profile:'gc-profile-v1', saved:'gc-saved-jobs', checklist:'gc-checklist-v1' };
-  const AREA_OPTS = ['서울','경기','인천','충남·대전·세종','충북','부산·울산·경남','대구·경북','호남','강원','제주'];
-  const VISA_COMPAT = {
-    'D-2':  ['D-10','E-7','F-2-R','비자 지원','외국인 가능'],
-    'D-10': ['D-10','E-7','F-2-R','비자 지원','외국인 가능'],
-    'E-7':  ['E-7','F-2-R','F-2','비자 지원','외국인 가능'],
-    'E-9':  ['E-7-4','F-2-R','비자 지원','외국인 가능'],
-    'F-2':  ['F-2','F-2-R','E-7','E-7-4','비자 지원','외국인 가능'],
-    'F-4':  ['F-4','F-2','F-2-R','E-7','E-7-4','비자 지원','외국인 가능'],
-  };
-  const TOPIK_REQ_LEVEL = {
-    'TOPIK 5급↑': 5,
-    'TOPIK 4급↑': 4,
-    'TOPIK 3급↑': 3,
-    'TOPIK 1~2급↑': 1,
-  };
+<!-- 공고 상세 & 지도 모달 -->
+<dialog id="job-dlg" aria-labelledby="jdlg-title">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+    <div style="min-width:0">
+      <div class="job-co" id="jdlg-co"></div>
+      <h3 id="jdlg-title" style="margin:2px 0 0;font-size:18px;line-height:1.35;overflow-wrap:anywhere"></h3>
+    </div>
+    <button type="button" class="sbtn" id="jdlg-close" data-i18n="dlgClose">닫기</button>
+  </div>
+  <div class="badges" id="jdlg-badges" style="margin-top:8px"></div>
+  <div class="meta-grid" id="jdlg-meta"></div>
+  <div class="job-acts">
+    <a class="btn" id="jdlg-url" href="#" target="_blank" rel="noopener noreferrer" data-i18n="viewPost">공고 보기 ↗</a>
+    <button type="button" class="sbtn" id="jdlg-save"></button>
+  </div>
 
-  const S = {
-    lang: 'ko', i18n: {}, cats: [], visas: null, guide: null, cl: null, runs: null,
-    brief: { brief_date:'', round:0, next_run:'', items:[] },
-    scope: 'all', q: '', sort: 'deadline',
-    filters: {
-      category: new Set(), area: new Set(), visa_tags: new Set(),
-      korean_req: new Set(), size: new Set(), pay: new Set(), perks: new Set(),
-    },
-    saved: new Set(),
-    checklist: new Set(),
-    profile: { visa:'', topik:'', area:'', cats:[] },
-    activeDlg: null,
-  };
+  <div class="dlg-section">
+    <strong data-i18n="dlgMapTitle">위치 · 지도 확인</strong>
+    <div id="jdlg-map-note" class="note"></div>
+    <div id="jdlg-map-canvas" class="map-canvas" hidden></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <button type="button" class="sbtn" id="jdlg-copy" data-i18n="copyQuery">검색어·지역 복사</button>
+      <a class="sbtn" id="jdlg-kakao" href="#" target="_blank" rel="noopener noreferrer" data-i18n="openKakaoMap">카카오맵 검색 ↗</a>
+      <a class="sbtn" id="jdlg-naver" href="#" target="_blank" rel="noopener noreferrer" data-i18n="openNaverMap">네이버지도 검색 ↗</a>
+    </div>
+    <div id="jdlg-toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
 
-  const $ = (sel) => document.querySelector(sel);
-  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const safeUrl = (u) => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '#';
-  const t = (k) => (S.i18n[S.lang] && S.i18n[S.lang][k]) || (S.i18n.ko && S.i18n.ko[k]) || k;
-  const tFmt = (k, vars) => String(t(k)).replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? '');
-  const tVal = (group, val) => (S.i18n[S.lang]?.[group]?.[val]) || (S.i18n.ko?.[group]?.[val]) || val;
+  <div class="dlg-section">
+    <strong data-i18n="trTitle">내 지원관리</strong>
+    <div style="display:grid;grid-template-columns:160px minmax(0,1fr);gap:8px">
+      <select id="jdlg-status"></select>
+      <input type="date" id="jdlg-date" aria-label="일정">
+    </div>
+    <textarea id="jdlg-memo" data-i18n-ph="trMemoPh" placeholder="개인 메모 (면접 질문, 담당자 연락처 등)"></textarea>
+    <div style="display:flex;justify-content:flex-end">
+      <button type="button" class="btn" id="jdlg-save-app" data-i18n="trSaveStatusBtn">지원상태 저장</button>
+    </div>
+  </div>
+</dialog>
 
-  const sizeBucket = (n) => {
-    const v = Number(n);
-    if (!Number.isFinite(v) || v <= 0) return '미기재';
-    if (v >= 500) return '500명 이상';
-    if (v >= 100) return '100~499명';
-    if (v >= 50) return '50~99명';
-    if (v >= 10) return '10~49명';
-    return '10명 미만';
-  };
-  const payBucket = (payStr) => {
-    const s = String(payStr || '');
-    let m;
-    let annual = null;
-    if ((m = s.match(/^연(?:봉)?\s*([\d,]+)/))) annual = +m[1].replace(/,/g, '');
-    else if ((m = s.match(/^월(?:급)?\s*([\d,]+)/))) annual = +m[1].replace(/,/g, '') * 12;
-    if (!annual) return '내규·미기재';
-    if (annual >= 4000) return '연 4,000만↑';
-    if (annual >= 3600) return '연 3,600~3,999만';
-    if (annual >= 3000) return '연 3,000~3,599만';
-    return '연 3,000만 미만';
-  };
-  const getKstTodayIso = () => {
-    try {
-      return new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
-      }).format(new Date());
-    } catch {
-      return new Date().toISOString().slice(0, 10);
-    }
-  };
-  const dday = (dl) => {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dl || ''))) return null;
-    const todayIso = getKstTodayIso();
-    return Math.round((Date.parse(dl + 'T00:00:00Z') - Date.parse(todayIso + 'T00:00:00Z')) / 86400000);
-  };
-  const catName = (id) => {
-    const c = S.cats.find((x) => x.id === id);
-    if (!c) return id || tVal('areas', '기타');
-    return c[S.lang] || c.en || c.ko;
-  };
-
-  function loadLocal(){
-    try {
-      const l = localStorage.getItem(KEYS.lang);
-      if (LANGS.some(([k]) => k === l)) S.lang = l;
-      const p = JSON.parse(localStorage.getItem(KEYS.profile) || 'null');
-      if (p && typeof p === 'object') {
-        S.profile = { visa: p.visa || '', topik: String(p.topik ?? ''), area: p.area || '', cats: Array.isArray(p.cats) ? p.cats : [] };
-      }
-      const sv = JSON.parse(localStorage.getItem(KEYS.saved) || '[]');
-      if (Array.isArray(sv)) S.saved = new Set(sv.map(String));
-      const ck = JSON.parse(localStorage.getItem(KEYS.checklist) || '[]');
-      if (Array.isArray(ck)) S.checklist = new Set(ck.map(String));
-    } catch (e) {}
-  }
-  function saveProfile(){ try { localStorage.setItem(KEYS.profile, JSON.stringify(S.profile)); } catch (e) {} }
-  function saveSaved(){ try { localStorage.setItem(KEYS.saved, JSON.stringify([...S.saved])); } catch (e) {} }
-  function saveChecklist(){ try { localStorage.setItem(KEYS.checklist, JSON.stringify([...S.checklist])); } catch (e) {} }
-
-  let toastTimer = null;
-  function showToast(msg, isErr = false){
-    const el = $('#pf-toast');
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.toggle('err', !!isErr);
-    el.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { el.hidden = true; }, 3500);
-  }
-
-  function syncThemeBtn(){
-    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    $('#theme-btn').textContent = dark ? t('themeLight') : t('themeDark');
-  }
-
-  function applyI18n(){
-    document.documentElement.lang = S.lang;
-    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
-    document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
-    const cur = LANGS.find(([k]) => k === S.lang) || LANGS[0];
-    $('#lang-btn').textContent = `🌐 ${cur[1]} ▾`;
-    $('#lang-btn').setAttribute('aria-label', t('langLabel'));
-    $('#sort-select').setAttribute('aria-label', t('sortLabel'));
-    $('#lang-menu').querySelectorAll('.lang-opt').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.lang === S.lang)));
-    const areaSel = $('#pf-area');
-    AREA_OPTS.forEach((a) => {
-      const opt = [...areaSel.options].find((o) => o.value === a);
-      if (opt) opt.textContent = tVal('areas', a);
-    });
-    syncThemeBtn();
-  }
-
-  function initLangAndTheme(){
-    const menu = $('#lang-menu');
-    menu.innerHTML = LANGS.map(([k, lbl]) => `<button type="button" class="lang-opt" role="option" data-lang="${k}" aria-selected="${k === S.lang}">${lbl}</button>`).join('');
-    $('#lang-btn').onclick = () => {
-      const open = !menu.hidden;
-      menu.hidden = open;
-      $('#lang-btn').setAttribute('aria-expanded', String(!open));
-    };
-    menu.onclick = (e) => {
-      const b = e.target.closest('[data-lang]'); if (!b) return;
-      S.lang = b.dataset.lang;
-      try { localStorage.setItem(KEYS.lang, S.lang); } catch (err) {}
-      menu.hidden = true;
-      $('#lang-btn').setAttribute('aria-expanded', 'false');
-      applyI18n(); renderJobs(); renderProfile(); renderVisas(); renderGuide();
-    };
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('.lang-wrap')) { menu.hidden = true; $('#lang-btn').setAttribute('aria-expanded', 'false'); }
-    });
-    syncThemeBtn();
-    $('#theme-btn').onclick = () => {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem(KEYS.theme, next); } catch (e) {}
-      syncThemeBtn();
-    };
-  }
-
-  function showTab(tabId){
-    document.querySelectorAll('nav.tabs button').forEach((b) => {
-      const on = b.id === tabId;
-      b.setAttribute('aria-selected', String(on));
-      const p = document.getElementById(b.getAttribute('aria-controls'));
-      if (p) p.hidden = !on;
-    });
-  }
-
-  function matchesProfile(it){
-    const pf = S.profile;
-    if (!pf.visa && pf.topik === '' && !pf.area && !pf.cats.length) return true;
-    if (pf.area && it.area && it.area !== pf.area) return false;
-    if (pf.cats.length && !pf.cats.includes(it.category)) return false;
-    if (pf.visa && VISA_COMPAT[pf.visa]) {
-      const allowed = VISA_COMPAT[pf.visa];
-      const tags = Array.isArray(it.visa_tags) && it.visa_tags.length ? it.visa_tags : ['외국인 가능'];
-      if (!tags.some((tg) => allowed.includes(tg))) return false;
-    }
-    if (pf.topik !== '') {
-      const reqLvl = TOPIK_REQ_LEVEL[it.korean_req];
-      if (reqLvl && Number(pf.topik) < reqLvl) return false;
-    }
-    return true;
-  }
-
-  const FILTER_DEFS = [
-    ['category',   'fCategory', (it) => [it.category], (v) => catName(v)],
-    ['area',       'fArea',     (it) => [it.area || '기타'], (v) => tVal('areas', v)],
-    ['visa_tags',  'fVisa',     (it) => (Array.isArray(it.visa_tags) && it.visa_tags.length ? it.visa_tags : ['외국인 가능']), (v) => tVal('visaTags', v)],
-    ['korean_req', 'fKorean',   (it) => [it.korean_req || '미기재'], (v) => tVal('koreanReq', v)],
-    ['size',       'fSize',     (it) => [sizeBucket(it.emp_count)], (v) => tVal('sizes', v)],
-    ['pay',        'fPay',      (it) => [payBucket(it.pay)], (v) => tVal('pays', v)],
-    ['perks',      'fPerks',    (it) => (Array.isArray(it.perks) ? it.perks : []), (v) => tVal('perks', v)],
-  ];
-
-  function openFilterDlg(key){
-    const def = FILTER_DEFS.find((d) => d[0] === key); if (!def) return;
-    S.activeDlg = key;
-    const allItems = S.brief.items || [];
-    const vals = new Set();
-    allItems.forEach((it) => def[2](it).forEach((v) => vals.add(v)));
-    if (key === 'category') S.cats.forEach((c) => vals.add(c.id));
-    if (key === 'visa_tags') ['E-7','F-2-R','E-7-4','D-10','비자 지원','외국인 가능'].forEach((v) => vals.add(v));
-    if (key === 'korean_req') ['TOPIK 5급↑','TOPIK 4급↑','TOPIK 3급↑','TOPIK 1~2급↑','한국어 가능','외국어 우대','미기재'].forEach((v) => vals.add(v));
-    if (key === 'perks') ['기숙사','통근버스','식사 제공','주5일','정규직'].forEach((v) => vals.add(v));
-
-    $('#fdlg-title').textContent = `${t(def[1])} ${t('dlgMulti')}`;
-    const cur = S.filters[key];
-    $('#fdlg-opts').innerHTML = [...vals].map((v) => {
-      const on = cur.has(v);
-      return `<label class="opt${on ? ' on' : ''}"><input type="checkbox" value="${esc(v)}" ${on ? 'checked' : ''}><span>${esc(def[3](v))}</span></label>`;
-    }).join('');
-    $('#fdlg-opts').onchange = (e) => {
-      const inp = e.target; if (inp.type !== 'checkbox') return;
-      if (inp.checked) cur.add(inp.value); else cur.delete(inp.value);
-      inp.closest('.opt').classList.toggle('on', inp.checked);
-      renderJobs();
-    };
-    const dlg = $('#filter-dlg');
-    if (!dlg.open) dlg.showModal();
-  }
-
-  function renderJobs(){
-    const all = (S.brief.items || []).filter((it) => {
-      const d = dday(it.deadline);
-      return d === null || d >= 0;
-    });
-    let meta = t('metaWaiting');
-    if (S.brief.brief_date) {
-      meta = tFmt('metaFormat', { date: S.brief.brief_date, round: S.brief.round || 1 });
-      if (S.brief.next_run) meta += tFmt('metaNextPart', { next: S.brief.next_run });
-    }
-    $('#jobs-meta').textContent = meta;
-
-    const mineCount = all.filter(matchesProfile).length;
-    const savedCount = all.filter((it) => S.saved.has(String(it.id))).length;
-    $('#sc-all').textContent = `${t('scopeAll')} ${all.length}`;
-    $('#sc-mine').textContent = `${t('scopeMine')} ${mineCount}`;
-    $('#sc-saved').textContent = `${t('scopeSaved')} ${savedCount}`;
-    $('#scope-row').querySelectorAll('[data-scope]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scope === S.scope)));
-
-    let anyFilter = false;
-    $('#fbar').innerHTML = FILTER_DEFS.map(([k, lblKey]) => {
-      const n = S.filters[k].size;
-      if (n) anyFilter = true;
-      return `<button type="button" class="fb${n ? ' on' : ''}" data-fk="${k}">${esc(t(lblKey))}${n ? ` <b>${n}</b>` : ''} ▾</button>`;
-    }).join('');
-    $('#clear-filters').hidden = !anyFilter && !S.q;
-
-    const qLow = S.q.toLowerCase();
-    const list = all.filter((it) => {
-      if (S.scope === 'mine' && !matchesProfile(it)) return false;
-      if (S.scope === 'saved' && !S.saved.has(String(it.id))) return false;
-      for (const [k, , getter] of FILTER_DEFS) {
-        const sel = S.filters[k];
-        if (sel.size && !getter(it).some((v) => sel.has(v))) return false;
-      }
-      if (qLow) {
-        const hay = [it.company, it.title, it.region, it.area, ...(it.visa_tags || []), it.korean_req].join(' ').toLowerCase();
-        if (!hay.includes(qLow)) return false;
-      }
-      return true;
-    }).sort((a, b) => {
-      if (S.sort === 'recent') {
-        const fa = String(a.first_seen || '');
-        const fb = String(b.first_seen || '');
-        if (fb !== fa) return fb.localeCompare(fa);
-      } else if (S.sort === 'size') {
-        const sa = Number(a.emp_count) || 0;
-        const sb = Number(b.emp_count) || 0;
-        if (sb !== sa) return sb - sa;
-      }
-      return (dday(a.deadline) ?? 9999) - (dday(b.deadline) ?? 9999);
-    });
-
-    $('#jobs-count').textContent = all.length ? tFmt('jobsCount', { shown: list.length, total: all.length }) : '';
-    const host = $('#jobs-list');
-    if (!all.length) {
-      host.style.gridTemplateColumns = '1fr';
-      host.innerHTML = `<div class="card empty"><h3>${esc(t('emptyTitle'))}</h3><p class="note">${esc(t('emptyDesc'))}</p></div>`;
-      return;
-    }
-    host.style.gridTemplateColumns = '';
-    if (!list.length) {
-      host.innerHTML = `<div class="card empty" style="grid-column:1/-1"><p class="note">${esc(t('noMatch'))}</p></div>`;
-      return;
-    }
-    host.innerHTML = list.map((it) => {
-      const d = dday(it.deadline);
-      const dTxt = d === null ? (it.deadline === '상시' ? t('dOpen') : t('dUnknown')) : (d === 0 ? 'D-day' : 'D-' + d);
-      const isSaved = S.saved.has(String(it.id));
-      const visas = (it.visa_tags || []).map((v) => `<span class="chip visa">${esc(tVal('visaTags', v))}</span>`).join('');
-      const perks = (it.perks || []).map((p) => `<span class="chip ok">${esc(tVal('perks', p))}</span>`).join('');
-      const empTxt = it.emp_count ? (it.emp_count_label || `${Number(it.emp_count).toLocaleString()}명`) : '';
-      const korChip = it.korean_req && it.korean_req !== '미기재' ? `<span class="chip warn">${esc(tVal('koreanReq', it.korean_req))}</span>` : '';
-      return `<article class="job-card">
-        <div class="job-top">
-          <div style="min-width:0">
-            <div class="job-co">${esc(it.company)}${empTxt ? ` · ${esc(empTxt)}` : ''}</div>
-            <h3 class="job-tit">${esc(it.title)}</h3>
-          </div>
-          <span class="dday${d !== null && d <= 7 ? ' u' : ''}">${esc(dTxt)}</span>
-        </div>
-        <div class="badges"><span class="chip">${esc(catName(it.category))}</span>${visas}${korChip}${perks}</div>
-        <div class="job-meta"><span>${esc(it.region || t('dUnknown'))}</span><span>${esc(it.career || t('careerAny'))}</span><span>${esc(it.pay || t('payNeg'))}</span><span>${esc(it.source || '')}</span></div>
-        <div class="job-acts">
-          <a class="btn" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">${esc(t('viewPost'))}</a>
-          <button type="button" class="sbtn" data-save="${esc(it.id)}">${esc(isSaved ? t('savedBtn') : t('saveBtn'))}</button>
-        </div>
-      </article>`;
-    }).join('');
-  }
-
-  function localizedRoute(r){
-    const tr = S.lang !== 'ko' ? S.visas?.i18n?.[S.lang]?.routes?.[r.id] : null;
-    return {
-      code: r.code,
-      stage: tr?.stage || r.stage,
-      title: tr?.title || r.title,
-      summary: tr?.summary || r.summary,
-      checks: Array.isArray(tr?.checks) ? tr.checks : (r.checks || []),
-      sources: r.sources || [],
-    };
-  }
-
-  function renderProfile(){
-    $('#pf-visa').value = S.profile.visa;
-    $('#pf-topik').value = S.profile.topik;
-    $('#pf-area').value = S.profile.area;
-    $('#pf-cats').innerHTML = S.cats.map((c) => {
-      const on = S.profile.cats.includes(c.id);
-      return `<button type="button" class="tag-btn" data-pcat="${esc(c.id)}" aria-pressed="${on}">${esc(catName(c.id))}</button>`;
-    }).join('');
-
-    const parts = [];
-    if (S.profile.visa) parts.push(`${esc(t('pfVisaSummaryPrefix'))} <b>${esc(S.profile.visa)}</b>`);
-    if (S.profile.topik !== '') {
-      const tLbl = S.profile.topik === '0' ? t('pfTopikPrep') : `Lv.${S.profile.topik}`;
-      parts.push(`${esc(t('pfTopikSummaryPrefix'))} <b>${esc(tLbl)}</b>`);
-    }
-    if (S.profile.area) parts.push(`${esc(t('pfAreaSummaryPrefix'))} <b>${esc(tVal('areas', S.profile.area))}</b>`);
-    if (S.profile.cats.length) parts.push(`${esc(t('pfCatsSummaryPrefix'))} <b>${S.profile.cats.map(catName).map(esc).join(', ')}</b>`);
-    $('#pf-summary').innerHTML = parts.length ? parts.join(' · ') : esc(t('pfSummaryEmpty'));
-
-    const recCodes = new Set();
-    if (S.profile.visa === 'D-2') { recCodes.add('D-10'); recCodes.add('E-7'); recCodes.add('F-2-R'); }
-    else if (S.profile.visa === 'D-10') { recCodes.add('E-7'); recCodes.add('F-2-R'); }
-    else if (S.profile.visa === 'E-9') { recCodes.add('E-7-4'); }
-    else S.profile.cats.forEach((cid) => (S.cats.find((x) => x.id === cid)?.visas || []).forEach((v) => recCodes.add(v)));
-
-    const routes = (S.visas?.routes || []).filter((r) => recCodes.has(r.code)).map(localizedRoute);
-    $('#pf-visas').innerHTML = routes.length
-      ? `<div class="note" style="font-weight:700">${esc(t('pfRecVisas'))}</div>` + routes.map((r) => `<button type="button" class="visa-link-btn" data-open-visa="${esc(r.code)}"><span><b>${esc(r.code)}</b> · ${esc(r.title)}</span><span class="visa-link-hint">${esc(t('pfRecVisasOpenHint'))}</span></button>`).join('')
-      : '';
-  }
-
-  function renderVisas(){
-    if (!S.visas) return;
-    const disc = (S.lang !== 'ko' && S.visas.i18n?.[S.lang]?.disclaimer) || S.visas.disclaimer || '';
-    $('#visa-disclaimer').textContent = disc;
-    $('#visa-list').innerHTML = (S.visas.routes || []).map((raw, idx) => {
-      const r = localizedRoute(raw);
-      return `<details class="route" data-code="${esc(r.code)}"${idx === 0 ? ' open' : ''}>
-        <summary><span class="chip visa">${esc(r.code)}</span><span>${esc(r.stage)}</span><span>${esc(r.title)}</span></summary>
-        <p class="note" style="margin:6px 0">${esc(r.summary)}</p>
-        <ul>${r.checks.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">${r.sources.map((s) => `<a class="sbtn" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>`).join('')}</div>
-      </details>`;
-    }).join('');
-  }
-
-  function renderGuide(){
-    if (S.guide) {
-      const langPack = S.lang !== 'ko' ? S.guide.i18n?.[S.lang] : null;
-      $('#guide-sites').innerHTML = (S.guide.sites || []).map((s) => {
-        const tr = langPack?.sites?.[s.id];
-        return `<a class="site" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer"><b>${esc(tr?.name || s.name)} ↗</b><span class="note">${esc(tr?.desc || s.desc)}</span></a>`;
-      }).join('');
-
-      let totalCk = 0, doneCk = 0;
-      $('#guide-check').innerHTML = (S.guide.checklist || []).map((g, gIdx) => {
-        const tr = langPack?.checklist?.[g.id];
-        const groupName = tr?.group || g.group;
-        const items = Array.isArray(tr?.items) && tr.items.length === g.items.length ? tr.items : (g.items || []);
-        const gid = g.id || `g${gIdx}`;
-        const rows = items.map((text, idx) => {
-          const cid = `${gid}-${idx}`;
-          const checked = S.checklist.has(cid);
-          totalCk++;
-          if (checked) doneCk++;
-          return `<label class="ck-item${checked ? ' done' : ''}"><input type="checkbox" data-ck="${esc(cid)}"${checked ? ' checked' : ''}><span>${esc(text)}</span></label>`;
-        }).join('');
-        return `<div class="ck-group"><b>${esc(groupName)}</b><div class="ck-list">${rows}</div></div>`;
-      }).join('');
-      $('#guide-ck-prog').textContent = tFmt('guideCheckProgress', { done: doneCk, total: totalCk });
-    }
-
-    const runs = Array.isArray(S.runs?.runs) ? S.runs.runs : [];
-    $('#guide-runs-meta').textContent = S.runs?.updated ? `${tFmt('guideRunsUpdated', { updated: S.runs.updated })} ▾` : '▾';
-    $('#guide-runs').innerHTML = runs.length
-      ? runs.slice(0, 10).map((r) => {
-          const isOk = r.status === 'ok';
-          const badge = `<span class="chip ${isOk ? 'ok' : 'warn'}">${esc(isOk ? t('statusOk') : t('statusError'))}</span>`;
-          const det = Array.isArray(r.details) && r.details.length
-            ? `<ul>${r.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>` : '';
-          return `<div class="run-row"><div style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center">${badge}<b>${esc(r.label || r.job)}</b><span class="note">${esc(r.at || '')}</span></div><div>${esc(r.summary || '')}</div>${det}</div>`;
-        }).join('')
-      : `<p class="note">${esc(t('guideRunsEmpty'))}</p>`;
-
-    if (S.cl) {
-      $('#guide-cl').innerHTML = (S.cl.entries || []).map((e) => `<div class="cl-item"><div class="note"><b>v${esc(e.version)}</b> · ${esc(e.date)}</div><h4>${esc(e.title)}</h4><p class="note">${esc(e.summary || '')}</p><ul>${(e.items || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-    }
-  }
-
-  function bindEvents(){
-    document.querySelectorAll('nav.tabs button').forEach((b) => b.onclick = () => showTab(b.id));
-    $('#scope-row').onclick = (e) => {
-      const b = e.target.closest('[data-scope]'); if (!b) return;
-      S.scope = b.dataset.scope; renderJobs();
-    };
-    $('#clear-filters').onclick = () => {
-      Object.values(S.filters).forEach((s) => s.clear());
-      S.q = ''; $('#q-input').value = ''; renderJobs();
-    };
-    $('#q-input').oninput = (e) => { S.q = e.target.value.trim(); renderJobs(); };
-    $('#sort-select').onchange = (e) => { S.sort = e.target.value; renderJobs(); };
-    $('#fbar').onclick = (e) => { const b = e.target.closest('[data-fk]'); if (b) openFilterDlg(b.dataset.fk); };
-    $('#fdlg-close').onclick = () => $('#filter-dlg').close();
-    $('#fdlg-ok').onclick = () => $('#filter-dlg').close();
-    $('#fdlg-reset').onclick = () => {
-      if (S.activeDlg) S.filters[S.activeDlg].clear();
-      $('#fdlg-opts').querySelectorAll('input').forEach((i) => { i.checked = false; i.closest('.opt').classList.remove('on'); });
-      renderJobs();
-    };
-    $('#jobs-list').onclick = (e) => {
-      const b = e.target.closest('[data-save]'); if (!b) return;
-      const id = String(b.dataset.save);
-      if (S.saved.has(id)) S.saved.delete(id); else S.saved.add(id);
-      saveSaved(); renderJobs();
-    };
-    $('#pf-visa').onchange = (e) => { S.profile.visa = e.target.value; saveProfile(); renderProfile(); renderJobs(); };
-    $('#pf-topik').onchange = (e) => { S.profile.topik = e.target.value; saveProfile(); renderProfile(); renderJobs(); };
-    $('#pf-area').onchange = (e) => { S.profile.area = e.target.value; saveProfile(); renderProfile(); renderJobs(); };
-    $('#pf-cats').onclick = (e) => {
-      const b = e.target.closest('[data-pcat]'); if (!b) return;
-      const id = b.dataset.pcat;
-      const idx = S.profile.cats.indexOf(id);
-      if (idx >= 0) S.profile.cats.splice(idx, 1); else S.profile.cats.push(id);
-      saveProfile(); renderProfile(); renderJobs();
-    };
-    $('#pf-visas').onclick = (e) => {
-      const b = e.target.closest('[data-open-visa]'); if (!b) return;
-      const code = b.dataset.openVisa;
-      showTab('tab-visa');
-      const target = document.querySelector(`.route[data-code="${CSS.escape(code)}"]`);
-      if (target) {
-        target.open = true;
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    };
-    $('#pf-go-jobs').onclick = () => { S.scope = 'mine'; showTab('tab-jobs'); renderJobs(); window.scrollTo(0, 0); };
-    $('#pf-reset').onclick = () => {
-      S.profile = { visa:'', topik:'', area:'', cats:[] };
-      saveProfile(); renderProfile(); renderJobs();
-      showToast(t('pfResetDone'));
-    };
-    $('#pf-export').onclick = () => {
-      const payload = { app:'global-career-map', exported: getKstTodayIso(), profile:S.profile, saved:[...S.saved], checklist:[...S.checklist] };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type:'application/json' });
-      const u = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = u; a.download = 'global-career-backup.json';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(u), 1000);
-      showToast(t('pfBackupSaved'));
-    };
-    $('#pf-import').onclick = () => $('#pf-file').click();
-    $('#pf-file').onchange = (e) => {
-      const f = e.target.files?.[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        try {
-          const d = JSON.parse(String(r.result || '{}'));
-          if (!d || typeof d !== 'object') throw new Error('invalid');
-          if (d.profile && typeof d.profile === 'object') {
-            S.profile = {
-              visa: d.profile.visa || '',
-              topik: String(d.profile.topik ?? ''),
-              area: d.profile.area || '',
-              cats: Array.isArray(d.profile.cats) ? d.profile.cats : [],
-            };
-          }
-          if (Array.isArray(d.saved)) S.saved = new Set(d.saved.map(String));
-          if (Array.isArray(d.checklist)) S.checklist = new Set(d.checklist.map(String));
-          saveProfile(); saveSaved(); saveChecklist();
-          renderProfile(); renderJobs(); renderGuide();
-          showToast(t('pfBackupLoaded'));
-        } catch (err) {
-          showToast(t('pfBackupError'), true);
-        }
-        e.target.value = '';
-      };
-      r.readAsText(f, 'utf-8');
-    };
-    $('#guide-check').onchange = (e) => {
-      const inp = e.target;
-      if (!inp.matches('[data-ck]')) return;
-      const id = inp.dataset.ck;
-      if (inp.checked) S.checklist.add(id); else S.checklist.delete(id);
-      saveChecklist(); renderGuide();
-    };
-    $('#guide-ck-reset').onclick = () => {
-      S.checklist.clear();
-      saveChecklist(); renderGuide();
-    };
-  }
-
-  async function boot(){
-    loadLocal(); initLangAndTheme(); bindEvents();
-    const fetchJson = (u) => fetch(u, { cache:'no-cache' }).then((r) => r.ok ? r.json() : null).catch(() => null);
-    const [i18n, cats, visas, guide, cl, brief, runs] = await Promise.all([
-      fetchJson('data/i18n.json'),
-      fetchJson('data/job_categories.json'),
-      fetchJson('data/visa_routes.json'),
-      fetchJson('data/prep_guide.json'),
-      fetchJson('data/changelog.json'),
-      fetchJson('data.json'),
-      fetchJson('ops/runs.json'),
-    ]);
-    if (i18n) S.i18n = i18n;
-    if (cats?.categories) S.cats = cats.categories;
-    if (visas) S.visas = visas;
-    if (guide) S.guide = guide;
-    if (cl) S.cl = cl;
-    if (brief) S.brief = brief;
-    if (runs) S.runs = runs;
-    applyI18n(); renderJobs(); renderProfile(); renderVisas(); renderGuide();
-    if ('serviceWorker' in navigator && location.protocol === 'https:') {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
-    }
-  }
-  boot();
-})();
-</script>
+<script src="/app.js" defer></script>
 </body>
 </html>

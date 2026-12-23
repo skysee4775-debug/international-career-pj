@@ -1,9 +1,13 @@
 {
-  "version": 1,
-  "updated": "2026-12-22",
+  "version": 2,
+  "updated": "2026-12-23",
   "sites": [
+    { "id": "kwork", "name": "K-WORK (유학생 취업매칭)", "desc": "중소벤처기업부·중진공 외국인 유학생 전용 취업 매칭 플랫폼", "url": "https://k-work.or.kr/" },
     { "id": "work24", "name": "고용24 (Work24)", "desc": "정부 공공 채용정보 및 외국인 구인구직 연계", "url": "https://www.work24.go.kr/" },
     { "id": "hikorea", "name": "HiKorea", "desc": "법무부 출입국·체류자격·비자 민원 공식 포털", "url": "https://www.hikorea.go.kr/" },
+    { "id": "contactkorea", "name": "KOTRA Contact KOREA", "desc": "글로벌 인재 유치 및 한국 취업 지원 공식 안내", "url": "https://www.contactkorea.or.kr/" },
+    { "id": "socinet", "name": "사회통합정보망 (KIIP)", "desc": "법무부 사회통합프로그램 신청·평가 공식 사이트", "url": "https://www.socinet.go.kr/" },
+    { "id": "danuri", "name": "다누리 (생활·상담 지원)", "desc": "다국어 한국 생활 정보 및 공식 상담 지원 안내", "url": "https://www.liveinkorea.kr/" },
     { "id": "jobkorea", "name": "잡코리아", "desc": "국내 주요 채용포털 (외국인·E-7 키워드 검색)", "url": "https://www.jobkorea.co.kr/Search/?tabType=recruit&stext=%EC%99%B8%EA%B5%AD%EC%9D%B8" },
     { "id": "saramin", "name": "사람인", "desc": "국내 주요 채용포털 (외국인·비자지원 검색)", "url": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EC%99%B8%EA%B5%AD%EC%9D%B8" },
     { "id": "incruit", "name": "인크루트", "desc": "중견·중소·제조 포함 외국인 채용 검색", "url": "https://search.incruit.com/list/search.asp?col=job&kw=%EC%99%B8%EA%B5%AD%EC%9D%B8" }
@@ -40,8 +44,12 @@
   "i18n": {
     "en": {
       "sites": {
+        "kwork": { "name": "K-WORK (Gov)", "desc": "Official job-matching platform for international students (MSS/KOSME)" },
         "work24": { "name": "Work24 (Gov)", "desc": "Official public job listings and foreigner employment links" },
         "hikorea": { "name": "HiKorea", "desc": "Official Ministry of Justice portal for visas & immigration" },
+        "contactkorea": { "name": "KOTRA Contact KOREA", "desc": "Global talent recruitment & employment support center" },
+        "socinet": { "name": "KIIP (Socinet)", "desc": "Official Korea Immigration & Integration Program portal" },
+        "danuri": { "name": "Danuri Support", "desc": "Multilingual Korea living guide & counseling portal" },
         "jobkorea": { "name": "JobKorea", "desc": "Major Korean job portal (foreigner / E-7 search)" },
         "saramin": { "name": "Saramin", "desc": "Major Korean job portal (foreigner / visa support search)" },
         "incruit": { "name": "Incruit", "desc": "Korean job portal covering mid-sized & manufacturing roles" }
@@ -75,8 +83,12 @@
     },
     "vi": {
       "sites": {
+        "kwork": { "name": "K-WORK (Chính phủ)", "desc": "Nền tảng kết nối việc làm dành riêng cho du học sinh" },
         "work24": { "name": "Work24 (Chính phủ)", "desc": "Thông tin tuyển dụng công và kết nối việc làm cho người nước ngoài" },
         "hikorea": { "name": "HiKorea", "desc": "Cổng thông tin chính thức về visa & xuất nhập cảnh (Bộ Tư pháp)" },
+        "contactkorea": { "name": "KOTRA Contact KOREA", "desc": "Trung tâm hỗ trợ nhân lực quốc tế & việc làm tại Hàn" },
+        "socinet": { "name": "KIIP (Socinet)", "desc": "Cổng đăng ký chương trình Hội nhập Xã hội chính thức" },
+        "danuri": { "name": "Danuri", "desc": "Thông tin đời sống Hàn Quốc đa ngôn ngữ & tư vấn chính thức" },
         "jobkorea": { "name": "JobKorea", "desc": "Cổng tuyển dụng lớn tại Hàn (tìm kiếm 외국인·E-7)" },
         "saramin": { "name": "Saramin", "desc": "Cổng tuyển dụng lớn tại Hàn (tìm kiếm hỗ trợ visa)" },
         "incruit": { "name": "Incruit", "desc": "Tuyển dụng doanh nghiệp vừa, nhỏ và sản xuất" }
@@ -110,8 +122,12 @@
     },
     "zh": {
       "sites": {
+        "kwork": { "name": "K-WORK（留学生平台）", "desc": "政府运营的在韩留学生专属就业匹配平台" },
         "work24": { "name": "雇佣24 (Work24)", "desc": "政府公共招聘信息及外国人求职对接" },
         "hikorea": { "name": "HiKorea", "desc": "法务部出入境·居留资格·签证官方门户" },
+        "contactkorea": { "name": "KOTRA Contact KOREA", "desc": "全球人才引进与韩国就业官方支持平台" },
+        "socinet": { "name": "社会统合网 (KIIP)", "desc": "法务部社会统合课程官方申请网站" },
+        "danuri": { "name": "Danuri 生活支持", "desc": "多语种在韩生活指南与官方咨询服务" },
         "jobkorea": { "name": "JobKorea", "desc": "韩国主要招聘平台（外国人·E-7 关键词）" },
         "saramin": { "name": "Saramin", "desc": "韩国主要招聘平台（外国人·签证支持搜索）" },
         "incruit": { "name": "Incruit", "desc": "含中坚·中小·制造企业的外国人招聘" }
@@ -145,8 +161,12 @@
     },
     "ja": {
       "sites": {
+        "kwork": { "name": "K-WORK（留学生支援）", "desc": "中小ベンチャー企業部・中振公の留学生専用就職マッチング" },
         "work24": { "name": "雇用24 (Work24)", "desc": "政府公共求人および外国人求人連携" },
         "hikorea": { "name": "HiKorea", "desc": "法務部 出入国・在留資格・ビザ公式ポータル" },
+        "contactkorea": { "name": "KOTRA Contact KOREA", "desc": "グローバル人材誘致・就職支援公式案内" },
+        "socinet": { "name": "社会統合情報網 (KIIP)", "desc": "法務部 社会統合プログラム申請サイト" },
+        "danuri": { "name": "タヌリ（生活・相談）", "desc": "多言語韓国生活ガイド・公式相談支援" },
         "jobkorea": { "name": "JobKorea", "desc": "韓国主要求人ポータル（外国人・E-7 検索）" },
         "saramin": { "name": "Saramin", "desc": "韓国主要求人ポータル（外国人・ビザ支援検索）" },
         "incruit": { "name": "Incruit", "desc": "中堅・中小・製造を含む外国人採用検索" }
@@ -180,8 +200,12 @@
     },
     "uz": {
       "sites": {
+        "kwork": { "name": "K-WORK (Davlat)", "desc": "Xalqaro talabalar uchun rasmiy ish topish platformasi" },
         "work24": { "name": "Work24 (Davlat)", "desc": "Rasmiy davlat ish e’lonlari va chet elliklar uchun bandlik" },
         "hikorea": { "name": "HiKorea", "desc": "Adliya vazirligining viza va migratsiya rasmiy portali" },
+        "contactkorea": { "name": "KOTRA Contact KOREA", "desc": "Global mutaxassislarni jalb qilish va bandlik markazi" },
+        "socinet": { "name": "KIIP (Socinet)", "desc": "Ijtimoiy integratsiya dasturi rasmiy portali" },
+        "danuri": { "name": "Danuri", "desc": "Ko‘p tilli Koreya hayot qo‘llanmasi va maslahatlar" },
         "jobkorea": { "name": "JobKorea", "desc": "Koreyadagi yirik ish portali (외국인·E-7)" },
         "saramin": { "name": "Saramin", "desc": "Koreyadagi yirik ish portali (viza ko‘magi qidiruvi)" },
         "incruit": { "name": "Incruit", "desc": "O‘rta, kichik va ishlab chiqarish sohasidagi e’lonlar" }
@@ -215,8 +239,12 @@
     },
     "mn": {
       "sites": {
+        "kwork": { "name": "K-WORK (Төрийн)", "desc": "Гадаад оюутнуудад зориулсан албан ёсны ажлын платформ" },
         "work24": { "name": "Work24 (Төрийн)", "desc": "Төрийн албан ёсны ажлын зар, гадаад ажилчдын холбоос" },
         "hikorea": { "name": "HiKorea", "desc": "Хууль зүйн яамны виз, цагаачлалын албан ёсны портал" },
+        "contactkorea": { "name": "KOTRA Contact KOREA", "desc": "Олон улсын мэргэжилтэн татах, ажилд зуучлах төв" },
+        "socinet": { "name": "KIIP (Socinet)", "desc": "Нийгмийн нэгтгэл хөтөлбөрийн албан ёсны сайт" },
+        "danuri": { "name": "Danuri", "desc": "Олон хэлээрх Солонгосын амьдралын зөвлөмж, тусламж" },
         "jobkorea": { "name": "JobKorea", "desc": "Солонгосын томоохон ажлын портал (외국인·E-7)" },
         "saramin": { "name": "Saramin", "desc": "Солонгосын томоохон ажлын портал (виз дэмжих зар)" },
         "incruit": { "name": "Incruit", "desc": "Дунд, жижиг болон үйлдвэрлэлийн салбарын зарууд" }

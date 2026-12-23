@@ -230,11 +230,48 @@ const INTL_CATEGORIES = [
   ['mfg', /생산|제조|조립|가공|사출|프레스|현장직|오퍼레이터|공장/i],
 ];
 
-/** Classifies a posting into one of 10 broad international-student job categories. */
+/** Extracts a normalized Korean pay string from posting body text, or null if absent. */
+export function extractPayFromText(text) {
+  const s = String(text || '').replace(/,/g, '').replace(/\s+/g, ' ');
+  let m;
+  if ((m = s.match(/연봉\s*(\d{4,5})(?:\s*~\s*(\d{4,5}))?\s*만\s*원?/))) {
+    const a = Number(m[1]), b = m[2] ? Number(m[2]) : null;
+    if (a >= 1500 && a <= 30000) {
+      return `연봉 ${a.toLocaleString()}${b && b >= a ? '~' + b.toLocaleString() : ''}만원`;
+    }
+  }
+  if ((m = s.match(/월급\s*(\d{3,4})(?:\s*~\s*(\d{3,4}))?\s*만\s*원?/))) {
+    const a = Number(m[1]), b = m[2] ? Number(m[2]) : null;
+    if (a >= 100 && a <= 2000) {
+      return `월 ${a.toLocaleString()}${b && b >= a ? '~' + b.toLocaleString() : ''}만원`;
+    }
+  }
+  if ((m = s.match(/시급\s*(\d{4,6})\s*원/))) {
+    const h = Number(m[1]);
+    if (h >= 9000 && h <= 100000) {
+      return `시급 ${h.toLocaleString()}원`;
+    }
+  }
+  return null;
+}
+
+/** Classifies a posting into one of 10 broad international-student job categories (title → sector → note). */
 export function classifyIntlCategory(title, note = '', sector = '') {
-  const hay = `${title || ''} ${sector || ''} ${note || ''}`;
+  const t = String(title || '');
+  const s = String(sector || '');
+  const n = String(note || '');
   for (const [id, re] of INTL_CATEGORIES) {
-    if (re.test(hay)) return id;
+    if (re.test(t)) return id;
+  }
+  if (s) {
+    for (const [id, re] of INTL_CATEGORIES) {
+      if (re.test(s)) return id;
+    }
+  }
+  if (n) {
+    for (const [id, re] of INTL_CATEGORIES) {
+      if (re.test(n)) return id;
+    }
   }
   return 'mfg';
 }

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "updated": "2026-12-23",
+  "source_name": "행정안전부 인구감소지역 지정 목록 · 법무부 HiKorea",
+  "sources": [
+    { "label": "행정안전부", "url": "https://www.mois.go.kr/" },
+    { "label": "HiKorea", "url": "https://www.hikorea.go.kr/" }
+  ],
+  "disclaimer": "아래는 행정안전부 지정 인구감소지역 89개 시·군·구 참고 목록입니다. 정부 재지정이나 지자체별 F-2-R(지역특화형) 참여 여부·할당 쿼터·소득·TOPIK 요건은 변동될 수 있으므로 반드시 HiKorea 및 관할 지자체 최신 공고를 확인하세요.",
+  "i18n": {
+    "en": { "disclaimer": "Reference list of 89 MOIS-designated depopulation municipalities. Redesignation, local F-2-R participation, quotas, income, and TOPIK rules change over time—always verify latest official notices on HiKorea and the local government." },
+    "vi": { "disclaimer": "Danh sách tham khảo 89 quận/huyện/thành phố giảm dân số do MOIS chỉ định. Việc chỉ định lại, hạn ngạch, thu nhập và TOPIK có thể thay đổi—luôn kiểm tra thông báo mới nhất trên HiKorea và chính quyền địa phương." },
+    "zh": { "disclaimer": "以下为行政安全部指定的人口减少地区89个市·郡·区参考名单。重新指定、各地F-2-R参与情况、配额、收入及TOPIK条件可能变动，请务必以HiKorea及地方政府最新公告为准。" },
+    "ja": { "disclaimer": "行政安全部指定の人口減少地域89市・郡・区の参考一覧です。再指定や自治体のF-2-R参加有無・割当枠・所得・TOPIK要件は変動するため、必ずHiKoreaおよび管轄自治体の最新公告をご確認ください。" },
+    "uz": { "disclaimer": "MOIS belgilagan aholisi kamayayotgan 89 ta hudud ro‘yxati. Qayta belgilash, mahalliy F-2-R kvotasi, daromad va TOPIK talablari o‘zgarishi mumkin — HiKorea va mahalliy hokimlik e’lonlarini tekshiring." },
+    "mn": { "disclaimer": "Хүн ам цөөрч буй 89 хот/дүүргийн лавлах жагсаалт. Дахин тогтоох, орон нутгийн F-2-R квот, орлого, TOPIK шаардлага өөрчлөгдөж болзошгүй тул HiKorea болон орон нутгийн сүүлийн зарыг шалгана уу." }
+  },
+  "groups": [
+    { "id": "busan", "province_ko": "부산광역시", "area": "부산·울산·경남", "districts": ["동구", "서구", "영도구"] },
+    { "id": "daegu", "province_ko": "대구광역시", "area": "대구·경북", "districts": ["남구", "서구", "군위군"] },
+    { "id": "incheon", "province_ko": "인천광역시", "area": "인천", "districts": ["강화군", "옹진군"] },
+    { "id": "gyeonggi", "province_ko": "경기도", "area": "경기", "districts": ["가평군", "연천군"] },
+    { "id": "gangwon", "province_ko": "강원특별자치도", "area": "강원", "districts": ["고성군", "삼척시", "양구군", "양양군", "영월군", "정선군", "철원군", "태백시", "평창군", "홍천군", "화천군", "횡성군"] },
+    { "id": "chungbuk", "province_ko": "충청북도", "area": "충북", "districts": ["괴산군", "단양군", "보은군", "영동군", "옥천군", "제천시"] },
+    { "id": "chungnam", "province_ko": "충청남도", "area": "충남·대전·세종", "districts": ["공주시", "금산군", "논산시", "보령시", "부여군", "서천군", "예산군", "청양군", "태안군"] },
+    { "id": "jeonbuk", "province_ko": "전북특별자치도", "area": "호남", "districts": ["고창군", "김제시", "남원시", "무주군", "부안군", "순창군", "임실군", "장수군", "정읍시", "진안군"] },
+    { "id": "jeonnam", "province_ko": "전라남도", "area": "호남", "districts": ["강진군", "고흥군", "곡성군", "구례군", "담양군", "보성군", "신안군", "영광군", "영암군", "완도군", "장성군", "장흥군", "진도군", "함평군", "해남군", "화순군"] },
+    { "id": "gyeongbuk", "province_ko": "경상북도", "area": "대구·경북", "districts": ["고령군", "문경시", "봉화군", "상주시", "성주군", "안동시", "영덕군", "영양군", "영주시", "영천시", "울릉군", "울진군", "의성군", "청도군", "청송군"] },
+    { "id": "gyeongnam", "province_ko": "경상남도", "area": "부산·울산·경남", "districts": ["거창군", "고성군", "남해군", "밀양시", "산청군", "의령군", "창녕군", "하동군", "함안군", "함양군", "합천군"] }
+  ]
+}

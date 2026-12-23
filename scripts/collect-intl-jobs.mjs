@@ -8,6 +8,7 @@ import {
   daysUntil,
   extractIncruitCompanyUrl,
   extractKoreanReq,
+  extractPayFromText,
   extractPerks,
   extractVisaTags,
   getKstNow,
@@ -97,6 +98,10 @@ function enrichPosting(c, detailText = '') {
   if (EXCLUDE_RE.test(full)) return null;
   const visaTags = extractVisaTags(full);
   if (!visaTags.length && !INTL_SIGNAL_RE.test(full)) return null;
+  if ((!c.pay || c.pay === '내규' || c.pay === '미기재') && detailText) {
+    const foundPay = extractPayFromText(detailText);
+    if (foundPay) c.pay = foundPay;
+  }
   c.area = parseArea(c.region);
   c.category = classifyIntlCategory(c.title, `${c.note || ''} ${detailText}`, c.sector);
   c.visa_tags = visaTags.length ? visaTags : ['외국인 가능'];
@@ -108,7 +113,7 @@ function enrichPosting(c, detailText = '') {
 }
 
 async function collectWork24(existingIds, checks) {
-  const keywords = ['외국인', '유학생', 'E-7', '비자 지원', '해외영업'];
+  const keywords = ['외국인', '유학생', 'E-7', 'F-2-R', 'TOPIK', '비자 지원', '해외영업'];
   const rawList = [];
   let okQ = 0;
   for (const kw of keywords) {
@@ -178,7 +183,7 @@ async function collectWork24(existingIds, checks) {
 }
 
 async function collectJobKorea(existingIds, checks) {
-  const keywords = ['외국인 채용', '유학생 E-7', 'F-2-R', '비자 지원', '외국인 제조 생산', '외국인 해외영업', '호텔 외국인'];
+  const keywords = ['외국인 채용', '유학생 E-7', 'F-2-R', 'TOPIK', '비자 지원', '외국인 제조 생산', '외국인 해외영업', '호텔 외국인'];
   const rawList = [];
   let okQ = 0;
   for (const kw of keywords) {
@@ -294,6 +299,7 @@ async function collectSaramin(existingIds, checks) {
   const items = [];
   let empCount = 0;
   for (const c of uniq.values()) {
+    let detailTxt = '';
     const recM = c.url.match(/rec_idx=(\d+)/);
     if (!existingIds.has(c.id) && empCount < 12 && recM) {
       try {
@@ -306,12 +312,14 @@ async function collectSaramin(existingIds, checks) {
         if (res.status === 403 || res.status === 429) break;
         if (res.ok) {
           empCount++;
-          applyEmpInfo(c, parseEmpCountFromSaraminAjax(await res.text()));
+          const ajaxHtml = await res.text();
+          applyEmpInfo(c, parseEmpCountFromSaraminAjax(ajaxHtml));
+          detailTxt = decodeHtml(ajaxHtml).slice(0, 6000);
         }
         await sleep(250);
       } catch { /* ignore */ }
     }
-    const enriched = enrichPosting(c);
+    const enriched = enrichPosting(c, detailTxt);
     if (enriched) items.push(enriched);
   }
   checks.push(`사람인: 검색 ${okQ}/${keywords.length} 성공, 사원수 ${empCount}건 확인, 채택 ${items.length}건`);
@@ -365,9 +373,11 @@ async function collectIncruit(existingIds, checks) {
   const items = [];
   let empCount = 0;
   for (const c of uniq.values()) {
+    let detailTxt = '';
     if (!existingIds.has(c.id) && empCount < 6) {
       try {
         const h = await fetchHtml(c.url, 'euc-kr');
+        detailTxt = decodeHtml(h).slice(0, 6000);
         const coUrl = extractIncruitCompanyUrl(h);
         if (coUrl) {
           const ch = await fetchHtml(coUrl, 'euc-kr');
@@ -377,7 +387,7 @@ async function collectIncruit(existingIds, checks) {
         await sleep(250);
       } catch { /* ignore */ }
     }
-    const enriched = enrichPosting(c);
+    const enriched = enrichPosting(c, detailTxt);
     if (enriched) items.push(enriched);
   }
   checks.push(`인크루트: 검색 ${okQ}/${keywords.length} 성공, 사원수 ${empCount}건 확인, 채택 ${items.length}건`);
@@ -402,6 +412,9 @@ const kept = existing.filter((it) => {
   const d = daysUntil(it.deadline, today);
   return d === null || d >= 0;
 });
+for (const it of kept) {
+  it.category = classifyIntlCategory(it.title, it.note || '');
+}
 const expiredRemoved = existing.length - kept.length;
 
 let added = 0;

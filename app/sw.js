@@ -1,5 +1,5 @@
-const CACHE = 'gc-map-v2';
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/favicon.svg'];
+const CACHE = 'gc-map-v3';
+const SHELL = ['/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest', '/icons/favicon.svg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -16,7 +16,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith('.json')) {
+  if (url.pathname.endsWith('.json') || url.pathname === '/styles.css' || url.pathname === '/app.js') {
     e.respondWith(
       fetch(e.request, { cache: 'no-store' })
         .catch(() => caches.match(e.request)),

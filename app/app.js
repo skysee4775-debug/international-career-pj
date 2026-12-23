@@ -1,0 +1,1055 @@
+(function () {
+  'use strict';
+
+  const LANGS = [['ko', '한국어'], ['en', 'English'], ['vi', 'Tiếng Việt'], ['zh', '中文'], ['ja', '日本語'], ['uz', 'Oʻzbekcha'], ['mn', 'Монгол']];
+  const KEYS = {
+    theme: 'gc-theme',
+    lang: 'gc-lang',
+    profile: 'gc-profile-v1',
+    saved: 'gc-saved-jobs',
+    apps: 'gc-apps-v1',
+    checklist: 'gc-checklist-v1',
+    resume: 'gc-resume-v1',
+    interview: 'gc-interview-v1',
+  };
+  const AREA_OPTS = ['서울', '경기', '인천', '충남·대전·세종', '충북', '부산·울산·경남', '대구·경북', '호남', '강원', '제주'];
+  const APP_STATUSES = [
+    ['saved', 'stSaved'],
+    ['prep', 'stPrep'],
+    ['applied', 'stApplied'],
+    ['interview', 'stInterview'],
+    ['done', 'stDone'],
+  ];
+  const VISA_COMPAT = {
+    'D-2': ['D-10', 'E-7', 'F-2-R', '비자 지원', '외국인 가능'],
+    'D-10': ['D-10', 'E-7', 'F-2-R', '비자 지원', '외국인 가능'],
+    'E-7': ['E-7', 'F-2-R', 'F-2', '비자 지원', '외국인 가능'],
+    'E-9': ['E-7-4', 'F-2-R', '비자 지원', '외국인 가능'],
+    'F-2': ['F-2', 'F-2-R', 'E-7', 'E-7-4', '비자 지원', '외국인 가능'],
+    'F-4': ['F-4', 'F-2', 'F-2-R', 'E-7', 'E-7-4', '비자 지원', '외국인 가능'],
+  };
+  const TOPIK_REQ_LEVEL = {
+    'TOPIK 5급↑': 5,
+    'TOPIK 4급↑': 4,
+    'TOPIK 3급↑': 3,
+    'TOPIK 1~2급↑': 1,
+  };
+  const EMPTY_RESUME = { name: '', nat: '', visa: '', grad: '', major: '', lang: '', license: '', exp: '' };
+
+  const S = {
+    lang: 'ko',
+    config: { kakaoMapAppKey: '', siteUrl: '', supportNote: '' },
+    i18n: {},
+    cats: [],
+    visas: null,
+    f2r: null,
+    e7: null,
+    interviewData: null,
+    guide: null,
+    cl: null,
+    runs: null,
+    brief: { brief_date: '', round: 0, next_run: '', items: [] },
+    scope: 'all',
+    q: '',
+    sort: 'deadline',
+    filters: {
+      category: new Set(),
+      area: new Set(),
+      visa_tags: new Set(),
+      korean_req: new Set(),
+      size: new Set(),
+      pay: new Set(),
+      perks: new Set(),
+    },
+    saved: new Set(),
+    apps: {},
+    trFilter: 'all',
+    checklist: new Set(),
+    profile: { visa: '', topik: '', area: '', cats: [] },
+    resume: { ...EMPTY_RESUME },
+    interview: {},
+    f2rQuery: '',
+    f2rProv: '',
+    e7Cat: '',
+    activeDlg: null,
+    activeJobId: null,
+    kakaoLoaded: false,
+  };
+
+  const $ = (sel) => document.querySelector(sel);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const safeUrl = (u) => {
+    const raw = String(u || '').trim();
+    return /^https?:\/\//i.test(raw) ? raw : '#';
+  };
+  const t = (k) => (S.i18n[S.lang] && S.i18n[S.lang][k]) || (S.i18n.ko && S.i18n.ko[k]) || k;
+  const tFmt = (k, vars) => String(t(k)).replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? '');
+  const tVal = (group, val) => (S.i18n[S.lang]?.[group]?.[val]) || (S.i18n.ko?.[group]?.[val]) || val;
+  const statusLabel = (st) => {
+    const f = APP_STATUSES.find(([k]) => k === st);
+    return f ? t(f[1]) : t('stSaved');
+  };
+
+  const sizeBucket = (n) => {
+    const v = Number(n);
+    if (!Number.isFinite(v) || v <= 0) return '미기재';
+    if (v >= 500) return '500명 이상';
+    if (v >= 100) return '100~499명';
+    if (v >= 50) return '50~99명';
+    if (v >= 10) return '10~49명';
+    return '10명 미만';
+  };
+  const payBucket = (payStr) => {
+    const s = String(payStr || '');
+    let m;
+    let annual = null;
+    if ((m = s.match(/^연(?:봉)?\s*([\d,]+)/))) annual = +m[1].replace(/,/g, '');
+    else if ((m = s.match(/^월(?:급)?\s*([\d,]+)/))) annual = +m[1].replace(/,/g, '') * 12;
+    if (!annual) return '내규·미기재';
+    if (annual >= 4000) return '연 4,000만↑';
+    if (annual >= 3600) return '연 3,600~3,999만';
+    if (annual >= 3000) return '연 3,000~3,599만';
+    return '연 3,000만 미만';
+  };
+  const getKstTodayIso = () => {
+    try {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+      }).format(new Date());
+    } catch {
+      return new Date().toISOString().slice(0, 10);
+    }
+  };
+  const dday = (dl) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dl || ''))) return null;
+    const todayIso = getKstTodayIso();
+    return Math.round((Date.parse(dl + 'T00:00:00Z') - Date.parse(todayIso + 'T00:00:00Z')) / 86400000);
+  };
+  const catName = (id) => {
+    const c = S.cats.find((x) => x.id === id);
+    if (!c) return id || tVal('areas', '기타');
+    return c[S.lang] || c.en || c.ko;
+  };
+  const findJobById = (id) => (S.brief.items || []).find((x) => String(x.id) === String(id)) || null;
+
+  const toastTimers = {};
+  function showToast(sel, msg, isErr = false) {
+    const el = $(sel);
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.toggle('err', !!isErr);
+    el.hidden = false;
+    clearTimeout(toastTimers[sel]);
+    toastTimers[sel] = setTimeout(() => { el.hidden = true; }, 3200);
+  }
+
+  function loadLocal() {
+    try {
+      const l = localStorage.getItem(KEYS.lang);
+      if (LANGS.some(([k]) => k === l)) S.lang = l;
+      const p = JSON.parse(localStorage.getItem(KEYS.profile) || 'null');
+      if (p && typeof p === 'object') {
+        S.profile = { visa: p.visa || '', topik: String(p.topik ?? ''), area: p.area || '', cats: Array.isArray(p.cats) ? p.cats : [] };
+      }
+      const sv = JSON.parse(localStorage.getItem(KEYS.saved) || '[]');
+      if (Array.isArray(sv)) S.saved = new Set(sv.map(String));
+      const ap = JSON.parse(localStorage.getItem(KEYS.apps) || '{}');
+      if (ap && typeof ap === 'object' && !Array.isArray(ap)) S.apps = ap;
+      // Ensure saved items appear in tracker map
+      S.saved.forEach((id) => {
+        if (!S.apps[id]) S.apps[id] = { id, status: 'saved', date: '', memo: '', custom: false, updated: getKstTodayIso() };
+      });
+      const ck = JSON.parse(localStorage.getItem(KEYS.checklist) || '[]');
+      if (Array.isArray(ck)) S.checklist = new Set(ck.map(String));
+      const rs = JSON.parse(localStorage.getItem(KEYS.resume) || 'null');
+      if (rs && typeof rs === 'object') S.resume = { ...EMPTY_RESUME, ...rs };
+      const iq = JSON.parse(localStorage.getItem(KEYS.interview) || '{}');
+      if (iq && typeof iq === 'object' && !Array.isArray(iq)) S.interview = iq;
+    } catch { /* ignore storage errors */ }
+  }
+  const persist = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } };
+  const saveProfile = () => persist(KEYS.profile, S.profile);
+  const saveSaved = () => persist(KEYS.saved, [...S.saved]);
+  const saveApps = () => persist(KEYS.apps, S.apps);
+  const saveChecklist = () => persist(KEYS.checklist, [...S.checklist]);
+  const saveResume = () => persist(KEYS.resume, S.resume);
+  const saveInterview = () => persist(KEYS.interview, S.interview);
+
+  function toggleSaved(id) {
+    const sid = String(id);
+    if (S.saved.has(sid)) {
+      S.saved.delete(sid);
+      if (S.apps[sid] && !S.apps[sid].custom && S.apps[sid].status === 'saved' && !S.apps[sid].memo && !S.apps[sid].date) {
+        delete S.apps[sid];
+      }
+    } else {
+      S.saved.add(sid);
+      if (!S.apps[sid]) {
+        S.apps[sid] = { id: sid, status: 'saved', date: '', memo: '', custom: false, updated: getKstTodayIso() };
+      }
+    }
+    saveSaved();
+    saveApps();
+    renderJobs();
+    renderTracker();
+  }
+
+  function syncThemeBtn() {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    $('#theme-btn').textContent = dark ? t('themeLight') : t('themeDark');
+  }
+
+  function applyI18n() {
+    document.documentElement.lang = S.lang;
+    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+    const cur = LANGS.find(([k]) => k === S.lang) || LANGS[0];
+    $('#lang-btn').textContent = `🌐 ${cur[1]} ▾`;
+    $('#lang-btn').setAttribute('aria-label', t('langLabel'));
+    $('#sort-select').setAttribute('aria-label', t('sortLabel'));
+    $('#lang-menu').querySelectorAll('.lang-opt').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.lang === S.lang)));
+    const areaSel = $('#pf-area');
+    AREA_OPTS.forEach((a) => {
+      const opt = [...areaSel.options].find((o) => o.value === a);
+      if (opt) opt.textContent = tVal('areas', a);
+    });
+    $('#jdlg-status').innerHTML = APP_STATUSES.map(([k, lk]) => `<option value="${k}">${esc(t(lk))}</option>`).join('');
+    syncThemeBtn();
+  }
+
+  function renderAll() {
+    renderJobs();
+    renderTracker();
+    renderProfile();
+    renderVisas();
+    renderF2r();
+    renderE7();
+    renderResume();
+    renderInterview();
+    renderGuide();
+  }
+
+  function initLangAndTheme() {
+    const menu = $('#lang-menu');
+    menu.innerHTML = LANGS.map(([k, lbl]) => `<button type="button" class="lang-opt" role="option" data-lang="${k}" aria-selected="${k === S.lang}">${lbl}</button>`).join('');
+    $('#lang-btn').onclick = () => {
+      const open = !menu.hidden;
+      menu.hidden = open;
+      $('#lang-btn').setAttribute('aria-expanded', String(!open));
+    };
+    menu.onclick = (e) => {
+      const b = e.target.closest('[data-lang]');
+      if (!b) return;
+      S.lang = b.dataset.lang;
+      try { localStorage.setItem(KEYS.lang, S.lang); } catch { /* ignore */ }
+      menu.hidden = true;
+      $('#lang-btn').setAttribute('aria-expanded', 'false');
+      applyI18n();
+      renderAll();
+    };
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.lang-wrap')) {
+        menu.hidden = true;
+        $('#lang-btn').setAttribute('aria-expanded', 'false');
+      }
+    });
+    syncThemeBtn();
+    $('#theme-btn').onclick = () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem(KEYS.theme, next); } catch { /* ignore */ }
+      syncThemeBtn();
+    };
+  }
+
+  function showTab(tabId) {
+    document.querySelectorAll('nav.tabs button').forEach((b) => {
+      const on = b.id === tabId;
+      b.setAttribute('aria-selected', String(on));
+      const p = document.getElementById(b.getAttribute('aria-controls'));
+      if (p) p.hidden = !on;
+    });
+  }
+
+  function openVisaRoute(code) {
+    showTab('tab-visa');
+    const target = document.querySelector(`.route[data-code="${CSS.escape(code)}"]`);
+    if (target) {
+      target.open = true;
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function matchesProfile(it) {
+    const pf = S.profile;
+    if (!pf.visa && pf.topik === '' && !pf.area && !pf.cats.length) return true;
+    if (pf.area && it.area && it.area !== pf.area) return false;
+    if (pf.cats.length && !pf.cats.includes(it.category)) return false;
+    if (pf.visa && VISA_COMPAT[pf.visa]) {
+      const allowed = VISA_COMPAT[pf.visa];
+      const tags = Array.isArray(it.visa_tags) && it.visa_tags.length ? it.visa_tags : ['외국인 가능'];
+      if (!tags.some((tg) => allowed.includes(tg))) return false;
+    }
+    if (pf.topik !== '') {
+      const reqLvl = TOPIK_REQ_LEVEL[it.korean_req];
+      if (reqLvl && Number(pf.topik) < reqLvl) return false;
+    }
+    return true;
+  }
+
+  const FILTER_DEFS = [
+    ['category', 'fCategory', (it) => [it.category], (v) => catName(v)],
+    ['area', 'fArea', (it) => [it.area || '기타'], (v) => tVal('areas', v)],
+    ['visa_tags', 'fVisa', (it) => (Array.isArray(it.visa_tags) && it.visa_tags.length ? it.visa_tags : ['외국인 가능']), (v) => tVal('visaTags', v)],
+    ['korean_req', 'fKorean', (it) => [it.korean_req || '미기재'], (v) => tVal('koreanReq', v)],
+    ['size', 'fSize', (it) => [sizeBucket(it.emp_count)], (v) => tVal('sizes', v)],
+    ['pay', 'fPay', (it) => [payBucket(it.pay)], (v) => tVal('pays', v)],
+    ['perks', 'fPerks', (it) => (Array.isArray(it.perks) ? it.perks : []), (v) => tVal('perks', v)],
+  ];
+
+  function openFilterDlg(key) {
+    const def = FILTER_DEFS.find((d) => d[0] === key);
+    if (!def) return;
+    S.activeDlg = key;
+    const allItems = S.brief.items || [];
+    const vals = new Set();
+    allItems.forEach((it) => def[2](it).forEach((v) => vals.add(v)));
+    if (key === 'category') S.cats.forEach((c) => vals.add(c.id));
+    if (key === 'visa_tags') ['E-7', 'F-2-R', 'E-7-4', 'D-10', '비자 지원', '외국인 가능'].forEach((v) => vals.add(v));
+    if (key === 'korean_req') ['TOPIK 5급↑', 'TOPIK 4급↑', 'TOPIK 3급↑', 'TOPIK 1~2급↑', '한국어 가능', '외국어 우대', '미기재'].forEach((v) => vals.add(v));
+    if (key === 'perks') ['기숙사', '통근버스', '식사 제공', '주5일', '정규직'].forEach((v) => vals.add(v));
+
+    $('#fdlg-title').textContent = `${t(def[1])} ${t('dlgMulti')}`;
+    const cur = S.filters[key];
+    $('#fdlg-opts').innerHTML = [...vals].map((v) => {
+      const on = cur.has(v);
+      return `<label class="opt${on ? ' on' : ''}"><input type="checkbox" value="${esc(v)}" ${on ? 'checked' : ''}><span>${esc(def[3](v))}</span></label>`;
+    }).join('');
+    $('#fdlg-opts').onchange = (e) => {
+      const inp = e.target;
+      if (inp.type !== 'checkbox') return;
+      if (inp.checked) cur.add(inp.value); else cur.delete(inp.value);
+      inp.closest('.opt').classList.toggle('on', inp.checked);
+      renderJobs();
+    };
+    const dlg = $('#filter-dlg');
+    if (!dlg.open) dlg.showModal();
+  }
+
+  function renderJobs() {
+    const all = (S.brief.items || []).filter((it) => {
+      const d = dday(it.deadline);
+      return d === null || d >= 0;
+    });
+    let meta = t('metaWaiting');
+    if (S.brief.brief_date) {
+      meta = tFmt('metaFormat', { date: S.brief.brief_date, round: S.brief.round || 1 });
+      if (S.brief.next_run) meta += tFmt('metaNextPart', { next: S.brief.next_run });
+    }
+    $('#jobs-meta').textContent = meta;
+
+    const mineCount = all.filter(matchesProfile).length;
+    const savedCount = all.filter((it) => S.saved.has(String(it.id))).length;
+    $('#sc-all').textContent = `${t('scopeAll')} ${all.length}`;
+    $('#sc-mine').textContent = `${t('scopeMine')} ${mineCount}`;
+    $('#sc-saved').textContent = `${t('scopeSaved')} ${savedCount}`;
+    $('#scope-row').querySelectorAll('[data-scope]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scope === S.scope)));
+
+    let anyFilter = false;
+    $('#fbar').innerHTML = FILTER_DEFS.map(([k, lblKey]) => {
+      const n = S.filters[k].size;
+      if (n) anyFilter = true;
+      return `<button type="button" class="fb${n ? ' on' : ''}" data-fk="${k}">${esc(t(lblKey))}${n ? ` <b>${n}</b>` : ''} ▾</button>`;
+    }).join('');
+    $('#clear-filters').hidden = !anyFilter && !S.q;
+
+    const qLow = S.q.toLowerCase();
+    const list = all.filter((it) => {
+      if (S.scope === 'mine' && !matchesProfile(it)) return false;
+      if (S.scope === 'saved' && !S.saved.has(String(it.id))) return false;
+      for (const [k, , getter] of FILTER_DEFS) {
+        const sel = S.filters[k];
+        if (sel.size && !getter(it).some((v) => sel.has(v))) return false;
+      }
+      if (qLow) {
+        const hay = [it.company, it.title, it.region, it.area, ...(it.visa_tags || []), it.korean_req].join(' ').toLowerCase();
+        if (!hay.includes(qLow)) return false;
+      }
+      return true;
+    }).sort((a, b) => {
+      if (S.sort === 'recent') {
+        const fa = String(a.first_seen || '');
+        const fb = String(b.first_seen || '');
+        if (fb !== fa) return fb.localeCompare(fa);
+      } else if (S.sort === 'size') {
+        const sa = Number(a.emp_count) || 0;
+        const sb = Number(b.emp_count) || 0;
+        if (sb !== sa) return sb - sa;
+      }
+      return (dday(a.deadline) ?? 9999) - (dday(b.deadline) ?? 9999);
+    });
+
+    $('#jobs-count').textContent = all.length ? tFmt('jobsCount', { shown: list.length, total: all.length }) : '';
+    const host = $('#jobs-list');
+    if (!all.length) {
+      host.style.gridTemplateColumns = '1fr';
+      host.innerHTML = `<div class="card empty"><h3>${esc(t('emptyTitle'))}</h3><p class="note">${esc(t('emptyDesc'))}</p></div>`;
+      return;
+    }
+    host.style.gridTemplateColumns = '';
+    if (!list.length) {
+      host.innerHTML = `<div class="card empty" style="grid-column:1/-1"><p class="note">${esc(t('noMatch'))}</p></div>`;
+      return;
+    }
+    host.innerHTML = list.map((it) => {
+      const d = dday(it.deadline);
+      const dTxt = d === null ? (it.deadline === '상시' ? t('dOpen') : t('dUnknown')) : (d === 0 ? 'D-day' : 'D-' + d);
+      const isSaved = S.saved.has(String(it.id));
+      const visas = (it.visa_tags || []).map((v) => {
+        const isRoute = ['D-10', 'E-7', 'E-7-4', 'F-2-R'].includes(v);
+        return isRoute
+          ? `<button type="button" class="chip visa" data-visa-jump="${esc(v)}">${esc(tVal('visaTags', v))}</button>`
+          : `<span class="chip visa">${esc(tVal('visaTags', v))}</span>`;
+      }).join('');
+      const perks = (it.perks || []).map((p) => `<span class="chip ok">${esc(tVal('perks', p))}</span>`).join('');
+      const empTxt = it.emp_count ? (it.emp_count_label || `${Number(it.emp_count).toLocaleString()}명`) : '';
+      const korChip = it.korean_req && it.korean_req !== '미기재' ? `<span class="chip warn">${esc(tVal('koreanReq', it.korean_req))}</span>` : '';
+      const app = S.apps[String(it.id)];
+      const stChip = app && app.status !== 'saved' ? `<span class="chip t3">${esc(statusLabel(app.status))}</span>` : '';
+      return `<article class="job-card">
+        <div class="job-top">
+          <div style="min-width:0">
+            <div class="job-co">${esc(it.company)}${empTxt ? ` · ${esc(empTxt)}` : ''}</div>
+            <h3 class="job-tit">${esc(it.title)}</h3>
+          </div>
+          <span class="dday${d !== null && d <= 7 ? ' u' : ''}">${esc(dTxt)}</span>
+        </div>
+        <div class="badges"><span class="chip">${esc(catName(it.category))}</span>${visas}${korChip}${perks}${stChip}</div>
+        <div class="job-meta"><span>${esc(it.region || t('dUnknown'))}</span><span>${esc(it.career || t('careerAny'))}</span><span>${esc(it.pay || t('payNeg'))}</span><span>${esc(it.source || '')}</span></div>
+        <div class="job-acts">
+          <a class="btn" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">${esc(t('viewPost'))}</a>
+          <button type="button" class="sbtn" data-detail="${esc(it.id)}">${esc(t('detailBtn'))}</button>
+          <button type="button" class="sbtn" data-save="${esc(it.id)}">${esc(isSaved ? t('savedBtn') : t('saveBtn'))}</button>
+        </div>
+      </article>`;
+    }).join('');
+  }
+
+  function loadKakaoAndRenderMap(query) {
+    const key = String(S.config?.kakaoMapAppKey || '').trim();
+    const canvas = $('#jdlg-map-canvas');
+    const note = $('#jdlg-map-note');
+    if (!key) {
+      canvas.hidden = true;
+      note.textContent = t('mapNoKey');
+      return;
+    }
+    canvas.hidden = false;
+    note.textContent = t('mapKeyHint');
+    const render = () => {
+      if (!window.kakao || !window.kakao.maps || !window.kakao.maps.services) {
+        canvas.hidden = true;
+        note.textContent = t('mapNoKey');
+        return;
+      }
+      const ps = new window.kakao.maps.services.Places();
+      ps.keywordSearch(query, (data, status) => {
+        if (status !== window.kakao.maps.services.Status.OK || !data.length) {
+          canvas.hidden = true;
+          note.textContent = query;
+          return;
+        }
+        const pos = new window.kakao.maps.LatLng(data[0].y, data[0].x);
+        const map = new window.kakao.maps.Map(canvas, { center: pos, level: 5 });
+        new window.kakao.maps.Marker({ map, position: pos });
+        note.textContent = data[0].road_address_name || data[0].address_name || query;
+      });
+    };
+    if (S.kakaoLoaded) {
+      render();
+      return;
+    }
+    const s = document.createElement('script');
+    s.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(key)}&libraries=services&autoload=false`;
+    s.onload = () => {
+      window.kakao.maps.load(() => { S.kakaoLoaded = true; render(); });
+    };
+    s.onerror = () => { canvas.hidden = true; note.textContent = t('mapNoKey'); };
+    document.head.appendChild(s);
+  }
+
+  function openJobDlg(id) {
+    const it = findJobById(id);
+    if (!it) return;
+    S.activeJobId = String(it.id);
+    const empTxt = it.emp_count ? (it.emp_count_label || `${Number(it.emp_count).toLocaleString()}명`) : t('dUnknown');
+    $('#jdlg-co').textContent = it.company;
+    $('#jdlg-title').textContent = it.title;
+    const visas = (it.visa_tags || []).map((v) => `<span class="chip visa">${esc(tVal('visaTags', v))}</span>`).join('');
+    const perks = (it.perks || []).map((p) => `<span class="chip ok">${esc(tVal('perks', p))}</span>`).join('');
+    $('#jdlg-badges').innerHTML = `<span class="chip">${esc(catName(it.category))}</span>${visas}${perks}`;
+    const rows = [
+      [t('fArea'), it.region || t('dUnknown')],
+      [t('metaDetailPay'), it.pay || t('payNeg')],
+      [t('metaDetailSize'), empTxt],
+      [t('metaDetailEdu'), it.education || t('dUnknown')],
+      [t('metaDetailEmp'), it.employment || t('dUnknown')],
+      [t('metaDetailKorean'), tVal('koreanReq', it.korean_req || '미기재')],
+      [t('metaDetailDeadline'), it.deadline === '상시' ? t('dOpen') : (it.deadline || t('dUnknown'))],
+      [t('metaDetailSource'), `${it.source || ''} · ${it.first_seen || ''}`],
+    ];
+    $('#jdlg-meta').innerHTML = rows.map(([k, v]) => `<div class="meta-box"><small>${esc(k)}</small>${esc(v)}</div>`).join('');
+    $('#jdlg-url').href = safeUrl(it.url);
+    $('#jdlg-save').textContent = S.saved.has(S.activeJobId) ? t('savedBtn') : t('saveBtn');
+
+    const mapQuery = [it.region && it.region !== '미기재' ? it.region : '', it.company].filter(Boolean).join(' ').trim();
+    $('#jdlg-kakao').href = `https://map.kakao.com/?q=${encodeURIComponent(mapQuery)}`;
+    $('#jdlg-naver').href = `https://map.naver.com/p/search/${encodeURIComponent(mapQuery)}`;
+    $('#jdlg-copy').dataset.copyText = mapQuery;
+    loadKakaoAndRenderMap(mapQuery);
+
+    const existing = S.apps[S.activeJobId];
+    $('#jdlg-status').value = existing?.status || 'saved';
+    $('#jdlg-date').value = existing?.date || ( /^\d{4}-\d{2}-\d{2}$/.test(it.deadline || '') ? it.deadline : '');
+    $('#jdlg-memo').value = existing?.memo || '';
+    $('#jdlg-toast').hidden = true;
+    const dlg = $('#job-dlg');
+    if (!dlg.open) dlg.showModal();
+  }
+
+  // ---------- 2. 내 지원관리 ----------
+  function renderTracker() {
+    const entries = Object.values(S.apps).sort((a, b) => String(b.updated || '').localeCompare(String(a.updated || '')));
+    const counts = { all: entries.length };
+    APP_STATUSES.forEach(([k]) => { counts[k] = entries.filter((e) => e.status === k).length; });
+    $('#tr-filter-row').innerHTML = [
+      `<button type="button" class="sbtn" data-trf="all" aria-pressed="${S.trFilter === 'all'}">${esc(t('trAll'))} ${counts.all}</button>`,
+      ...APP_STATUSES.map(([k, lk]) => `<button type="button" class="sbtn" data-trf="${k}" aria-pressed="${S.trFilter === k}">${esc(t(lk))} ${counts[k]}</button>`),
+    ].join('');
+
+    const shown = S.trFilter === 'all' ? entries : entries.filter((e) => e.status === S.trFilter);
+    const host = $('#tr-list');
+    if (!shown.length) {
+      host.innerHTML = `<div class="card empty"><p class="note">${esc(t('trEmpty'))}</p></div>`;
+      return;
+    }
+    host.innerHTML = shown.map((app) => {
+      const job = findJobById(app.id);
+      const company = app.custom ? app.company : (job?.company || app.company || app.id);
+      const title = app.custom ? app.title : (job?.title || app.title || '(수집 만료/미표시 공고)');
+      const region = app.custom ? (app.region || '') : (job?.region || app.region || '');
+      const url = app.custom ? app.url : (job?.url || app.url || '');
+      const opts = APP_STATUSES.map(([k, lk]) => `<option value="${k}"${app.status === k ? ' selected' : ''}>${esc(t(lk))}</option>`).join('');
+      return `<article class="tr-row" data-appid="${esc(app.id)}">
+        <div class="job-top">
+          <div style="min-width:0">
+            <div class="job-co">${esc(company)}${region ? ` · ${esc(region)}` : ''}</div>
+            <h3 class="job-tit">${esc(title)}</h3>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            ${app.custom ? `<span class="chip warn">${esc(t('trExternalBadge'))}</span>` : ''}
+            <span class="chip t3">${esc(statusLabel(app.status))}</span>
+          </div>
+        </div>
+        <div class="tr-edit">
+          <select data-app-field="status">${opts}</select>
+          <input type="date" data-app-field="date" value="${esc(app.date || '')}" aria-label="${esc(t('trDateLabel'))}">
+          <textarea data-app-field="memo" placeholder="${esc(t('trMemoPh'))}">${esc(app.memo || '')}</textarea>
+        </div>
+        <div class="job-acts">
+          ${url && /^https?:\/\//i.test(url) ? `<a class="sbtn" href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(t('viewPost'))}</a>` : ''}
+          ${job ? `<button type="button" class="sbtn" data-detail="${esc(job.id)}">${esc(t('detailBtn'))}</button>` : ''}
+          <button type="button" class="sbtn danger" data-app-del="${esc(app.id)}">${esc(t('trRemoveBtn'))}</button>
+        </div>
+      </article>`;
+    }).join('');
+  }
+
+  function exportTrackerCsv() {
+    const csvCell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const rows = [['Company', 'Title', 'Region', 'Status', 'Date', 'Memo', 'URL', 'Source']];
+    Object.values(S.apps).forEach((app) => {
+      const job = findJobById(app.id);
+      rows.push([
+        app.custom ? app.company : (job?.company || app.company || ''),
+        app.custom ? app.title : (job?.title || app.title || ''),
+        app.custom ? (app.region || '') : (job?.region || app.region || ''),
+        statusLabel(app.status),
+        app.date || '',
+        app.memo || '',
+        app.custom ? (app.url || '') : (job?.url || app.url || ''),
+        app.custom ? 'Custom' : (job?.source || ''),
+      ]);
+    });
+    const csv = '\uFEFF' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const u = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = u;
+    a.download = `global-career-applications-${getKstTodayIso()}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 1000);
+  }
+
+  // ---------- 3. 내 진로·비자 진단 ----------
+  function localizedRoute(r) {
+    const tr = S.lang !== 'ko' ? S.visas?.i18n?.[S.lang]?.routes?.[r.id] : null;
+    return {
+      code: r.code,
+      stage: tr?.stage || r.stage,
+      title: tr?.title || r.title,
+      summary: tr?.summary || r.summary,
+      checks: Array.isArray(tr?.checks) ? tr.checks : (r.checks || []),
+      sources: r.sources || [],
+    };
+  }
+
+  function renderProfile() {
+    $('#pf-visa').value = S.profile.visa;
+    $('#pf-topik').value = S.profile.topik;
+    $('#pf-area').value = S.profile.area;
+    $('#pf-cats').innerHTML = S.cats.map((c) => {
+      const on = S.profile.cats.includes(c.id);
+      return `<button type="button" class="tag-btn" data-pcat="${esc(c.id)}" aria-pressed="${on}">${esc(catName(c.id))}</button>`;
+    }).join('');
+
+    const parts = [];
+    if (S.profile.visa) parts.push(`${esc(t('pfVisaSummaryPrefix'))} <b>${esc(S.profile.visa)}</b>`);
+    if (S.profile.topik !== '') {
+      const tLbl = S.profile.topik === '0' ? t('pfTopikPrep') : `Lv.${S.profile.topik}`;
+      parts.push(`${esc(t('pfTopikSummaryPrefix'))} <b>${esc(tLbl)}</b>`);
+    }
+    if (S.profile.area) parts.push(`${esc(t('pfAreaSummaryPrefix'))} <b>${esc(tVal('areas', S.profile.area))}</b>`);
+    if (S.profile.cats.length) parts.push(`${esc(t('pfCatsSummaryPrefix'))} <b>${S.profile.cats.map(catName).map(esc).join(', ')}</b>`);
+    $('#pf-summary').innerHTML = parts.length ? parts.join(' · ') : esc(t('pfSummaryEmpty'));
+
+    const recCodes = new Set();
+    if (S.profile.visa === 'D-2') { recCodes.add('D-10'); recCodes.add('E-7'); recCodes.add('F-2-R'); }
+    else if (S.profile.visa === 'D-10') { recCodes.add('E-7'); recCodes.add('F-2-R'); }
+    else if (S.profile.visa === 'E-9') { recCodes.add('E-7-4'); }
+    else S.profile.cats.forEach((cid) => (S.cats.find((x) => x.id === cid)?.visas || []).forEach((v) => recCodes.add(v)));
+
+    const routes = (S.visas?.routes || []).filter((r) => recCodes.has(r.code)).map(localizedRoute);
+    $('#pf-visas').innerHTML = routes.length
+      ? `<div class="note" style="font-weight:700">${esc(t('pfRecVisas'))}</div>` + routes.map((r) => `<button type="button" class="visa-link-btn" data-open-visa="${esc(r.code)}"><span><b>${esc(r.code)}</b> · ${esc(r.title)}</span><span class="visa-link-hint">${esc(t('pfRecVisasOpenHint'))}</span></button>`).join('')
+      : '';
+  }
+
+  // ---------- 4. 비자·정주 노선도 · F-2-R · E-7 ----------
+  function renderVisas() {
+    if (!S.visas) return;
+    const disc = (S.lang !== 'ko' && S.visas.i18n?.[S.lang]?.disclaimer) || S.visas.disclaimer || '';
+    $('#visa-disclaimer').textContent = disc;
+    $('#visa-list').innerHTML = (S.visas.routes || []).map((raw, idx) => {
+      const r = localizedRoute(raw);
+      return `<details class="route" data-code="${esc(r.code)}"${idx === 0 ? ' open' : ''}>
+        <summary><span class="chip visa">${esc(r.code)}</span><span>${esc(r.stage)}</span><span>${esc(r.title)}</span></summary>
+        <p class="note" style="margin:6px 0">${esc(r.summary)}</p>
+        <ul>${r.checks.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">${r.sources.map((s) => `<a class="sbtn" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>`).join('')}</div>
+      </details>`;
+    }).join('');
+  }
+
+  function renderF2r() {
+    if (!S.f2r) return;
+    $('#f2r-disclaimer').textContent = (S.lang !== 'ko' && S.f2r.i18n?.[S.lang]?.disclaimer) || S.f2r.disclaimer || '';
+    const groups = S.f2r.groups || [];
+    const totalAll = groups.reduce((acc, g) => acc + g.districts.length, 0);
+    const provSel = $('#f2r-prov');
+    provSel.innerHTML = `<option value="">${esc(t('f2rAllProv'))}</option>` + groups.map((g) => `<option value="${esc(g.id)}"${S.f2rProv === g.id ? ' selected' : ''}>${esc(g.province_ko)} (${g.districts.length})</option>`).join('');
+
+    const q = S.f2rQuery.toLowerCase();
+    let shownCount = 0;
+    const cards = [];
+    groups.forEach((g) => {
+      if (S.f2rProv && g.id !== S.f2rProv) return;
+      const dists = q
+        ? g.districts.filter((d) => d.toLowerCase().includes(q) || g.province_ko.toLowerCase().includes(q))
+        : g.districts;
+      if (!dists.length) return;
+      shownCount += dists.length;
+      cards.push(`<div class="f2r-card">
+        <div class="f2r-head">
+          <b>${esc(g.province_ko)} (${dists.length})</b>
+          <button type="button" class="chip visa" data-f2r-area="${esc(g.area)}">${esc(t('f2rViewJobs'))}</button>
+        </div>
+        <div class="f2r-tags">${dists.map((d) => `<span class="chip">${esc(d)}</span>`).join('')}</div>
+      </div>`);
+    });
+    $('#f2r-count').textContent = tFmt('f2rCount', { n: shownCount, total: totalAll });
+    $('#f2r-grid').innerHTML = cards.length ? cards.join('') : `<p class="note">${esc(t('f2rEmpty'))}</p>`;
+    $('#f2r-sources').innerHTML = (S.f2r.sources || []).map((s) => `<a class="sbtn" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>`).join('');
+  }
+
+  function renderE7() {
+    if (!S.e7) return;
+    const tr = S.lang !== 'ko' ? S.e7.i18n?.[S.lang] : null;
+    $('#e7-disclaimer').textContent = tr?.disclaimer || S.e7.disclaimer || '';
+    const tips = tr?.tips || S.e7.tips_ko || [];
+    $('#e7-tips').innerHTML = tips.map((x) => `<li>${esc(x)}</li>`).join('');
+    const catSel = $('#e7-cat');
+    catSel.innerHTML = `<option value="">${esc(t('e7AllCat'))}</option>` + S.cats.map((c) => `<option value="${esc(c.id)}"${S.e7Cat === c.id ? ' selected' : ''}>${esc(catName(c.id))}</option>`).join('');
+    const items = (S.e7.items || []).filter((x) => !S.e7Cat || x.category === S.e7Cat);
+    $('#e7-tbody').innerHTML = items.map((x) => `<tr>
+      <td><span class="chip">${esc(catName(x.category))}</span></td>
+      <td><span class="chip visa">${esc(x.visa_type)}</span></td>
+      <td style="font-family:var(--mono);white-space:nowrap">${esc(x.code)}</td>
+      <td><b>${esc(x.title_ko)}</b><div class="note">${esc(x.note_ko)}</div></td>
+    </tr>`).join('');
+  }
+
+  // ---------- 5. 이력서 빌더 · 면접 연습장 · 가이드 ----------
+  function buildResumeText() {
+    const r = S.resume;
+    const lines = [];
+    const header = [r.name, r.nat ? `(${r.nat})` : ''].filter(Boolean).join(' ');
+    if (header) lines.push(`[지원자 요약] ${header}`);
+    else lines.push('[지원자 요약]');
+    if (r.visa) lines.push(`• 체류자격(비자): ${r.visa}`);
+    if (r.grad || r.major) lines.push(`• 학력/전공: ${[r.grad, r.major].filter(Boolean).join(' / ')}`);
+    if (r.lang) lines.push(`• 어학(TOPIK/KIIP): ${r.lang}`);
+    if (r.license) lines.push(`• 자격증/운전면허: ${r.license}`);
+    if (r.exp.trim()) {
+      lines.push('');
+      lines.push('[핵심 경험]');
+      r.exp.trim().split(/\r?\n/).filter(Boolean).forEach((ln) => lines.push(`- ${ln.replace(/^[-•]\s*/, '')}`));
+    }
+    return lines.join('\n');
+  }
+
+  function renderResume() {
+    ['name', 'nat', 'visa', 'grad', 'major', 'lang', 'license', 'exp'].forEach((k) => {
+      const el = $(`#rs-${k}`);
+      if (el && document.activeElement !== el) el.value = S.resume[k] || '';
+    });
+    $('#resume-print-area').textContent = buildResumeText();
+  }
+
+  function renderInterview() {
+    const qs = S.interviewData?.questions || [];
+    const done = qs.filter((q) => String(S.interview[q.id] || '').trim().length > 0).length;
+    $('#iq-prog').textContent = tFmt('iqProgress', { done, total: qs.length });
+    $('#iq-list').innerHTML = qs.map((q, idx) => {
+      const tr = q.i18n?.[S.lang] || q.i18n?.ko || {};
+      const val = String(S.interview[q.id] || '');
+      const hasAns = val.trim().length > 0;
+      return `<details class="iq-card"${idx === 0 ? ' open' : ''}>
+        <summary>
+          <span>${idx + 1}. ${esc(q.q_ko)}</span>
+          <span class="chip ${hasAns ? 'ok' : ''}">${hasAns ? '✓' : '—'}</span>
+        </summary>
+        ${S.lang !== 'ko' && tr.q ? `<div class="note" style="margin-top:4px;font-weight:600">${esc(tr.q)}</div>` : ''}
+        <div class="note" style="margin-top:6px"><b>${esc(t('iqTipLabel'))}:</b> ${esc(tr.tip || '')}</div>
+        ${Array.isArray(tr.points) && tr.points.length ? `<ul class="note" style="margin:4px 0 0;padding-left:18px">${tr.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+        <textarea data-iq="${esc(q.id)}" placeholder="${esc(t('iqAnswerPh'))}">${esc(val)}</textarea>
+      </details>`;
+    }).join('');
+  }
+
+  function renderGuide() {
+    if (S.guide) {
+      const langPack = S.lang !== 'ko' ? S.guide.i18n?.[S.lang] : null;
+      $('#guide-sites').innerHTML = (S.guide.sites || []).map((s) => {
+        const tr = langPack?.sites?.[s.id];
+        return `<a class="site" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer"><b>${esc(tr?.name || s.name)} ↗</b><span class="note">${esc(tr?.desc || s.desc)}</span></a>`;
+      }).join('');
+
+      let totalCk = 0, doneCk = 0;
+      $('#guide-check').innerHTML = (S.guide.checklist || []).map((g, gIdx) => {
+        const tr = langPack?.checklist?.[g.id];
+        const groupName = tr?.group || g.group;
+        const items = Array.isArray(tr?.items) && tr.items.length === g.items.length ? tr.items : (g.items || []);
+        const gid = g.id || `g${gIdx}`;
+        const rows = items.map((text, idx) => {
+          const cid = `${gid}-${idx}`;
+          const checked = S.checklist.has(cid);
+          totalCk++;
+          if (checked) doneCk++;
+          return `<label class="ck-item${checked ? ' done' : ''}"><input type="checkbox" data-ck="${esc(cid)}"${checked ? ' checked' : ''}><span>${esc(text)}</span></label>`;
+        }).join('');
+        return `<div class="ck-group"><b>${esc(groupName)}</b><div class="ck-list">${rows}</div></div>`;
+      }).join('');
+      $('#guide-ck-prog').textContent = tFmt('guideCheckProgress', { done: doneCk, total: totalCk });
+    }
+
+    const runs = Array.isArray(S.runs?.runs) ? S.runs.runs : [];
+    $('#guide-runs-meta').textContent = S.runs?.updated ? `${tFmt('guideRunsUpdated', { updated: S.runs.updated })} ▾` : '▾';
+    $('#guide-runs').innerHTML = runs.length
+      ? runs.slice(0, 10).map((r) => {
+        const isOk = r.status === 'ok';
+        const badge = `<span class="chip ${isOk ? 'ok' : 'warn'}">${esc(isOk ? t('statusOk') : t('statusError'))}</span>`;
+        const det = Array.isArray(r.details) && r.details.length
+          ? `<ul>${r.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>` : '';
+        return `<div class="run-row"><div style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center">${badge}<b>${esc(r.label || r.job)}</b><span class="note">${esc(r.at || '')}</span></div><div>${esc(r.summary || '')}</div>${det}</div>`;
+      }).join('')
+      : `<p class="note">${esc(t('guideRunsEmpty'))}</p>`;
+
+    if (S.cl) {
+      $('#guide-cl').innerHTML = (S.cl.entries || []).map((e) => `<div class="cl-item"><div class="note"><b>v${esc(e.version)}</b> · ${esc(e.date)}</div><h4>${esc(e.title)}</h4><p class="note">${esc(e.summary || '')}</p><ul>${(e.items || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+    }
+  }
+
+  function copyText(txt, toastSel) {
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast(toastSel, t('copied'))).catch(() => {});
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(toastSel, t('copied')); } catch { /* ignore */ }
+      ta.remove();
+    }
+  }
+
+  function bindEvents() {
+    document.querySelectorAll('nav.tabs button').forEach((b) => { b.onclick = () => showTab(b.id); });
+
+    // Jobs
+    $('#scope-row').onclick = (e) => {
+      const b = e.target.closest('[data-scope]'); if (!b) return;
+      S.scope = b.dataset.scope; renderJobs();
+    };
+    $('#clear-filters').onclick = () => {
+      Object.values(S.filters).forEach((s) => s.clear());
+      S.q = ''; $('#q-input').value = ''; renderJobs();
+    };
+    $('#q-input').oninput = (e) => { S.q = e.target.value.trim(); renderJobs(); };
+    $('#sort-select').onchange = (e) => { S.sort = e.target.value; renderJobs(); };
+    $('#fbar').onclick = (e) => { const b = e.target.closest('[data-fk]'); if (b) openFilterDlg(b.dataset.fk); };
+    $('#fdlg-close').onclick = () => $('#filter-dlg').close();
+    $('#fdlg-ok').onclick = () => $('#filter-dlg').close();
+    $('#fdlg-reset').onclick = () => {
+      if (S.activeDlg) S.filters[S.activeDlg].clear();
+      $('#fdlg-opts').querySelectorAll('input').forEach((i) => { i.checked = false; i.closest('.opt').classList.remove('on'); });
+      renderJobs();
+    };
+    $('#jobs-list').onclick = (e) => {
+      const vj = e.target.closest('[data-visa-jump]');
+      if (vj) { openVisaRoute(vj.dataset.visaJump); return; }
+      const dt = e.target.closest('[data-detail]');
+      if (dt) { openJobDlg(dt.dataset.detail); return; }
+      const sv = e.target.closest('[data-save]');
+      if (sv) toggleSaved(sv.dataset.save);
+    };
+
+    // Job detail dialog
+    $('#jdlg-close').onclick = () => $('#job-dlg').close();
+    $('#jdlg-save').onclick = () => {
+      if (!S.activeJobId) return;
+      toggleSaved(S.activeJobId);
+      $('#jdlg-save').textContent = S.saved.has(S.activeJobId) ? t('savedBtn') : t('saveBtn');
+    };
+    $('#jdlg-copy').onclick = () => copyText($('#jdlg-copy').dataset.copyText || '', '#jdlg-toast');
+    $('#jdlg-save-app').onclick = () => {
+      if (!S.activeJobId) return;
+      const status = $('#jdlg-status').value;
+      const date = $('#jdlg-date').value;
+      const memo = $('#jdlg-memo').value;
+      S.apps[S.activeJobId] = { id: S.activeJobId, status, date, memo, custom: false, updated: getKstTodayIso() };
+      S.saved.add(S.activeJobId);
+      saveApps(); saveSaved();
+      renderJobs(); renderTracker();
+      $('#jdlg-save').textContent = t('savedBtn');
+      showToast('#jdlg-toast', t('trAdded'));
+    };
+
+    // Tracker
+    $('#tr-filter-row').onclick = (e) => {
+      const b = e.target.closest('[data-trf]'); if (!b) return;
+      S.trFilter = b.dataset.trf; renderTracker();
+    };
+    $('#tr-add-form').onsubmit = (e) => {
+      e.preventDefault();
+      const company = $('#tr-co').value.trim();
+      const title = $('#tr-role').value.trim();
+      const region = $('#tr-region').value.trim();
+      const urlRaw = $('#tr-url').value.trim();
+      if (!company || !title) { showToast('#tr-toast', t('trNeedFields'), true); return; }
+      const id = `CUST-${Date.now()}`;
+      S.apps[id] = {
+        id, company, title, region,
+        url: /^https?:\/\//i.test(urlRaw) ? urlRaw : '',
+        status: 'saved', date: '', memo: '', custom: true, updated: getKstTodayIso(),
+      };
+      saveApps();
+      e.target.reset();
+      renderTracker();
+      showToast('#tr-toast', t('trAdded'));
+    };
+    $('#tr-list').onclick = (e) => {
+      const dt = e.target.closest('[data-detail]');
+      if (dt) { openJobDlg(dt.dataset.detail); return; }
+      const del = e.target.closest('[data-app-del]');
+      if (del) {
+        const id = del.dataset.appDel;
+        delete S.apps[id];
+        S.saved.delete(id);
+        saveApps(); saveSaved();
+        renderTracker(); renderJobs();
+        showToast('#tr-toast', t('trRemoved'));
+      }
+    };
+    $('#tr-list').addEventListener('change', (e) => {
+      const fld = e.target.dataset?.appField;
+      if (!fld) return;
+      const row = e.target.closest('[data-appid]');
+      if (!row || !S.apps[row.dataset.appid]) return;
+      S.apps[row.dataset.appid][fld] = e.target.value;
+      S.apps[row.dataset.appid].updated = getKstTodayIso();
+      saveApps();
+      if (fld === 'status') { renderTracker(); renderJobs(); }
+    });
+    $('#tr-export-csv').onclick = exportTrackerCsv;
+
+    // Profile
+    $('#pf-visa').onchange = (e) => { S.profile.visa = e.target.value; saveProfile(); renderProfile(); renderJobs(); };
+    $('#pf-topik').onchange = (e) => { S.profile.topik = e.target.value; saveProfile(); renderProfile(); renderJobs(); };
+    $('#pf-area').onchange = (e) => { S.profile.area = e.target.value; saveProfile(); renderProfile(); renderJobs(); };
+    $('#pf-cats').onclick = (e) => {
+      const b = e.target.closest('[data-pcat]'); if (!b) return;
+      const id = b.dataset.pcat;
+      const idx = S.profile.cats.indexOf(id);
+      if (idx >= 0) S.profile.cats.splice(idx, 1); else S.profile.cats.push(id);
+      saveProfile(); renderProfile(); renderJobs();
+    };
+    $('#pf-visas').onclick = (e) => {
+      const b = e.target.closest('[data-open-visa]'); if (b) openVisaRoute(b.dataset.openVisa);
+    };
+    $('#pf-go-jobs').onclick = () => { S.scope = 'mine'; showTab('tab-jobs'); renderJobs(); window.scrollTo(0, 0); };
+    $('#pf-reset').onclick = () => {
+      S.profile = { visa: '', topik: '', area: '', cats: [] };
+      saveProfile(); renderProfile(); renderJobs();
+      showToast('#pf-toast', t('pfResetDone'));
+    };
+    $('#pf-export').onclick = () => {
+      const payload = {
+        app: 'global-career-map',
+        version: 2,
+        exported: getKstTodayIso(),
+        profile: S.profile,
+        saved: [...S.saved],
+        apps: S.apps,
+        checklist: [...S.checklist],
+        resume: S.resume,
+        interview: S.interview,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const u = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = u; a.download = 'global-career-backup.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 1000);
+      showToast('#pf-toast', t('pfBackupSaved'));
+    };
+    $('#pf-import').onclick = () => $('#pf-file').click();
+    $('#pf-file').onchange = (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const d = JSON.parse(String(r.result || '{}'));
+          if (!d || typeof d !== 'object') throw new Error('invalid');
+          if (d.profile && typeof d.profile === 'object') {
+            S.profile = {
+              visa: d.profile.visa || '',
+              topik: String(d.profile.topik ?? ''),
+              area: d.profile.area || '',
+              cats: Array.isArray(d.profile.cats) ? d.profile.cats : [],
+            };
+          }
+          if (Array.isArray(d.saved)) S.saved = new Set(d.saved.map(String));
+          if (d.apps && typeof d.apps === 'object' && !Array.isArray(d.apps)) S.apps = d.apps;
+          if (Array.isArray(d.checklist)) S.checklist = new Set(d.checklist.map(String));
+          if (d.resume && typeof d.resume === 'object') S.resume = { ...EMPTY_RESUME, ...d.resume };
+          if (d.interview && typeof d.interview === 'object' && !Array.isArray(d.interview)) S.interview = d.interview;
+          saveProfile(); saveSaved(); saveApps(); saveChecklist(); saveResume(); saveInterview();
+          renderAll();
+          showToast('#pf-toast', t('pfBackupLoaded'));
+        } catch {
+          showToast('#pf-toast', t('pfBackupError'), true);
+        }
+        e.target.value = '';
+      };
+      r.readAsText(f, 'utf-8');
+    };
+
+    // F-2-R & E-7
+    $('#f2r-q').oninput = (e) => { S.f2rQuery = e.target.value.trim(); renderF2r(); };
+    $('#f2r-prov').onchange = (e) => { S.f2rProv = e.target.value; renderF2r(); };
+    $('#f2r-grid').onclick = (e) => {
+      const b = e.target.closest('[data-f2r-area]'); if (!b) return;
+      Object.values(S.filters).forEach((s) => s.clear());
+      S.filters.area.add(b.dataset.f2rArea);
+      S.scope = 'all';
+      showTab('tab-jobs');
+      renderJobs();
+      window.scrollTo(0, 0);
+    };
+    $('#e7-cat').onchange = (e) => { S.e7Cat = e.target.value; renderE7(); };
+
+    // Resume builder
+    ['name', 'nat', 'visa', 'grad', 'major', 'lang', 'license', 'exp'].forEach((k) => {
+      const el = $(`#rs-${k}`);
+      if (el) el.oninput = (e) => { S.resume[k] = e.target.value; saveResume(); $('#resume-print-area').textContent = buildResumeText(); };
+    });
+    $('#rs-copy').onclick = () => copyText(buildResumeText(), '#rs-toast');
+    $('#rs-print').onclick = () => window.print();
+    $('#rs-reset').onclick = () => { S.resume = { ...EMPTY_RESUME }; saveResume(); renderResume(); };
+
+    // Interview workbook
+    $('#iq-list').addEventListener('input', (e) => {
+      const id = e.target.dataset?.iq; if (!id) return;
+      S.interview[id] = e.target.value;
+      saveInterview();
+      const qs = S.interviewData?.questions || [];
+      const done = qs.filter((q) => String(S.interview[q.id] || '').trim().length > 0).length;
+      $('#iq-prog').textContent = tFmt('iqProgress', { done, total: qs.length });
+    });
+    $('#iq-reset').onclick = () => { S.interview = {}; saveInterview(); renderInterview(); };
+
+    // Guide checklist
+    $('#guide-check').onchange = (e) => {
+      const inp = e.target;
+      if (!inp.matches('[data-ck]')) return;
+      const id = inp.dataset.ck;
+      if (inp.checked) S.checklist.add(id); else S.checklist.delete(id);
+      saveChecklist(); renderGuide();
+    };
+    $('#guide-ck-reset').onclick = () => { S.checklist.clear(); saveChecklist(); renderGuide(); };
+  }
+
+  async function boot() {
+    loadLocal();
+    initLangAndTheme();
+    bindEvents();
+    const fetchJson = (u) => fetch(u, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const [config, i18n, cats, visas, f2r, e7, interviewData, guide, cl, brief, runs] = await Promise.all([
+      fetchJson('config.json'),
+      fetchJson('data/i18n.json'),
+      fetchJson('data/job_categories.json'),
+      fetchJson('data/visa_routes.json'),
+      fetchJson('data/f2r_regions.json'),
+      fetchJson('data/e7_occupations.json'),
+      fetchJson('data/interview_qa.json'),
+      fetchJson('data/prep_guide.json'),
+      fetchJson('data/changelog.json'),
+      fetchJson('data.json'),
+      fetchJson('ops/runs.json'),
+    ]);
+    if (config && typeof config === 'object') S.config = config;
+    if (i18n) S.i18n = i18n;
+    if (cats?.categories) S.cats = cats.categories;
+    if (visas) S.visas = visas;
+    if (f2r) S.f2r = f2r;
+    if (e7) S.e7 = e7;
+    if (interviewData) S.interviewData = interviewData;
+    if (guide) S.guide = guide;
+    if (cl) S.cl = cl;
+    if (brief) S.brief = brief;
+    if (runs) S.runs = runs;
+    applyI18n();
+    renderAll();
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  }
+  boot();
+})();

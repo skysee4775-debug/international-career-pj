@@ -7,48 +7,16 @@
       "**/node_modules/**"
     ],
     "headers": [
-      {
-        "source": "/data.json",
-        "headers": [
-          { "key": "Cache-Control", "value": "no-cache" }
-        ]
-      },
-      {
-        "source": "/data/changelog.json",
-        "headers": [
-          { "key": "Cache-Control", "value": "no-cache" }
-        ]
-      },
-      {
-        "source": "/data/i18n.json",
-        "headers": [
-          { "key": "Cache-Control", "value": "no-cache" }
-        ]
-      },
-      {
-        "source": "/data/**",
-        "headers": [
-          { "key": "Cache-Control", "value": "public, max-age=3600" }
-        ]
-      },
-      {
-        "source": "/ops/runs.json",
-        "headers": [
-          { "key": "Cache-Control", "value": "no-cache" }
-        ]
-      },
-      {
-        "source": "/sw.js",
-        "headers": [
-          { "key": "Cache-Control", "value": "no-cache" }
-        ]
-      },
-      {
-        "source": "/manifest.webmanifest",
-        "headers": [
-          { "key": "Cache-Control", "value": "no-cache" }
-        ]
-      }
+      { "source": "/config.json", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "/styles.css", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "/app.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "/data.json", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "/data/changelog.json", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "/data/i18n.json", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "/data/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }] },
+      { "source": "/ops/runs.json", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "/manifest.webmanifest", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
     ]
   }
 }
