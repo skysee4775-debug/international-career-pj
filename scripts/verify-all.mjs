@@ -76,6 +76,19 @@ for (const l of LANGS.slice(1)) {
 }
 console.log(`visa_routes OK: ${vr.routes.length} routes x 7 langs`);
 
+// 4b. visa_permissions.json
+const vp = parsed['app/data/visa_permissions.json'];
+assert(Array.isArray(vp.visas) && vp.visas.length === 6, 'visa_permissions expected 6 visas');
+assert(Array.isArray(vp.d2_parttime_table) && vp.d2_parttime_table.length === 3, 'visa_permissions expected 3 D-2 rows');
+for (const v of vp.visas) {
+  assert(typeof v.can_work_regular === 'boolean', `visa_permissions missing boolean can_work_regular: ${v.code}`);
+  for (const l of LANGS) {
+    const tr = v.i18n?.[l];
+    assert(tr && tr.badge && Array.isArray(tr.allowed) && tr.parttime && Array.isArray(tr.restricted), `visa_permissions mismatch: ${v.code}.${l}`);
+  }
+}
+console.log(`visa_permissions OK: ${vp.visas.length} visas x 7 langs, ${vp.d2_parttime_table.length} D-2 rows`);
+
 // 5. f2r_regions.json (89 MOIS depopulation districts)
 const f2r = parsed['app/data/f2r_regions.json'];
 const totalDistricts = f2r.groups.reduce((acc, g) => acc + g.districts.length, 0);

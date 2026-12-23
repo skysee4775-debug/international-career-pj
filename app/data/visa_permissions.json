@@ -1,0 +1,337 @@
+{
+  "version": 1,
+  "updated": "2026-12-23",
+  "source_url": "https://www.hikorea.go.kr/",
+  "hotline": "1345",
+  "disclaimer": "아래 내용은 법무부·HiKorea 기준 일반 안내입니다. 세부 시간·업종·소득·쿼터 기준은 정책에 따라 달라질 수 있으므로 반드시 HiKorea(1345)·소속 대학 국제처·관할 지자체 최신 공고에서 확인하세요.",
+  "i18n": {
+    "en": { "disclaimer": "General guide based on MOJ/HiKorea rules. Exact hours, industries, income, and quotas change over time—always verify on HiKorea (1345), your university international office, or local government notices." },
+    "vi": { "disclaimer": "Hướng dẫn chung theo quy định Bộ Tư pháp/HiKorea. Giờ làm, ngành nghề, thu nhập và hạn ngạch có thể thay đổi—luôn kiểm tra trên HiKorea (1345), phòng quốc tế trường hoặc địa phương." },
+    "zh": { "disclaimer": "以下为法务部/HiKorea一般指南。具体工时、行业、收入与配额可能变动，请务必核对 HiKorea (1345)、学校国际处及地方政府最新公告。" },
+    "ja": { "disclaimer": "法務部・HiKorea基準の一般案内です。時間・業種・所得・クォータ等は変動するため、必ずHiKorea(1345)・大学国際処・自治体最新公告をご確認ください。" },
+    "uz": { "disclaimer": "Adliya vazirligi/HiKorea qoidalari asosida umumiy qo‘llanma. Soat, soha va kvotalar o‘zgaradi — HiKorea (1345) va universitet xalqaro bo‘limidan tekshiring." },
+    "mn": { "disclaimer": "Хууль зүйн яам/HiKorea журмын ерөнхий гарын авлага. Цаг, салбар, квот өөрчлөгдөх тул HiKorea (1345), сургуулийн олон улсын албанаас шалгана уу." }
+  },
+  "d2_parttime_table": [
+    {
+      "id": "assoc_u2",
+      "prog_ko": "전문학사 · 학사 1~2학년",
+      "prog_i18n": { "en": "Associate / Bachelor Yr 1–2", "vi": "Cao đẳng / ĐH năm 1–2", "zh": "专科 / 本科1~2年级", "ja": "専門学士・学士1〜2年", "uz": "Kollej / Bakalavr 1–2-kurs", "mn": "Бакалавр 1–2-р курс / Коллеж" },
+      "lang": "TOPIK 3급↑ (KIIP 3단계)",
+      "low": "주 10시간",
+      "base": "주 25시간",
+      "bonus": "주 30시간",
+      "break_time": "제한 없음 (충족 시)"
+    },
+    {
+      "id": "u3_u4",
+      "prog_ko": "학사 3~4학년",
+      "prog_i18n": { "en": "Bachelor Yr 3–4", "vi": "ĐH năm 3–4", "zh": "本科3~4年级", "ja": "学士3〜4年", "uz": "Bakalavr 3–4-kurs", "mn": "Бакалавр 3–4-р курс" },
+      "lang": "TOPIK 4급↑ (KIIP 4단계)",
+      "low": "주 10시간",
+      "base": "주 25시간",
+      "bonus": "주 30시간",
+      "break_time": "제한 없음 (충족 시)"
+    },
+    {
+      "id": "grad",
+      "prog_ko": "석사 · 박사 (대학원)",
+      "prog_i18n": { "en": "Master / PhD", "vi": "Thạc sĩ / Tiến sĩ", "zh": "硕士 / 博士", "ja": "修士・博士", "uz": "Magistratura / Doktorantura", "mn": "Магистр / Доктор" },
+      "lang": "TOPIK 4급↑ (KIIP 4단계)",
+      "low": "주 15시간",
+      "base": "주 30시간",
+      "bonus": "주 35시간",
+      "break_time": "제한 없음 (충족 시)"
+    }
+  ],
+  "visas": [
+    {
+      "code": "D-2",
+      "can_work_regular": false,
+      "i18n": {
+        "ko": {
+          "badge": "정규 취업 불가 · 사전 허가 아르바이트만 가능",
+          "allowed": ["정규 학위 과정 수학 및 졸업 후 취업 비자(D-10·E-7·F-2-R) 전환 준비", "출입국 시간제취업 '최종 승인'을 받은 뒤 허용 시간 내 아르바이트", "학교 국제처 추천·승인 범위 내 현장실습/교내 활동"],
+          "parttime": "주중 기본 25h(대학원 30h), 인증대학·성적우수·TOPIK 5급↑ 등 우대 시 +5h, 한국어 미충족 시 10h(대학원 15h). 주말·방학은 한국어 충족 시 시간 제한 없음. (최대 2곳)",
+          "restricted": ["정규(풀타임) 취업 및 4대보험 상시근로자 계약 불가 — 반드시 D-10·E-7·F-2-R 등으로 비자 변경 후 근무", "사전 허가 '신청'만 하고 승인 전 근무 시 불법취업", "건설업·유흥·배달대행(플랫폼 배달) 금지 / 제조업은 원칙 제한(TOPIK 4급↑ 예외 등 HiKorea 확인)"]
+        },
+        "en": {
+          "badge": "NO full-time employment · Approved part-time only",
+          "allowed": ["Regular degree study & preparing to switch to D-10 / E-7 / F-2-R", "Part-time work strictly within approved hours AFTER final HiKorea approval", "Approved campus work or school-coordinated internships"],
+          "parttime": "Weekdays: 25h base (30h grad); +5h bonus (certified univ/GPA/TOPIK 5+); 10h if below Korean req. (15h grad). Weekends/breaks unlimited if Korean req. met. Max 2 workplaces.",
+          "restricted": ["Full-time employment is NOT allowed on D-2 — you must switch to a work visa first", "Working before final approval (while pending) counts as illegal employment", "Construction, nightlife, and app delivery are prohibited; manufacturing restricted (check TOPIK 4+ exception on HiKorea)"]
+        },
+        "vi": {
+          "badge": "KHÔNG được đi làm chính thức · Chỉ làm thêm có phép",
+          "allowed": ["Học chương trình chính quy & chuẩn bị chuyển đổi sang D-10 / E-7 / F-2-R", "Làm thêm trong giờ cho phép SAU KHI được HiKorea duyệt chính thức", "Thực tập hoặc việc trong trường theo quy định phòng quốc tế"],
+          "parttime": "Ngày thường: cơ bản 25h (cao học 30h); ưu đãi +5h; chưa đạt tiếng Hàn 10h (cao học 15h). Cuối tuần/kỳ nghỉ không giới hạn nếu đạt tiếng Hàn. Tối đa 2 nơi.",
+          "restricted": ["KHÔNG được ký hợp đồng làm việc chính thức toàn thời gian khi còn giữ D-2", "Đi làm khi mới nộp đơn (chưa được duyệt) là bất hợp pháp", "Cấm xây dựng, giải trí nhạy cảm, giao hàng app; sản xuất bị hạn chế (kiểm tra ngoại lệ TOPIK 4+)"]
+        },
+        "zh": {
+          "badge": "不可正式全职就业 · 仅限获批兼职打工",
+          "allowed": ["就读正规学位课程及准备转换 D-10 / E-7 / F-2-R", "获得 HiKorea 最终批准后在规定工时内兼职打工", "经学校国际处认可的校内勤工或课程实习"],
+          "parttime": "平日基础25h（研究生30h），认证大学/成绩优秀/TOPIK 5级↑等可+5h，韩语未达标10h（研究生15h）。周末/假期达标无限制。最多2处。",
+          "restricted": ["持 D-2 签证不可正式全职就业——须先转换工作签证再入职", "仅提交申请未获最终批准即上岗属非法打工", "严禁建筑、娱乐场所及平台外卖配送；制造业原则受限（TOPIK 4级↑例外请核对 HiKorea）"]
+        },
+        "ja": {
+          "badge": "正規就職不可 · 事前許可のアルバイトのみ可",
+          "allowed": ["正規学位課程での就学および D-10 / E-7 / F-2-R 切替準備", "HiKorea 最終承認後の許可時間内アルバイト", "大学国際処の承認範囲内の学内活動・実習"],
+          "parttime": "平日基本25h（院30h）、優遇+5h、韓国語未達10h（院15h）。週末・長期休暇は韓国語基準充足で制限なし（最大2か所）。",
+          "restricted": ["D-2のまま正規(フルタイム)就職は不可 — 先に就労ビザへ変更必須", "申請中(承認前)の勤務は不法就労", "建設・風俗・配達代行は禁止、製造業は原則制限（TOPIK 4級↑例外等はHiKorea確認）"]
+        },
+        "uz": {
+          "badge": "Doimiy ish MUMKIN EMAS · Faqat ruxsatli arbeyt",
+          "allowed": ["O‘qish va D-10 / E-7 / F-2-R vizaga o‘tishga tayyorgarlik", "HiKorea yakuniy ruxsatidan so‘ng belgilangan soatda yarim kunlik ish", "Universitet tasdiqlagan amaliyot/kampus ishi"],
+          "parttime": "Ish kunlari: 25 soat (magistr 30h), imtiyoz +5h, til yetmasa 10h (magistr 15h). Dam olish/ta’tilda til talabi bajarilsa cheklov yo‘q. Maks 2 joy.",
+          "restricted": ["D-2 bilan to‘liq stavkali rasmiy ishga kirish mumkin emas — avval viza almashtiring", "Ruxsat chiqmasdan ishlash noqonuniy", "Qurilish, ko‘ngilochar joy va yetkazib berish taqiqlangan; ishlab chiqarish cheklangan (TOPIK 4+ istisnosi)"]
+        },
+        "mn": {
+          "badge": "Бүтэн цагийн ажил БОЛОХГҮЙ · Зөвшөөрөлтэй цагийн ажил",
+          "allowed": ["Үндсэн хөтөлбөрт суралцах ба D-10 / E-7 / F-2-R руу шилжих бэлтгэл", "HiKorea эцсийн зөвшөөрөл авсны дараа цагийн ажил хийх", "Сургуулиас зөвшөөрсөн дадлага/кампусын ажил"],
+          "parttime": "Ажлын өдөр: 25ц (магистр 30ц), давуу +5ц, хэл хүрээгүй бол 10ц (магистр 15ц). Амралтын өдөр/амралтаар хэлний шалгуур хангасан бол хязгааргүй. Дээд тал нь 2 газар.",
+          "restricted": ["D-2 визтэйгээр бүтэн цагийн албан ажил хийх хориотой — эхлээд ажлын виз рүү шилж", "Зөвшөөрөл гараагүй үед ажиллах нь хууль бус", "Барилга, цэнгээний газар, хүргэлт хориотой; үйлдвэрлэл хязгаартай (TOPIK 4+ онцгой нөхцөлийг шалга)"]
+        }
+      }
+    },
+    {
+      "code": "D-10",
+      "can_work_regular": false,
+      "i18n": {
+        "ko": {
+          "badge": "정규 취업 불가 · 인턴(신고)·조건부 알바 가능",
+          "allowed": ["채용 지원·면접 등 구직 활동 및 E-7/F-2-R 전환 준비", "전문직종(E-1~E-7) 분야 인턴(연수) 근무 — 동일 기업 최대 1년", "인턴 개시일로부터 15일 이내 관할 출입국 신고 필수"],
+          "parttime": "체류자격외 활동 허가를 받은 조건부 대상자(국내 학위 취득 3년 이내 · TOPIK 4급↑ 등)에 한해 주중 20~30h 수준 허용. (건설·유흥 등 금지, 제조업 원칙 제한 — HiKorea 확인)",
+          "restricted": ["정규직 장기 근무 불가 — 합격 시 E-7·F-2-R 등 취업 비자로 전환 후 정규 근무", "단순노무·제조/건설 현장직 인턴 불가", "사전 허가 없는 아르바이트 및 인턴 개시 15일 내 미신고 시 불이익"]
+        },
+        "en": {
+          "badge": "NO full-time employment · Internships & conditional part-time",
+          "allowed": ["Job hunting, interviews & switching to E-7 / F-2-R", "Professional internships (E-1–E-7 fields) up to 1 year at the same company", "Must report internship start to immigration within 15 days"],
+          "parttime": "Conditional part-time allowed ONLY with prior permission (Korean degree within 3 yrs, TOPIK 4+, etc.), typically 20–30h on weekdays. Verify latest HiKorea rules.",
+          "restricted": ["Cannot work full-time permanently without switching to a work visa", "Simple labor or manufacturing/construction field internships are NOT allowed", "Unapproved part-time work or late internship reporting violates immigration rules"]
+        },
+        "vi": {
+          "badge": "KHÔNG làm chính thức · Thực tập (báo 15 ngày) & làm thêm có điều kiện",
+          "allowed": ["Tìm việc, phỏng vấn & chuyển sang E-7 / F-2-R", "Thực tập chuyên môn (nhóm E-1~E-7) tối đa 1 năm tại cùng 1 công ty", "Bắt buộc khai báo bắt đầu thực tập trong vòng 15 ngày"],
+          "parttime": "Làm thêm chỉ cho phép nếu xin phép trước và đủ điều kiện (tốt nghiệp tại Hàn ≤3 năm, TOPIK 4+...), thường 20–30h ngày thường.",
+          "restricted": ["Không được làm chính thức dài hạn khi chưa đổi visa lao động", "Không được thực tập lao động phổ thông/công trường sản xuất", "Làm thêm không phép hoặc khai báo trễ bị xử phạt"]
+        },
+        "zh": {
+          "badge": "不可正式就业 · 可实习(15日内申报)·有条件兼职",
+          "allowed": ["求职、面试及准备转换 E-7 / F-2-R", "专业职种(E-1~E-7)实习，同一企业最长1年", "须在实习开始后15日内向出入境申报"],
+          "parttime": "仅限符合条件并获事前许可者（韩国学位毕业3年内·TOPIK 4级↑等），平日约20~30h。请核对 HiKorea 最新规定。",
+          "restricted": ["未转工作签证不可长期正式任职", "不可从事简单劳务或制造/建筑现场实习", "未经许可打工或逾期申报实属违规"]
+        },
+        "ja": {
+          "badge": "正規就職不可 · インターン(15日内届出)・条件付バイト",
+          "allowed": ["就職活動・面接および E-7 / F-2-R への切替準備", "専門職種(E-1〜E-7)のインターン（同一企業で最大1年）", "開始日から15日以内に出入国へ届出必須"],
+          "parttime": "国内学位3年以内・TOPIK 4級↑等の条件を満たし事前許可を得た場合のみ、平日20〜30h程度可（HiKorea確認）。",
+          "restricted": ["就労ビザ切替なしの正規長期勤務は不可", "単純労務・製造/建設現場インターン不可", "無許可バイト・届出遅延は違反対象"]
+        },
+        "uz": {
+          "badge": "Doimiy ish YO‘Q · Amaliyot (15 kun ichida xabar) va shartli arbeyt",
+          "allowed": ["Ish qidirish, suhbat va E-7 / F-2-R ga o‘tish", "E-1~E-7 sohada amaliyot (bitta kompaniyada maks 1 yil)", "Boshlagandan keyin 15 kun ichida migratsiyaga xabar berish"],
+          "parttime": "Faqat oldindan ruxsat va shartlarga mos bo‘lganda (Koreya diplomi ≤3 yil, TOPIK 4+), ish kunlari 20–30h.",
+          "restricted": ["Ish vizasisiz doimiy ishlash mumkin emas", "Oddiy mehnat yoki zavod amaliyoti mumkin emas", "Ruxsatsiz arbeyt va kech xabar berish qoidabuzarlik"]
+        },
+        "mn": {
+          "badge": "Бүтэн цагийн ажил БОЛОХГҮЙ · Дадлага (15 хоногт бүртгэх)",
+          "allowed": ["Ажил хайх, ярилцлага, E-7 / F-2-R руу шилжих", "E-1~E-7 чиглэлийн дадлага (нэг компанид дээд тал нь 1 жил)", "Дадлага эхэлснээс 15 хоногийн дотор мэдэгдэх"],
+          "parttime": "Солонгост төгсөөд ≤3 жил, TOPIK 4+ зэрэг нөхцөл хангаж урьдчилан зөвшөөрөл авсан тохиолдолд ажлын өдөр 20–30ц.",
+          "restricted": ["Ажлын визгүйгээр байнгын ажиллах хориотой", "Энгийн хөдөлмөр, үйлдвэрийн дадлага хориотой", "Зөвшөөрөлгүй цагийн ажил, хугацаа хоцроох зөрчил"]
+        }
+      }
+    },
+    {
+      "code": "E-7",
+      "can_work_regular": true,
+      "i18n": {
+        "ko": {
+          "badge": "허가 직종 · 지정 근무처 정규 취업 가능",
+          "allowed": ["법무부 지정 직종 코드로 계약된 회사에서 정규 근무", "직무 연관성이 맞는 경우 조건 충족 후 근무처 변경·추가 허가 신청"],
+          "parttime": "원칙적으로 허가된 근무처 외 임의 아르바이트 불가(외부 활동은 별도 체류자격외 활동 허가 필요).",
+          "restricted": ["이직 시 반드시 사전 근무처 변경 허가/신고 절차 확인 (HiKorea·1345)", "단순노무·계약 직종 외 업무 수행 불가"]
+        },
+        "en": {
+          "badge": "Full-time allowed in approved role & employer",
+          "allowed": ["Full-time work at the sponsored employer under the approved E-7 occupation code", "Apply to change/add employers if eligible and aligned with code"],
+          "parttime": "Side/part-time work outside the approved employer is NOT allowed without separate immigration permission.",
+          "restricted": ["Always confirm prior permission/reporting rules before changing employers (HiKorea 1345)", "Cannot perform unapproved or simple-labor duties"]
+        },
+        "vi": {
+          "badge": "Làm chính thức đúng mã ngành & công ty được phép",
+          "allowed": ["Làm toàn thời gian tại công ty bảo lãnh theo mã ngành E-7 đã duyệt", "Có thể xin phép đổi/thêm nơi làm nếu đúng điều kiện"],
+          "parttime": "Không được tự ý làm thêm ngoài công ty đã đăng ký (cần xin phép riêng).",
+          "restricted": ["Kiểm tra thủ tục xin phép trước khi chuyển việc (HiKorea 1345)", "Không làm việc trái mã ngành hoặc lao động phổ thông"]
+        },
+        "zh": {
+          "badge": "可在获批职种与雇主处正式全职工作",
+          "allowed": ["在获批 E-7 职业代码与担保公司全职任职", "符合条件时可申请变更或追加工作地点"],
+          "parttime": "原则上不可在获批公司以外擅自兼职（需另行申请许可）。",
+          "restricted": ["跳槽前务必核实事前变更许可/申报手续（HiKorea 1345）", "不可从事非指定或简单劳务工作"]
+        },
+        "ja": {
+          "badge": "許可職種・指定勤務先での正規就労可",
+          "allowed": ["承認されたE-7職種コードで契約企業にて正規勤務", "要件充足時は勤務先変更・追加許可の申請可"],
+          "parttime": "原則として許可勤務先外の副業・バイトは不可（別途許可が必要）。",
+          "restricted": ["転職時は必ず事前の変更許可・届出を確認（HiKorea 1345）", "単純労務・契約職種外の業務は不可"]
+        },
+        "uz": {
+          "badge": "Ruxsatli kasb va kompaniyada to‘liq ishlash mumkin",
+          "allowed": ["Tasdiqlangan E-7 kodi va ish beruvchida rasmiy ishlash", "Shartlar mos kelsa ish joyini almashtirish/qo‘shishga ariza berish"],
+          "parttime": "Asosiy ish joyidan tashqari ruxsatsiz qo‘shimcha ish mumkin emas.",
+          "restricted": ["Ish almashtirishdan oldin HiKorea (1345) ruxsat tartibini tekshiring", "Ruxsat etilmagan oddiy mehnat ishlari mumkin emas"]
+        },
+        "mn": {
+          "badge": "Зөвшөөрөгдсөн мэргэжил, компанид бүтэн цагаар ажиллах боломжтой",
+          "allowed": ["Батлагдсан E-7 кодоор гэрээт компанидаа бүтэн цагаар ажиллах", "Нөхцөл хангавал ажлын газар солих/нэмэх зөвшөөрөл хүсэх"],
+          "parttime": "Зөвшөөрөгдсөн компаниас гадуур дур мэдэн цагийн ажил хийх боломжгүй (тусгай зөвшөөрөл шаардлагатай).",
+          "restricted": ["Ажил солихдоо HiKorea (1345) урьдчилсан зөвшөөрлийг заавал шалга", "Гэрээнээс гадуурх энгийн ажил хийх боломжгүй"]
+        }
+      }
+    },
+    {
+      "code": "E-9",
+      "can_work_regular": true,
+      "i18n": {
+        "ko": {
+          "badge": "지정 사업장 근무 가능 · 임의 알바 불가",
+          "allowed": ["허가받은 지정 업종·사업장에서 근로계약에 따라 근무", "장기 근속·한국어·소득 등 점수 충족 시 E-7-4(숙련기능인력) 전환 준비"],
+          "parttime": "지정 사업장 외 아르바이트·부업 불가.",
+          "restricted": ["정해진 사유·절차 외 임의 사업장 이탈·변경 불가 (고용노동부·출입국 확인)"]
+        },
+        "en": {
+          "badge": "Work at assigned workplace only · No side jobs",
+          "allowed": ["Work strictly at the assigned employer and approved sector", "Prepare to transition to E-7-4 (Skilled Worker) once tenure/Korean/income criteria are met"],
+          "parttime": "No side or part-time jobs outside the assigned employer.",
+          "restricted": ["Cannot leave or switch workplaces without following official transfer rules"]
+        },
+        "vi": {
+          "badge": "Làm đúng nơi được chỉ định · Không làm thêm ngoài",
+          "allowed": ["Làm việc theo hợp đồng tại công ty được cấp phép", "Tích lũy thâm niên, tiếng Hàn, thu nhập để chuyển sang E-7-4"],
+          "parttime": "Không được làm thêm hoặc làm việc ngoài nơi chỉ định.",
+          "restricted": ["Không tự ý rời bỏ hoặc đổi nơi làm trái quy định"]
+        },
+        "zh": {
+          "badge": "仅限指定企业工作 · 不可私自兼职",
+          "allowed": ["在获批行业与指定企业按合同工作", "满足工龄/韩语/收入等条件后可准备转 E-7-4"],
+          "parttime": "不可在指定企业外兼职或副业。",
+          "restricted": ["不得擅自离岗或私自更换工作单位"]
+        },
+        "ja": {
+          "badge": "指定事業所のみ勤務可 · 副業バイト不可",
+          "allowed": ["許可された業種・指定事業所で契約通り勤務", "勤続・韓国語・所得等の基準達成で E-7-4 転換準備"],
+          "parttime": "指定事業所外のアルバイト・副業不可。",
+          "restricted": ["規定手順外の勝手な職場離脱・変更は不可"]
+        },
+        "uz": {
+          "badge": "Faqat belgilangan korxonada · Qo‘shimcha ish yo‘q",
+          "allowed": ["Ruxsatli korxonada shartnoma bo‘yicha ishlash", "Staj, til va daromad yig‘ib E-7-4 ga o‘tishga tayyorlanish"],
+          "parttime": "Belgilangan ish joyidan tashqari ishlash taqiqlangan.",
+          "restricted": ["Rasmiy tartibsiz ish joyini tark etish mumkin emas"]
+        },
+        "mn": {
+          "badge": "Зөвхөн томилогдсон газарт · Нэмэлт ажил хориотой",
+          "allowed": ["Зөвшөөрсөн компанидаа гэрээгээр ажиллах", "Туршлага, хэл, орлого бүрдүүлж E-7-4 рүү шилжих"],
+          "parttime": "Заасан ажлын газраас гадуур цагийн ажил хийх боломжгүй.",
+          "restricted": ["Албан журам зөрчин ажлын газраа дур мэдэн солих боломжгүй"]
+        }
+      }
+    },
+    {
+      "code": "F-2",
+      "can_work_regular": true,
+      "i18n": {
+        "ko": {
+          "badge": "폭넓은 취업 가능 · F-2-R은 지정 지역 거주 필수",
+          "allowed": ["일반 F-2(거주): 비교적 자유로운 취업·이직·창업 활동", "F-2-R(지역특화형): 지정 인구감소지역 내 전문직·일부 제조/현장직 등 폭넓은 취업 가능"],
+          "parttime": "일반 F-2는 비교적 자유로우나, F-2-R은 지정 지역 내 거주·취업 유지 조건을 지켜야 합니다.",
+          "restricted": ["F-2-R 소지자는 임의로 비지정 지역으로 이주하거나 다른 지역 취업 시 체류 연장 제한 가능 (관할 지자체·HiKorea 확인)"]
+        },
+        "en": {
+          "badge": "Broad work rights · F-2-R requires designated region",
+          "allowed": ["General F-2: broad employment, job change, and business rights", "F-2-R (Regional): wide employment rights (including select manufacturing/local sectors) inside designated regions"],
+          "parttime": "General F-2 is flexible; F-2-R holders must keep residence and work within the designated municipality.",
+          "restricted": ["F-2-R holders cannot freely move or work outside the designated region (verify with local gov & HiKorea)"]
+        },
+        "vi": {
+          "badge": "Quyền làm việc rộng · F-2-R bắt buộc ở vùng chỉ định",
+          "allowed": ["F-2 thường: tự do hơn khi làm việc, đổi việc, kinh doanh", "F-2-R (Địa phương): làm việc rộng rãi tại vùng giảm dân số được chỉ định"],
+          "parttime": "F-2 thường linh hoạt; F-2-R phải duy trì cư trú và làm việc tại địa phương chỉ định.",
+          "restricted": ["F-2-R không tự ý chuyển ra ngoài vùng chỉ định (kiểm tra địa phương & HiKorea)"]
+        },
+        "zh": {
+          "badge": "就业范围广 · F-2-R须在指定地区居住就业",
+          "allowed": ["一般 F-2：可较自由就业、跳槽与创业", "F-2-R（地区特色）：可在指定人口减少地区广泛就业（含部分制造/当地岗位）"],
+          "parttime": "一般 F-2 较灵活；F-2-R 须保持在指定地区居住与工作。",
+          "restricted": ["F-2-R 不得擅自迁出指定地区或跨区就业（请核对地方政府与 HiKorea）"]
+        },
+        "ja": {
+          "badge": "幅広い就労可 · F-2-Rは指定地域居住が必須",
+          "allowed": ["一般 F-2：比較的自由な就労・転職・起業が可能", "F-2-R（地域特化）：指定人口減少地域内で幅広い業種に就労可能"],
+          "parttime": "一般F-2は柔軟。F-2-Rは指定地域内での居住・就労維持が必要。",
+          "restricted": ["F-2-Rは非指定地域への任意転居・就労に制限あり（自治体・HiKorea確認）"]
+        },
+        "uz": {
+          "badge": "Keng ish huquqi · F-2-R belgilangan hududda yashashi shart",
+          "allowed": ["Oddiy F-2: ish, almashtirish va biznes erkinroq", "F-2-R: belgilangan hududda keng sohalarda ishlash mumkin"],
+          "parttime": "F-2 erkin; F-2-R faqat belgilangan hududda yashab ishlashi kerak.",
+          "restricted": ["F-2-R boshqa hududga ruxsatsiz ko‘chishi mumkin emas (hokimlik va HiKorea)"]
+        },
+        "mn": {
+          "badge": "Өргөн хүрээтэй ажиллах эрхтэй · F-2-R нь бүс заасан",
+          "allowed": ["Энгийн F-2: ажиллах, солих, бизнес эрхлэх эрх өргөн", "F-2-R: тогтоосон бүс нутагт өргөн салбарт ажиллах боломжтой"],
+          "parttime": "F-2 уян хатан; F-2-R нь заасан бүсэд оршин сууж ажиллах үүрэгтэй.",
+          "restricted": ["F-2-R нь заасан бүсээс дур мэдэн нүүх боломжгүй (орон нутаг ба HiKorea шалга)"]
+        }
+      }
+    },
+    {
+      "code": "F-4",
+      "can_work_regular": true,
+      "i18n": {
+        "ko": {
+          "badge": "폭넓은 취업 가능 · 제한 업종·신고 의무 확인",
+          "allowed": ["취업 활동과 이직이 비교적 자유로움", "취업 개시 및 변경 시 출입국 안내에 따라 신고 유지"],
+          "parttime": "대부분의 아르바이트·정규 근무 가능 (단, 법무부 고시 제한 업종 제외).",
+          "restricted": ["선량한 풍속·공익에 반하는 업종 등 법무부 최신 고시상 제한 업종 확인 필요 (HiKorea 1345)"]
+        },
+        "en": {
+          "badge": "Broad employment allowed · Check restricted sectors",
+          "allowed": ["Flexible employment, job changes, and self-employment", "Keep immigration reporting up to date upon starting or changing jobs"],
+          "parttime": "Most part-time and full-time jobs are allowed except MOJ-restricted sectors.",
+          "restricted": ["Check latest MOJ restricted-industry notices (e.g., public-order/adult sectors) on HiKorea (1345)"]
+        },
+        "vi": {
+          "badge": "Quyền làm việc rộng · Kiểm tra ngành hạn chế",
+          "allowed": ["Tự do hơn trong việc làm, đổi việc và kinh doanh", "Khai báo khi bắt đầu hoặc thay đổi nơi làm theo quy định"],
+          "parttime": "Phần lớn công việc toàn/bán thời gian được phép trừ ngành Bộ Tư pháp cấm.",
+          "restricted": ["Kiểm tra danh sách ngành hạn chế mới nhất trên HiKorea (1345)"]
+        },
+        "zh": {
+          "badge": "就业自由度高 · 请确认限制行业",
+          "allowed": ["就业、跳槽与创业相对自由", "入职或变更工作时按规定完成申报"],
+          "parttime": "除法律限制行业外，大部分全职及兼职均可。",
+          "restricted": ["请核对 HiKorea (1345) 最新公布的限制行业名单"]
+        },
+        "ja": {
+          "badge": "幅広い就労可 · 制限業種・届出義務を確認",
+          "allowed": ["就労・転職・起業が比較的自由", "就職・変更時の出入国届出を遵守"],
+          "parttime": "法務部告示の制限業種を除き、大部分のアルバイト・正社員勤務可。",
+          "restricted": ["公序良俗に反する業種など最新制限業種をHiKorea(1345)で確認"]
+        },
+        "uz": {
+          "badge": "Keng ish huquqi · Cheklangan sohalarni tekshiring",
+          "allowed": ["Ish, almashtirish va tadbirkorlik erkinroq", "Ish boshlaganda/o‘zgartirganda xabar berish majburiyati"],
+          "parttime": "Taqiqlangan sohalardan tashqari aksariyat ishlar mumkin.",
+          "restricted": ["HiKorea (1345) dagi cheklangan sohalar ro‘yxatini tekshiring"]
+        },
+        "mn": {
+          "badge": "Ажиллах эрх өргөн · Хориотой салбарыг шалга",
+          "allowed": ["Ажил хийх, солих, бизнес эрхлэхэд харьцангуй чөлөөтэй", "Ажил эхлэх/солих бүртээ бүртгэлээ шинэчлэх"],
+          "parttime": "Хуулиар хориглосон салбараас бусад ихэнх ажил боломжтой.",
+          "restricted": ["HiKorea (1345) дээрх сүүлийн хориотой салбарын жагсаалтыг шалгана уу"]
+        }
+      }
+    }
+  ]
+}

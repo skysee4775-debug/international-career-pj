@@ -278,6 +278,7 @@
             <div class="pf-result-box">
               <h3 style="margin:0;font-size:16px" data-i18n="pfSummaryTitle">내 조건 요약 · 연결 경로</h3>
               <div id="pf-summary" style="padding:12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:14px"></div>
+              <div id="pf-visa-guide"></div>
               <div id="pf-visas" style="display:grid;gap:8px"></div>
               <div id="pf-toast" class="toast" role="status" aria-live="polite" hidden></div>
               <div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px solid var(--line)">
@@ -296,6 +297,29 @@
       <!-- 4. 비자·정주 노선도 -->
       <section class="panel" id="p-visa" role="tabpanel" aria-labelledby="nav-visa" hidden>
         <div class="banner" id="visa-disclaimer"></div>
+        <div class="card" style="display:grid;gap:12px">
+          <h2 style="margin:0;font-size:18px" data-i18n="vpAllTitle">비자별 취업 · 아르바이트 가능 범위 한눈에 보기</h2>
+          <div id="vp-all-grid" class="vp-grid"></div>
+        </div>
+        <div class="card" style="display:grid;gap:10px">
+          <h2 style="margin:0;font-size:18px" data-i18n="vpD2TableTitle">D-2 유학생 시간제취업(아르바이트) 허용 시간표</h2>
+          <div class="table-wrap">
+            <table class="e7-table" id="vp-d2-table">
+              <thead>
+                <tr>
+                  <th data-i18n="vpColProg">과정 · 학년</th>
+                  <th data-i18n="vpColLang">한국어 기준</th>
+                  <th data-i18n="vpColLow">미충족(주중)</th>
+                  <th data-i18n="vpColBase">충족(주중)</th>
+                  <th data-i18n="vpColBonus">우대(주중)</th>
+                  <th data-i18n="vpColBreak">주말 · 방학</th>
+                </tr>
+              </thead>
+              <tbody id="vp-d2-tbody"></tbody>
+            </table>
+          </div>
+          <p class="note" data-i18n="vpD2Note">성적 C(2.0)↑ · 동시 최대 2곳 · 반드시 출입국 최종 승인 후 근무 시작 (건설·유흥·배달대행 금지, 제조업 원칙 제한·TOPIK 4급↑ 예외 등 HiKorea·1345 최신 기준 확인)</p>
+        </div>
         <div class="route-list" id="visa-list"></div>
       </section>
 

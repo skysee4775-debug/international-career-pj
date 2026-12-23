@@ -53,6 +53,7 @@
     e7: null,
     interviewData: null,
     resumeGuide: null,
+    visaPerms: null,
     guide: null,
     cl: null,
     runs: null,
@@ -635,6 +636,38 @@
     };
   }
 
+  function renderVisaPermBox(v) {
+    const tr = v?.i18n?.[S.lang] || v?.i18n?.ko;
+    if (!tr) return '';
+    const isOk = !!v.can_work_regular;
+    const allowedHtml = (tr.allowed || []).map((x) => `<li>${esc(x)}</li>`).join('');
+    const restHtml = (tr.restricted || []).map((x) => `<li>${esc(x)}</li>`).join('');
+    return `<div class="vp-box ${isOk ? 'ok' : 'warn'}">
+      <div class="vp-head">
+        <span class="chip visa" style="font-weight:800">${esc(v.code)}</span>
+        <span class="vp-badge ${isOk ? 'ok' : 'no'}">${esc(tr.badge)}</span>
+      </div>
+      <div class="vp-sec"><b>${esc(t('vpAllowed'))}</b><ul>${allowedHtml}</ul></div>
+      <div class="vp-sec"><b>${esc(t('vpParttime'))}</b><div>${esc(tr.parttime || '')}</div></div>
+      <div class="vp-sec"><b>${esc(t('vpRestricted'))}</b><ul>${restHtml}</ul></div>
+    </div>`;
+  }
+
+  function renderD2HoursRows() {
+    const rows = S.visaPerms?.d2_parttime_table || [];
+    return rows.map((r) => {
+      const prog = (S.lang !== 'ko' && r.prog_i18n?.[S.lang]) || r.prog_ko;
+      return `<tr>
+        <td><b>${esc(prog)}</b></td>
+        <td>${esc(r.lang)}</td>
+        <td>${esc(r.low)}</td>
+        <td><b>${esc(r.base)}</b></td>
+        <td>${esc(r.bonus)}</td>
+        <td>${esc(r.break_time)}</td>
+      </tr>`;
+    }).join('');
+  }
+
   function renderProfile() {
     $('#pf-visa').value = S.profile.visa;
     const hdVisa = $('#hd-visa-select');
@@ -656,6 +689,20 @@
     if (S.profile.cats.length) parts.push(`${esc(t('pfCatsSummaryPrefix'))} <b>${S.profile.cats.map(catName).map(esc).join(', ')}</b>`);
     $('#pf-summary').innerHTML = parts.length ? parts.join(' · ') : esc(t('pfSummaryEmpty'));
 
+    const vgHost = $('#pf-visa-guide');
+    if (vgHost) {
+      const vObj = (S.visaPerms?.visas || []).find((x) => x.code === S.profile.visa);
+      if (vObj) {
+        let extra = '';
+        if (vObj.code === 'D-2') {
+          extra = `<div class="table-wrap" style="margin-top:8px"><table class="e7-table" style="min-width:440px"><thead><tr><th>${esc(t('vpColProg'))}</th><th>${esc(t('vpColLang'))}</th><th>${esc(t('vpColLow'))}</th><th>${esc(t('vpColBase'))}</th><th>${esc(t('vpColBonus'))}</th><th>${esc(t('vpColBreak'))}</th></tr></thead><tbody>${renderD2HoursRows()}</tbody></table></div><p class="note" style="margin-top:6px">${esc(t('vpD2Note'))}</p>`;
+        }
+        vgHost.innerHTML = `<div class="note" style="font-weight:700;margin-bottom:6px">${esc(t('vpCardTitle'))}</div>${renderVisaPermBox(vObj)}${extra}`;
+      } else {
+        vgHost.innerHTML = '';
+      }
+    }
+
     const recCodes = new Set();
     if (S.profile.visa === 'D-2') { recCodes.add('D-10'); recCodes.add('E-7'); recCodes.add('F-2-R'); }
     else if (S.profile.visa === 'D-10') { recCodes.add('E-7'); recCodes.add('F-2-R'); }
@@ -670,6 +717,14 @@
 
   // ---------- 4. 비자·정주 노선도 · F-2-R · E-7 ----------
   function renderVisas() {
+    const allGrid = $('#vp-all-grid');
+    if (allGrid && S.visaPerms?.visas) {
+      allGrid.innerHTML = S.visaPerms.visas.map(renderVisaPermBox).join('');
+    }
+    const d2Body = $('#vp-d2-tbody');
+    if (d2Body && S.visaPerms?.d2_parttime_table) {
+      d2Body.innerHTML = renderD2HoursRows();
+    }
     if (!S.visas) return;
     const disc = (S.lang !== 'ko' && S.visas.i18n?.[S.lang]?.disclaimer) || S.visas.disclaimer || '';
     $('#visa-disclaimer').textContent = disc;
@@ -1248,11 +1303,12 @@
     initLangAndTheme();
     bindEvents();
     const fetchJson = (u) => fetch(u, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    const [config, i18n, cats, visas, f2r, e7, interviewData, resumeGuide, guide, cl, brief, runs] = await Promise.all([
+    const [config, i18n, cats, visas, visaPerms, f2r, e7, interviewData, resumeGuide, guide, cl, brief, runs] = await Promise.all([
       fetchJson('config.json'),
       fetchJson('data/i18n.json'),
       fetchJson('data/job_categories.json'),
       fetchJson('data/visa_routes.json'),
+      fetchJson('data/visa_permissions.json'),
       fetchJson('data/f2r_regions.json'),
       fetchJson('data/e7_occupations.json'),
       fetchJson('data/interview_qa.json'),
@@ -1266,6 +1322,7 @@
     if (i18n) S.i18n = i18n;
     if (cats?.categories) S.cats = cats.categories;
     if (visas) S.visas = visas;
+    if (visaPerms) S.visaPerms = visaPerms;
     if (f2r) S.f2r = f2r;
     if (e7) S.e7 = e7;
     if (interviewData) S.interviewData = interviewData;

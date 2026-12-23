@@ -1,4 +1,4 @@
-const CACHE = 'gc-map-v6';
+const CACHE = 'gc-map-v7';
 const SHELL = ['/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest', '/icons/favicon.svg'];
 
 self.addEventListener('install', (e) => {
