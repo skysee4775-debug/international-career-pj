@@ -1,0 +1,351 @@
+{
+  "version": 1,
+  "updated": "2026-12-23",
+  "sections": [
+    {
+      "id": "growth",
+      "title_ko": "성장과정",
+      "i18n": {
+        "ko": {
+          "label": "성장과정",
+          "tip": "본인의 가치관·성실함이 형성된 경험과 한국 유학을 결심한 계기를 연결해 간결하게 적어보세요.",
+          "bullets": [
+            "어린 시절/학창 시절에 배운 태도(책임감, 협업, 꾸준함 등) 1가지",
+            "한국 유학을 선택하고 적응하며 노력한 과정",
+            "그 경험이 지금의 나에게 어떤 힘이 되었는지 한 줄 정리"
+          ]
+        },
+        "en": {
+          "label": "Background & Growth",
+          "tip": "Connect formative experiences that shaped your values with why you chose to study in Korea.",
+          "bullets": [
+            "One core attitude learned growing up (responsibility, teamwork, persistence)",
+            "How you chose Korea and adapted to student life here",
+            "How those experiences shaped you today"
+          ]
+        },
+        "vi": {
+          "label": "Quá trình trưởng thành",
+          "tip": "Kết nối trải nghiệm hình thành giá trị sống của bạn với lý do chọn du học Hàn Quốc.",
+          "bullets": [
+            "Một đức tính rèn luyện từ nhỏ (trách nhiệm, hợp tác, kiên trì)",
+            "Lý do chọn Hàn Quốc và nỗ lực thích nghi",
+            "Điều trải nghiệm đó giúp bạn trưởng thành như thế nào"
+          ]
+        },
+        "zh": {
+          "label": "成长经历",
+          "tip": "将形成个人价值观与认真态度的经历，与选择来韩留学的契机自然衔接。",
+          "bullets": [
+            "从小/求学时期养成的1种态度（责任感、协作、坚持等）",
+            "选择来韩留学并适应生活的努力过程",
+            "这段经历对现在的你有什么帮助"
+          ]
+        },
+        "ja": {
+          "label": "成長過程",
+          "tip": "価値観や誠実さが培われた経験と、韓国留学を決意したきっかけを結びつけて書きます。",
+          "bullets": [
+            "学生時代に身につけた姿勢（責任感・協調性・継続力）1つ",
+            "韓国留学を選び適応するために努力した過程",
+            "その経験が今の自分にどう活きているか"
+          ]
+        },
+        "uz": {
+          "label": "O‘sish va tarbiya yo‘li",
+          "tip": "Qadriyatlaringiz shakllangan tajriba va Koreyada o‘qish qaroringizni bog‘lab yozing.",
+          "bullets": [
+            "Yoshlikdan o‘rgangan 1 ta fazilat (mas’uliyat, jamoaviylik, sabr)",
+            "Koreyani tanlash va moslashish jarayoni",
+            "Bu tajriba hozirgi sizga qanday kuch beradi"
+          ]
+        },
+        "mn": {
+          "label": "Өсөж хөгжсөн түүх",
+          "tip": "Үнэт зүйлээ бүрдүүлсэн туршлагаа Солонгост суралцахаар шийдсэн шалтгаантайгаа холбож бич.",
+          "bullets": [
+            "Өсөх үедээ сурсан 1 хандлага (хариуцлага, багийн ажил, тууштай байдал)",
+            "Солонгосыг сонгож дасан зохицсон үйл явц",
+            "Энэ туршлага өнөөдөр танд хэрхэн тусалж байгаа вэ"
+          ]
+        }
+      }
+    },
+    {
+      "id": "personality",
+      "title_ko": "성격의 장단점",
+      "i18n": {
+        "ko": {
+          "label": "성격의 장단점",
+          "tip": "장점은 직무와 맞는 실제 행동 사례로, 단점은 현재 고치고 있는 구체적 습관과 함께 적으세요.",
+          "bullets": [
+            "장점 1가지 + 실제로 발휘한 짧은 사례",
+            "보완점(단점) 1가지를 솔직하게 작성",
+            "실수·오해를 줄이기 위해 실천 중인 개선 습관"
+          ]
+        },
+        "en": {
+          "label": "Strengths & Weaknesses",
+          "tip": "Support your strength with a real example, and pair your weakness with an active improvement habit.",
+          "bullets": [
+            "1 job-relevant strength + brief example",
+            "1 honest area to improve",
+            "Concrete steps you take to improve it"
+          ]
+        },
+        "vi": {
+          "label": "Ưu và nhược điểm tính cách",
+          "tip": "Chứng minh ưu điểm bằng ví dụ thực tế và nêu cách khắc phục cụ thể cho nhược điểm.",
+          "bullets": [
+            "1 ưu điểm phù hợp công việc + ví dụ ngắn",
+            "1 điểm cần cải thiện trung thực",
+            "Thói quen đang thực hiện để cải thiện"
+          ]
+        },
+        "zh": {
+          "label": "性格优缺点",
+          "tip": "优点搭配真实事例，缺点说明正在采取的具体改进习惯。",
+          "bullets": [
+            "1项适合岗位的优点及简短事例",
+            "1项坦诚的不足之处",
+            "减少失误或误解的实际改进做法"
+          ]
+        },
+        "ja": {
+          "label": "性格の長所・短所",
+          "tip": "長所は実例付きで、短所は改善のために続けている具体的な習慣とセットで書きます。",
+          "bullets": [
+            "仕事に合う長所1つ＋短い実例",
+            "正直な改善点（短所）1つ",
+            "実践中の改善習慣"
+          ]
+        },
+        "uz": {
+          "label": "Xarakterning kuchli va kuchsiz tomonlari",
+          "tip": "Kuchli tomonni misol bilan, kamchilikni tuzatish odati bilan yozing.",
+          "bullets": [
+            "Ishga mos 1 ta kuchli tomon + qisqa misol",
+            "1 ta rost kamchilik",
+            "Uni yaxshilash uchun amaliy odat"
+          ]
+        },
+        "mn": {
+          "label": "Зан чанарын давуу ба сул тал",
+          "tip": "Давуу талаа жишээгээр, сул талаа сайжруулж буй зуршилтайгаа хамт бич.",
+          "bullets": [
+            "Ажилд тохирох 1 давуу тал + товч жишээ",
+            "1 бодит сайжруулах зүйл",
+            "Сайжруулахын тулд хийж буй дадал"
+          ]
+        }
+      }
+    },
+    {
+      "id": "major_career",
+      "title_ko": "전공 및 경력",
+      "i18n": {
+        "ko": {
+          "label": "전공 및 경력",
+          "tip": "전공 수업·실습·프로젝트·아르바이트·자격증 중 지원 직무와 연결되는 경험을 구체적으로 정리하세요.",
+          "bullets": [
+            "배운 전공 지식/도구/장비(또는 자격증·운전면허)",
+            "팀 프로젝트·현장실습·아르바이트에서 맡은 역할과 결과",
+            "한국어·외국어 소통 능력 활용 경험"
+          ]
+        },
+        "en": {
+          "label": "Major & Experience",
+          "tip": "Highlight coursework, labs, projects, part-time work, and certificates relevant to the target role.",
+          "bullets": [
+            "Key major skills, tools, equipment, or licenses",
+            "Your role and results in projects, internships, or part-time jobs",
+            "Times you used Korean or foreign languages practically"
+          ]
+        },
+        "vi": {
+          "label": "Chuyên ngành & Kinh nghiệm",
+          "tip": "Tóm tắt môn học, thực hành, dự án, làm thêm hoặc chứng chỉ liên quan đến vị trí ứng tuyển.",
+          "bullets": [
+            "Kiến thức chuyên ngành, công cụ, chứng chỉ/bằng lái",
+            "Vai trò và kết quả trong dự án, thực tập hoặc làm thêm",
+            "Kinh nghiệm giao tiếp bằng tiếng Hàn/ngoại ngữ"
+          ]
+        },
+        "zh": {
+          "label": "专业与经历",
+          "tip": "整理与应聘岗位相关的专业课程、实习、项目、兼职及证书经历。",
+          "bullets": [
+            "掌握的专业知识、工具、设备或证书/驾照",
+            "在项目、实习或兼职中的职责与成果",
+            "运用韩语或外语沟通的经历"
+          ]
+        },
+        "ja": {
+          "label": "専攻・経歴",
+          "tip": "専攻授業・実習・プロジェクト・アルバイト・資格から応募職種につながる経験を整理します。",
+          "bullets": [
+            "学んだ専門知識・ツール・資格・運転免許",
+            "プロジェクト・実習・バイトでの役割と結果",
+            "韓国語や外国語を活かした経験"
+          ]
+        },
+        "uz": {
+          "label": "Mutaxassislik va tajriba",
+          "tip": "Lavozimga mos fanlar, loyiha, amaliyot, ish va sertifikatlarni aniq yozing.",
+          "bullets": [
+            "Mutaxassislik bilimlari, asboblar yoki sertifikatlar",
+            "Loyiha/amaliyot/ishdagi rol va natija",
+            "Koreys yoki chet tilidan foydalangan tajriba"
+          ]
+        },
+        "mn": {
+          "label": "Мэргэжил ба туршлага",
+          "tip": "Ажилд хамаарах хичээл, дадлага, төсөл, цагийн ажил, гэрчилгээгээ тодорхой бич.",
+          "bullets": [
+            "Сурсан мэдлэг, багаж, гэрчилгээ/жолооны үнэмлэх",
+            "Төсөл, дадлага, ажилд гүйцэтгэсэн үүрэг ба үр дүн",
+            "Солонгос/гадаад хэл ашигласан туршлага"
+          ]
+        }
+      }
+    },
+    {
+      "id": "aspiration",
+      "title_ko": "지원자 포부",
+      "i18n": {
+        "ko": {
+          "label": "지원자 포부",
+          "tip": "왜 이 회사·직무에서 일하고 싶은지, 어떤 태도로 회사에 기여하고 싶은지 현실적으로 표현하세요.",
+          "bullets": [
+            "해당 기업·산업에 관심을 가진 구체적 이유",
+            "내 강점(성실함·외국어·전공 등)으로 기여할 부분",
+            "장기적으로 신뢰받는 구성원이 되겠다는 다짐"
+          ]
+        },
+        "en": {
+          "label": "Aspiration / Motivation",
+          "tip": "Explain why you want this company and role, and how you realistically plan to contribute.",
+          "bullets": [
+            "Specific reason for your interest in the company/industry",
+            "How your strengths (reliability, languages, major) add value",
+            "Commitment to becoming a trusted team member"
+          ]
+        },
+        "vi": {
+          "label": "Nguyện vọng & Lý do ứng tuyển",
+          "tip": "Nêu rõ lý do chọn công ty/vị trí và cách bạn đóng góp thực tế.",
+          "bullets": [
+            "Lý do cụ thể quan tâm đến công ty/ngành",
+            "Điểm mạnh (chăm chỉ, ngoại ngữ, chuyên ngành) giúp ích gì",
+            "Cam kết trở thành nhân viên đáng tin cậy"
+          ]
+        },
+        "zh": {
+          "label": "应聘抱负",
+          "tip": "务实表达选择该公司与岗位的原因，以及希望贡献的价值与态度。",
+          "bullets": [
+            "关注该企业/行业的具体原因",
+            "用自身优势（认真、语言、专业）创造的价值",
+            "成为值得信赖团队成员的决心"
+          ]
+        },
+        "ja": {
+          "label": "志望動機・抱負",
+          "tip": "なぜこの企業・職種なのか、どんな姿勢で貢献したいかを現実的に書きます。",
+          "bullets": [
+            "企業・業界に関心を持った具体的な理由",
+            "強み（誠実さ・語学・専攻など）で貢献できる点",
+            "長期的に信頼される社員になる決意"
+          ]
+        },
+        "uz": {
+          "label": "Maqsad va intilish",
+          "tip": "Nega aynan shu kompaniya/lavozimni tanlaganingizni va qanday hissa qo‘shishingizni yozing.",
+          "bullets": [
+            "Kompaniya yoki sohaga qiziqish sababi",
+            "Kuchli tomonlaringiz bilan beradigan foydangiz",
+            "Ishonchli xodim bo‘lish niyati"
+          ]
+        },
+        "mn": {
+          "label": "Өргөдөл гаргагчийн зорилго",
+          "tip": "Яагаад энэ компани/ажлыг сонгосон болон хэрхэн хувь нэмэр оруулахаа бодитой бич.",
+          "bullets": [
+            "Компани/салбарыг сонирхсон тодорхой шалтгаан",
+            "Давуу талаараа (нягт нямбай, хэл, мэргэжил) оруулах хувь нэмэр",
+            "Итгэлтэй ажилтан болох амлалт"
+          ]
+        }
+      }
+    },
+    {
+      "id": "plan",
+      "title_ko": "채용 후 활동계획",
+      "i18n": {
+        "ko": {
+          "label": "채용 후 활동계획",
+          "tip": "입사 초기(적응) → 중기(업무 숙달) → 장기(성장·정주) 단계별로 실행 계획을 적으면 설득력이 높습니다.",
+          "bullets": [
+            "입사 후 3~6개월: 업무 매뉴얼·안전수칙·한국어 용어 습득",
+            "1~2년차: 담당 업무의 정확한 수행과 팀 내 협업 강화",
+            "장기: 관련 자격증·TOPIK/KIIP 향상 및 장기 근속·정주"
+          ]
+        },
+        "en": {
+          "label": "Post-Hiring Action Plan",
+          "tip": "Break down realistic goals into short-term (onboarding), mid-term (mastery), and long-term (growth).",
+          "bullets": [
+            "First 3–6 months: learn workflows, safety rules, and job Korean",
+            "Years 1–2: deliver reliable results and strengthen teamwork",
+            "Long-term: upgrade certificates/TOPIK/KIIP and grow with the company"
+          ]
+        },
+        "vi": {
+          "label": "Kế hoạch làm việc sau tuyển dụng",
+          "tip": "Chia kế hoạch theo ngắn hạn (làm quen) → trung hạn (thành thạo) → dài hạn (gắn bó).",
+          "bullets": [
+            "3–6 tháng đầu: học quy trình, an toàn lao động và từ vựng tiếng Hàn",
+            "1–2 năm: làm việc chính xác và phối hợp tốt với nhóm",
+            "Dài hạn: nâng cao chứng chỉ, TOPIK/KIIP và gắn bó lâu dài"
+          ]
+        },
+        "zh": {
+          "label": "入职后工作计划",
+          "tip": "按短期（适应）→中期（熟练）→长期（成长定居）分阶段写出可执行计划。",
+          "bullets": [
+            "入职3~6个月：熟悉流程、安全规范与岗位韩语",
+            "1~2年：准确完成本职工作并加强团队协作",
+            "长期：提升证书与TOPIK/KIIP水平并长期稳定发展"
+          ]
+        },
+        "ja": {
+          "label": "入社後の活動計画",
+          "tip": "短期（適応）→中期（習熟）→長期（成長・定着）の3段階で書くと説得力が増します。",
+          "bullets": [
+            "入社3〜6か月：業務手順・安全規則・専門用語の習得",
+            "1〜2年目：担当業務を正確に遂行しチーム連携を強化",
+            "長期：資格・TOPIK/KIIP向上と長期勤続・定着"
+          ]
+        },
+        "uz": {
+          "label": "Ishga kirgandan keyingi reja",
+          "tip": "Qisqa (moslashish), o‘rta (o‘zlashtirish) va uzoq muddatli (o‘sish) bosqichlarda yozing.",
+          "bullets": [
+            "Dastlabki 3–6 oy: tartib, xavfsizlik va soha atamalarini o‘rganish",
+            "1–2 yil: vazifani aniq bajarish va jamoa bilan hamkorlik",
+            "Uzoq muddat: sertifikat/TOPIK/KIIP oshirish va barqaror ishlash"
+          ]
+        },
+        "mn": {
+          "label": "Ажилд орсны дараах төлөвлөгөө",
+          "tip": "Богино (дасан зохицох), дунд (эзэмших), урт (өсөх) гэж 3 үе шатаар бичвэл тодорхой болно.",
+          "bullets": [
+            "Эхний 3–6 сар: ажлын журам, аюулгүй байдал, мэргэжлийн үг хэллэг сурах",
+            "1–2 жил: үүргээ алдаагүй гүйцэтгэж багтайгаа нягт хамтрах",
+            "Урт хугацаанд: гэрчилгээ/TOPIK/KIIP ахиулж тогтвортой ажиллах"
+          ]
+        }
+      }
+    }
+  ]
+}

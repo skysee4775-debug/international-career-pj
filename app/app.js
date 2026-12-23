@@ -34,7 +34,14 @@
     'TOPIK 3급↑': 3,
     'TOPIK 1~2급↑': 1,
   };
-  const EMPTY_RESUME = { name: '', nat: '', visa: '', grad: '', major: '', lang: '', license: '', exp: '' };
+  const EMPTY_RESUME = {
+    name_ko: '', name_en: '', nat: '', visa: '', univ: '', dept: '',
+    phone: '', contact: '', email: '', sign_date: '',
+    edu_type: '', credits: '', gpa: '', enter_date: '', grad_date: '',
+    korean: '', english: '', driver: '', cert: '', award: '',
+    growth: '', personality: '', major_career: '', aspiration: '', plan: '',
+  };
+  const COVER_KEYS = ['growth', 'personality', 'major_career', 'aspiration', 'plan'];
 
   const S = {
     lang: 'ko',
@@ -45,6 +52,7 @@
     f2r: null,
     e7: null,
     interviewData: null,
+    resumeGuide: null,
     guide: null,
     cl: null,
     runs: null,
@@ -67,6 +75,8 @@
     checklist: new Set(),
     profile: { visa: '', topik: '', area: '', cats: [] },
     resume: { ...EMPTY_RESUME },
+    // 민감정보(외국인등록번호·여권번호·증명사진)는 메모리에만 보관하고 저장/백업하지 않음
+    resumeEphemeral: { arcNo: '', passportNo: '', photo: '' },
     interview: {},
     f2rQuery: '',
     f2rProv: '',
@@ -162,7 +172,19 @@
       const ck = JSON.parse(localStorage.getItem(KEYS.checklist) || '[]');
       if (Array.isArray(ck)) S.checklist = new Set(ck.map(String));
       const rs = JSON.parse(localStorage.getItem(KEYS.resume) || 'null');
-      if (rs && typeof rs === 'object') S.resume = { ...EMPTY_RESUME, ...rs };
+      if (rs && typeof rs === 'object') {
+        const migrated = { ...EMPTY_RESUME, ...rs };
+        // Migrate legacy v1.0 resume fields if present
+        if (rs.name && !migrated.name_ko) migrated.name_ko = rs.name;
+        if (rs.major && !migrated.dept) migrated.dept = rs.major;
+        if (rs.grad && !migrated.grad_date) migrated.grad_date = rs.grad;
+        if (rs.lang && !migrated.korean) migrated.korean = rs.lang;
+        if (rs.license && !migrated.cert) migrated.cert = rs.license;
+        if (rs.exp && !migrated.major_career) migrated.major_career = rs.exp;
+        // Strip any accidentally present sensitive fields
+        delete migrated.arcNo; delete migrated.passportNo; delete migrated.photo;
+        S.resume = migrated;
+      }
       const iq = JSON.parse(localStorage.getItem(KEYS.interview) || '{}');
       if (iq && typeof iq === 'object' && !Array.isArray(iq)) S.interview = iq;
     } catch { /* ignore storage errors */ }
@@ -698,31 +720,163 @@
     </tr>`).join('');
   }
 
-  // ---------- 5. 이력서 빌더 · 면접 연습장 · 가이드 ----------
+  // ---------- 5. 외국인 유학생 이력서·자기소개서(A4 2페이지) · 면접 · 가이드 ----------
+  function formatKrDate(iso) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(String(iso || ''))) {
+      const [y, m, d] = iso.split('-');
+      return `${y}년  ${Number(m)}월  ${Number(d)}일`;
+    }
+    const [y] = getKstTodayIso().split('-');
+    return `${y}년     월     일`;
+  }
+
   function buildResumeText() {
     const r = S.resume;
-    const lines = [];
-    const header = [r.name, r.nat ? `(${r.nat})` : ''].filter(Boolean).join(' ');
-    if (header) lines.push(`[지원자 요약] ${header}`);
-    else lines.push('[지원자 요약]');
-    if (r.visa) lines.push(`• 체류자격(비자): ${r.visa}`);
-    if (r.grad || r.major) lines.push(`• 학력/전공: ${[r.grad, r.major].filter(Boolean).join(' / ')}`);
-    if (r.lang) lines.push(`• 어학(TOPIK/KIIP): ${r.lang}`);
-    if (r.license) lines.push(`• 자격증/운전면허: ${r.license}`);
-    if (r.exp.trim()) {
-      lines.push('');
-      lines.push('[핵심 경험]');
-      r.exp.trim().split(/\r?\n/).filter(Boolean).forEach((ln) => lines.push(`- ${ln.replace(/^[-•]\s*/, '')}`));
-    }
+    const lines = [
+      '=== 이력서(외국인 유학생) ===',
+      `한글성명(KN): ${r.name_ko}`,
+      `영문성명(EN): ${r.name_en}`,
+      `국적: ${r.nat}`,
+      `현재 비자종류: ${r.visa}`,
+      `대학교명: ${r.univ}`,
+      `학과 전공: ${r.dept}`,
+      `핸드폰: ${r.phone}`,
+      `관계자연락처: ${r.contact}`,
+      `Email: ${r.email}`,
+      `학력구분: ${r.edu_type} / 취득학점: ${r.credits} / 평균학점: ${r.gpa}`,
+      `입학 년/월/일: ${r.enter_date} / 졸업 년/월/일: ${r.grad_date}`,
+      `한국어 역량: ${r.korean}`,
+      `영어 역량: ${r.english}`,
+      `운전면허취득여부: ${r.driver}`,
+      `기술 자격증: ${r.cert}`,
+      `수상내역: ${r.award}`,
+      '',
+      '=== 자기소개서 ===',
+    ];
+    const sections = S.resumeGuide?.sections || [
+      { id: 'growth', title_ko: '성장과정' },
+      { id: 'personality', title_ko: '성격의 장단점' },
+      { id: 'major_career', title_ko: '전공 및 경력' },
+      { id: 'aspiration', title_ko: '지원자 포부' },
+      { id: 'plan', title_ko: '채용 후 활동계획' },
+    ];
+    sections.forEach((s) => {
+      lines.push(`\n[${s.title_ko}]`);
+      lines.push(String(r[s.id] || '').trim());
+    });
     return lines.join('\n');
   }
 
+  function renderResumeSheet() {
+    const r = S.resume;
+    const ep = S.resumeEphemeral;
+    const safePhoto = ep.photo && /^data:image\//i.test(ep.photo) ? ep.photo : '';
+    const photoHtml = safePhoto
+      ? `<img src="${esc(safePhoto)}" alt="증명사진">`
+      : `사진<br>(인쇄 전용)`;
+    const signName = r.name_ko || r.name_en || '';
+    const dateLine = formatKrDate(r.sign_date);
+    const refTxt = '증빙서류 참조';
+
+    const page1 = `
+      <div class="a4-page">
+        <h2 class="a4-title">이력서(외국인 유학생)</h2>
+        <table class="a4-table">
+          <tbody>
+            <tr><th>한글성명(KN)</th><td>${esc(r.name_ko)}</td><td class="a4-photo" rowspan="7">${photoHtml}</td></tr>
+            <tr><th>영문성명(EN)</th><td>${esc(r.name_en)}</td></tr>
+            <tr><th>외국인등록번호</th><td>${esc(ep.arcNo)}</td></tr>
+            <tr><th>여권번호</th><td>${esc(ep.passportNo)}</td></tr>
+            <tr><th>국적</th><td>${esc(r.nat)}</td></tr>
+            <tr><th>현재 비자종류</th><td>${esc(r.visa)}</td></tr>
+            <tr><th>대학교명</th><td>${esc(r.univ)}</td></tr>
+            <tr><th>학과 전공</th><td colspan="2">${esc(r.dept)}</td></tr>
+            <tr><th>핸드폰</th><td colspan="2">${esc(r.phone)}</td></tr>
+            <tr><th>관계자연락처</th><td colspan="2">${esc(r.contact)}</td></tr>
+            <tr><th>Email</th><td colspan="2">${esc(r.email)}</td></tr>
+            <tr><th>학력구분</th><td>${esc(r.edu_type)}</td><td class="a4-ref">${refTxt}</td></tr>
+            <tr><th>취득학점</th><td>${esc(r.credits)}</td><td class="a4-ref">${refTxt}</td></tr>
+            <tr><th>평균학점</th><td>${esc(r.gpa)}</td><td class="a4-ref">${refTxt}</td></tr>
+            <tr><th>입학 년/월/일</th><td>${esc(r.enter_date)}</td><td class="a4-ref">${refTxt}</td></tr>
+            <tr><th>졸업 년/월/일</th><td>${esc(r.grad_date)}</td><td class="a4-ref">${refTxt}</td></tr>
+          </tbody>
+        </table>
+        <table class="a4-table">
+          <tbody>
+            <tr><th>한국어 역량</th><td>${esc(r.korean)}</td><td class="a4-ref">${refTxt}</td></tr>
+            <tr><th>영어 역량</th><td>${esc(r.english)}</td><td class="a4-ref">${refTxt}</td></tr>
+            <tr><th>운전면허취득여부</th><td>${esc(r.driver)}</td><td class="a4-ref">${refTxt}</td></tr>
+            <tr><th>기술 자격증</th><td>${esc(r.cert)}</td><td class="a4-ref">${refTxt}</td></tr>
+            <tr><th>수상내역</th><td>${esc(r.award)}</td><td class="a4-ref">${refTxt}</td></tr>
+          </tbody>
+        </table>
+        <div class="a4-decl">
+          <p>위 내용은 일체의 거짓이 없음 작성하여 제출함을 증명합니다.</p>
+          <p>${esc(dateLine)}</p>
+          <div class="a4-decl-sign">지원자 : &nbsp;&nbsp;${esc(signName)}&nbsp;&nbsp;&nbsp;&nbsp;(인 or 서명)</div>
+        </div>
+      </div>`;
+
+    const sections = S.resumeGuide?.sections || [
+      { id: 'growth', title_ko: '성장과정' },
+      { id: 'personality', title_ko: '성격의 장단점' },
+      { id: 'major_career', title_ko: '전공 및 경력' },
+      { id: 'aspiration', title_ko: '지원자 포부' },
+      { id: 'plan', title_ko: '채용 후 활동계획' },
+    ];
+    const page2 = `
+      <div class="a4-page a4-page-break">
+        <table class="a4-cover-top">
+          <tbody>
+            <tr><th>한글성명(KN) :</th><td>${esc(r.name_ko)}</td></tr>
+            <tr><th>영문성명(EN) :</th><td>${esc(r.name_en)}</td></tr>
+          </tbody>
+        </table>
+        <table class="a4-cover-table">
+          <tbody>
+            ${sections.map((s) => `<tr><th>${esc(s.title_ko)}</th><td>${esc(r[s.id] || '')}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+
+    $('#resume-print-area').innerHTML = page1 + page2;
+  }
+
+  function renderCoverInputs() {
+    const host = $('#rs-cover-inputs');
+    if (!host) return;
+    const sections = S.resumeGuide?.sections || COVER_KEYS.map((id) => ({ id, title_ko: id, i18n: {} }));
+    host.innerHTML = sections.map((s) => {
+      const tr = s.i18n?.[S.lang] || s.i18n?.ko || {};
+      const val = String(S.resume[s.id] || '');
+      const label = S.lang !== 'ko' && tr.label ? `${s.title_ko} (${tr.label})` : s.title_ko;
+      const bullets = Array.isArray(tr.bullets) && tr.bullets.length
+        ? `<ul class="note" style="margin:0;padding-left:18px">${tr.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : '';
+      return `<div class="rs-cv-item">
+        <div class="rs-cv-head">
+          <b>${esc(label)}</b>
+          <span class="chip" id="rs-cnt-${esc(s.id)}">${esc(tFmt('rsCharCount', { n: val.length }))}</span>
+        </div>
+        ${tr.tip ? `<div class="note">${esc(tr.tip)}</div>` : ''}
+        ${bullets}
+        <textarea data-rs="${esc(s.id)}" placeholder="${esc(s.title_ko)}">${esc(val)}</textarea>
+      </div>`;
+    }).join('');
+  }
+
   function renderResume() {
-    ['name', 'nat', 'visa', 'grad', 'major', 'lang', 'license', 'exp'].forEach((k) => {
-      const el = $(`#rs-${k}`);
-      if (el && document.activeElement !== el) el.value = S.resume[k] || '';
+    document.querySelectorAll('#resume-card [data-rs]').forEach((el) => {
+      const k = el.dataset.rs;
+      if (document.activeElement !== el && !el.closest('#rs-cover-inputs')) {
+        el.value = S.resume[k] || '';
+      }
     });
-    $('#resume-print-area').textContent = buildResumeText();
+    const arcEl = $('#rs-arcNo');
+    const passEl = $('#rs-passportNo');
+    if (arcEl && document.activeElement !== arcEl) arcEl.value = S.resumeEphemeral.arcNo;
+    if (passEl && document.activeElement !== passEl) passEl.value = S.resumeEphemeral.passportNo;
+    renderCoverInputs();
+    renderResumeSheet();
   }
 
   function renderInterview() {
@@ -958,7 +1112,11 @@
           if (Array.isArray(d.saved)) S.saved = new Set(d.saved.map(String));
           if (d.apps && typeof d.apps === 'object' && !Array.isArray(d.apps)) S.apps = d.apps;
           if (Array.isArray(d.checklist)) S.checklist = new Set(d.checklist.map(String));
-          if (d.resume && typeof d.resume === 'object') S.resume = { ...EMPTY_RESUME, ...d.resume };
+          if (d.resume && typeof d.resume === 'object') {
+            const cleaned = { ...EMPTY_RESUME, ...d.resume };
+            delete cleaned.arcNo; delete cleaned.passportNo; delete cleaned.photo;
+            S.resume = cleaned;
+          }
           if (d.interview && typeof d.interview === 'object' && !Array.isArray(d.interview)) S.interview = d.interview;
           saveProfile(); saveSaved(); saveApps(); saveChecklist(); saveResume(); saveInterview();
           renderAll();
@@ -985,14 +1143,52 @@
     };
     $('#e7-cat').onchange = (e) => { S.e7Cat = e.target.value; renderE7(); };
 
-    // Resume builder
-    ['name', 'nat', 'visa', 'grad', 'major', 'lang', 'license', 'exp'].forEach((k) => {
-      const el = $(`#rs-${k}`);
-      if (el) el.oninput = (e) => { S.resume[k] = e.target.value; saveResume(); $('#resume-print-area').textContent = buildResumeText(); };
+    // Resume & cover letter builder (official A4 2-page form)
+    $('#resume-card').addEventListener('input', (e) => {
+      const id = e.target.id;
+      if (id === 'rs-arcNo') { S.resumeEphemeral.arcNo = e.target.value; renderResumeSheet(); return; }
+      if (id === 'rs-passportNo') { S.resumeEphemeral.passportNo = e.target.value; renderResumeSheet(); return; }
+      const k = e.target.dataset?.rs;
+      if (!k) return;
+      S.resume[k] = e.target.value;
+      saveResume();
+      const cntEl = $(`#rs-cnt-${k}`);
+      if (cntEl) cntEl.textContent = tFmt('rsCharCount', { n: e.target.value.length });
+      renderResumeSheet();
     });
+    $('#rs-photo-file').onchange = (e) => {
+      const f = e.target.files?.[0];
+      if (!f || !String(f.type || '').startsWith('image/')) return;
+      const r = new FileReader();
+      r.onload = () => {
+        S.resumeEphemeral.photo = String(r.result || '');
+        renderResumeSheet();
+      };
+      r.readAsDataURL(f);
+    };
+    $('#rs-photo-clear').onclick = () => {
+      S.resumeEphemeral.photo = '';
+      $('#rs-photo-file').value = '';
+      renderResumeSheet();
+    };
+    $('#rs-sync-profile').onclick = () => {
+      if (S.profile.visa) S.resume.visa = S.profile.visa;
+      if (S.profile.topik !== '') {
+        S.resume.korean = S.profile.topik === '0' ? 'TOPIK 준비 중' : `TOPIK ${S.profile.topik}급`;
+      }
+      saveResume();
+      renderResume();
+      showToast('#rs-toast', t('rsSyncedProfile'));
+    };
     $('#rs-copy').onclick = () => copyText(buildResumeText(), '#rs-toast');
     $('#rs-print').onclick = () => window.print();
-    $('#rs-reset').onclick = () => { S.resume = { ...EMPTY_RESUME }; saveResume(); renderResume(); };
+    $('#rs-reset').onclick = () => {
+      S.resume = { ...EMPTY_RESUME };
+      S.resumeEphemeral = { arcNo: '', passportNo: '', photo: '' };
+      $('#rs-photo-file').value = '';
+      saveResume();
+      renderResume();
+    };
 
     // Interview workbook
     $('#iq-list').addEventListener('input', (e) => {
@@ -1021,7 +1217,7 @@
     initLangAndTheme();
     bindEvents();
     const fetchJson = (u) => fetch(u, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    const [config, i18n, cats, visas, f2r, e7, interviewData, guide, cl, brief, runs] = await Promise.all([
+    const [config, i18n, cats, visas, f2r, e7, interviewData, resumeGuide, guide, cl, brief, runs] = await Promise.all([
       fetchJson('config.json'),
       fetchJson('data/i18n.json'),
       fetchJson('data/job_categories.json'),
@@ -1029,6 +1225,7 @@
       fetchJson('data/f2r_regions.json'),
       fetchJson('data/e7_occupations.json'),
       fetchJson('data/interview_qa.json'),
+      fetchJson('data/resume_guide.json'),
       fetchJson('data/prep_guide.json'),
       fetchJson('data/changelog.json'),
       fetchJson('data.json'),
@@ -1041,6 +1238,7 @@
     if (f2r) S.f2r = f2r;
     if (e7) S.e7 = e7;
     if (interviewData) S.interviewData = interviewData;
+    if (resumeGuide) S.resumeGuide = resumeGuide;
     if (guide) S.guide = guide;
     if (cl) S.cl = cl;
     if (brief) S.brief = brief;

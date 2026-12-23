@@ -103,6 +103,17 @@ for (const q of iq.questions) {
 }
 console.log(`interview_qa OK: ${iq.questions.length} questions x 7 langs`);
 
+// 7b. resume_guide.json (official 5 cover letter prompts)
+const rg = parsed['app/data/resume_guide.json'];
+assert(Array.isArray(rg.sections) && rg.sections.length === 5, 'resume_guide expected 5 sections');
+for (const s of rg.sections) {
+  for (const l of LANGS) {
+    const tr = s.i18n?.[l];
+    assert(tr && tr.label && tr.tip && Array.isArray(tr.bullets) && tr.bullets.length > 0, `resume_guide mismatch: ${s.id}.${l}`);
+  }
+}
+console.log(`resume_guide OK: ${rg.sections.length} sections x 7 langs`);
+
 // 8. prep_guide.json
 const pg = parsed['app/data/prep_guide.json'];
 assert(pg.sites.length === 9, `prep_guide expected 9 sites, got ${pg.sites.length}`);

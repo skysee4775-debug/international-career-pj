@@ -213,32 +213,77 @@
 
     <!-- 5. 취업 준비 · 가이드 -->
     <section class="panel" id="p-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
-      <!-- 한국식 이력서 상단·요약 빌더 -->
-      <div class="card" id="resume-card" style="display:grid;gap:12px">
+      <!-- 외국인 유학생 이력서 · 자기소개서 작성기 (A4 2페이지) -->
+      <div class="card" id="resume-card" style="display:grid;gap:14px">
         <div class="sec-head no-print">
           <div>
-            <h2 data-i18n="rsTitle">한국식 이력서 상단 · 경험 요약 빌더</h2>
-            <p class="note" data-i18n="rsDesc">이력서 상단에 넣을 핵심 정보와 경험 3줄을 정리해 복사하거나 PDF로 인쇄하세요. (브라우저 로컬 저장)</p>
+            <h2 data-i18n="rsTitle">외국인 유학생 이력서 · 자기소개서 작성기 (A4 2페이지)</h2>
+            <p class="note" data-i18n="rsDesc">이력서(1페이지)와 자기소개서(2페이지) 양식을 작성해 복사하거나 A4 PDF로 인쇄하세요.</p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button type="button" class="sbtn" id="rs-sync-profile" data-i18n="rsSyncProfile">내 진단 정보 불러오기</button>
             <button type="button" class="btn" id="rs-copy" data-i18n="rsCopy">정리본 복사</button>
             <button type="button" class="sbtn" id="rs-print" data-i18n="rsPrint">인쇄 / PDF 저장</button>
-            <button type="button" class="sbtn" id="rs-reset" data-i18n="rsReset">내용 초기화</button>
+            <button type="button" class="sbtn danger" id="rs-reset" data-i18n="rsReset">내용 초기화</button>
           </div>
         </div>
+        <div class="banner no-print" data-i18n="rsSensitiveNote">개인정보 보호: 외국인등록번호·여권번호·증명사진은 현재 화면/인쇄용으로만 사용되며 브라우저(localStorage)나 백업 JSON에 저장되지 않습니다.</div>
         <div id="rs-toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
-        <div class="rs-grid no-print">
-          <div class="fld"><label for="rs-name" data-i18n="rsName">이름 (또는 영문명)</label><input id="rs-name" type="text"></div>
-          <div class="fld"><label for="rs-nat" data-i18n="rsNat">국적</label><input id="rs-nat" type="text"></div>
-          <div class="fld"><label for="rs-visa" data-i18n="rsVisa">현재 비자 · 만료일</label><input id="rs-visa" type="text"></div>
-          <div class="fld"><label for="rs-grad" data-i18n="rsGrad">학교 · 졸업(예정)일</label><input id="rs-grad" type="text"></div>
-          <div class="fld"><label for="rs-major" data-i18n="rsMajor">전공</label><input id="rs-major" type="text"></div>
-          <div class="fld"><label for="rs-lang" data-i18n="rsLang">TOPIK / KIIP / 외국어</label><input id="rs-lang" type="text"></div>
-          <div class="fld" style="grid-column:1/-1"><label for="rs-license" data-i18n="rsLicense">자격증 · 운전면허</label><input id="rs-license" type="text"></div>
-          <div class="fld" style="grid-column:1/-1"><label for="rs-exp" data-i18n="rsExp">핵심 경험 3줄 (프로젝트·알바·실습)</label><textarea id="rs-exp"></textarea></div>
+
+        <div class="rs-block no-print">
+          <h3 class="rs-sub" data-i18n="rsSecBasic">1. 인적 · 비자 · 연락처</h3>
+          <div class="rs-grid">
+            <div class="fld"><label for="rs-name_ko" data-i18n="rsNameKo">한글성명 (KN)</label><input id="rs-name_ko" data-rs="name_ko" type="text"></div>
+            <div class="fld"><label for="rs-name_en" data-i18n="rsNameEn">영문성명 (EN)</label><input id="rs-name_en" data-rs="name_en" type="text"></div>
+            <div class="fld"><label for="rs-arcNo" data-i18n="rsArcNo">외국인등록번호 (미저장)</label><input id="rs-arcNo" type="text" autocomplete="off" placeholder="인쇄용 · 브라우저 미저장"></div>
+            <div class="fld"><label for="rs-passportNo" data-i18n="rsPassportNo">여권번호 (미저장)</label><input id="rs-passportNo" type="text" autocomplete="off" placeholder="인쇄용 · 브라우저 미저장"></div>
+            <div class="fld"><label for="rs-nat" data-i18n="rsNat">국적</label><input id="rs-nat" data-rs="nat" type="text"></div>
+            <div class="fld"><label for="rs-visa" data-i18n="rsVisa">현재 비자종류</label><input id="rs-visa" data-rs="visa" type="text" placeholder="예: D-2-2 / D-10"></div>
+            <div class="fld"><label for="rs-univ" data-i18n="rsUniv">대학교명</label><input id="rs-univ" data-rs="univ" type="text"></div>
+            <div class="fld"><label for="rs-dept" data-i18n="rsDept">학과 전공</label><input id="rs-dept" data-rs="dept" type="text"></div>
+            <div class="fld"><label for="rs-phone" data-i18n="rsPhone">핸드폰</label><input id="rs-phone" data-rs="phone" type="tel"></div>
+            <div class="fld"><label for="rs-contact" data-i18n="rsContact">관계자연락처</label><input id="rs-contact" data-rs="contact" type="text"></div>
+            <div class="fld"><label for="rs-email" data-i18n="rsEmail">Email</label><input id="rs-email" data-rs="email" type="email"></div>
+            <div class="fld"><label for="rs-sign_date" data-i18n="rsSignDate">작성일</label><input id="rs-sign_date" data-rs="sign_date" type="date"></div>
+            <div class="fld" style="grid-column:1/-1">
+              <label data-i18n="rsPhoto">증명사진 선택 (인쇄 전용)</label>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+                <input id="rs-photo-file" type="file" accept="image/*" style="max-width:280px">
+                <button type="button" class="sbtn" id="rs-photo-clear" data-i18n="rsPhotoClear">사진 지우기</button>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="no-print" style="font-size:13px;font-weight:700;color:var(--muted)" data-i18n="rsPreview">복사용 한국어 정리본</div>
-        <pre id="resume-print-area" class="rs-preview"></pre>
+
+        <div class="rs-block no-print">
+          <h3 class="rs-sub" data-i18n="rsSecEdu">2. 학력 (우측 증빙서류 참조 표시)</h3>
+          <div class="rs-grid">
+            <div class="fld"><label for="rs-edu_type" data-i18n="rsEduType">학력구분</label><input id="rs-edu_type" data-rs="edu_type" type="text" placeholder="예: 전문학사 / 학사 / 석사 (재학·졸업예정)"></div>
+            <div class="fld"><label for="rs-credits" data-i18n="rsCredits">취득학점</label><input id="rs-credits" data-rs="credits" type="text" placeholder="예: 72학점"></div>
+            <div class="fld"><label for="rs-gpa" data-i18n="rsGpa">평균학점</label><input id="rs-gpa" data-rs="gpa" type="text" placeholder="예: 3.8 / 4.5"></div>
+            <div class="fld"><label for="rs-enter_date" data-i18n="rsEnterDate">입학 년/월/일</label><input id="rs-enter_date" data-rs="enter_date" type="text" placeholder="예: 2024.03.02"></div>
+            <div class="fld"><label for="rs-grad_date" data-i18n="rsGradDate">졸업 년/월/일</label><input id="rs-grad_date" data-rs="grad_date" type="text" placeholder="예: 2027.02.18 (예정)"></div>
+          </div>
+        </div>
+
+        <div class="rs-block no-print">
+          <h3 class="rs-sub" data-i18n="rsSecSkill">3. 역량 · 자격 · 수상 (우측 증빙서류 참조 표시)</h3>
+          <div class="rs-grid">
+            <div class="fld"><label for="rs-korean" data-i18n="rsKorean">한국어 역량</label><input id="rs-korean" data-rs="korean" type="text" placeholder="예: TOPIK 4급 / KIIP 4단계"></div>
+            <div class="fld"><label for="rs-english" data-i18n="rsEnglish">영어 역량</label><input id="rs-english" data-rs="english" type="text" placeholder="예: 일상회화 / TOEIC 750"></div>
+            <div class="fld"><label for="rs-driver" data-i18n="rsDriver">운전면허취득여부</label><input id="rs-driver" data-rs="driver" type="text" placeholder="예: 1종 보통 / 2종 보통 / 없음"></div>
+            <div class="fld"><label for="rs-cert" data-i18n="rsCert">기술 자격증</label><input id="rs-cert" data-rs="cert" type="text" placeholder="예: 지게차운전기능사, 자동차정비기능사"></div>
+            <div class="fld" style="grid-column:1/-1"><label for="rs-award" data-i18n="rsAward">수상내역</label><input id="rs-award" data-rs="award" type="text"></div>
+          </div>
+        </div>
+
+        <div class="rs-block no-print">
+          <h3 class="rs-sub" data-i18n="rsSecCover">4. 자기소개서 (2페이지 · 5개 문항)</h3>
+          <div id="rs-cover-inputs" style="display:grid;gap:10px"></div>
+        </div>
+
+        <div class="no-print" style="font-size:13.5px;font-weight:700;color:var(--muted)" data-i18n="rsPreviewSheet">A4 2페이지 공식 양식 미리보기</div>
+        <div id="resume-print-area" class="a4-wrap"></div>
       </div>
 
       <!-- 면접 질문 연습장 -->
