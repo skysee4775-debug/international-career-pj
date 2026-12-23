@@ -284,13 +284,35 @@
     };
   }
 
-  function showTab(tabId) {
-    document.querySelectorAll('nav.tabs button').forEach((b) => {
-      const on = b.id === tabId;
+  const VIEW_ALIAS = {
+    'tab-jobs': 'p-jobs',
+    'tab-tracker': 'p-tracker',
+    'tab-profile': 'p-profile',
+    'tab-visa': 'p-visa',
+    'tab-guide': 'p-prep',
+  };
+
+  function setDrawerOpen(open) {
+    const sb = $('#sidebar');
+    const bd = $('#sb-backdrop');
+    const btn = $('#sb-open');
+    if (!sb || !bd || !btn) return;
+    sb.classList.toggle('open', !!open);
+    bd.hidden = !open;
+    btn.setAttribute('aria-expanded', String(!!open));
+  }
+
+  function showTab(tabOrViewId) {
+    const viewId = VIEW_ALIAS[tabOrViewId] || tabOrViewId;
+    document.querySelectorAll('.sb-item[data-view]').forEach((b) => {
+      const on = b.dataset.view === viewId;
       b.setAttribute('aria-selected', String(on));
-      const p = document.getElementById(b.getAttribute('aria-controls'));
+      if (on) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+      const p = document.getElementById(b.dataset.view);
       if (p) p.hidden = !on;
     });
+    setDrawerOpen(false);
   }
 
   function openVisaRoute(code) {
@@ -369,6 +391,14 @@
       if (S.brief.next_run) meta += tFmt('metaNextPart', { next: S.brief.next_run });
     }
     $('#jobs-meta').textContent = meta;
+    const opsPill = $('#ops-pill');
+    if (opsPill) {
+      opsPill.textContent = S.brief.brief_date
+        ? tFmt('opsAlertFmt', { round: S.brief.round || 1, date: S.brief.brief_date, total: all.length })
+        : t('metaWaiting');
+    }
+    const sbBadge = $('#sb-round-badge');
+    if (sbBadge) sbBadge.textContent = String(S.brief.round || 0);
 
     const mineCount = all.filter(matchesProfile).length;
     const savedCount = all.filter((it) => S.saved.has(String(it.id))).length;
@@ -627,6 +657,8 @@
 
   function renderProfile() {
     $('#pf-visa').value = S.profile.visa;
+    const hdVisa = $('#hd-visa-select');
+    if (hdVisa) hdVisa.value = S.profile.visa;
     $('#pf-topik').value = S.profile.topik;
     $('#pf-area').value = S.profile.area;
     $('#pf-cats').innerHTML = S.cats.map((c) => {
@@ -955,7 +987,26 @@
   }
 
   function bindEvents() {
-    document.querySelectorAll('nav.tabs button').forEach((b) => { b.onclick = () => showTab(b.id); });
+    // Sidebar navigation & mobile drawer
+    document.querySelectorAll('.sb-item[data-view]').forEach((b) => {
+      b.onclick = () => {
+        showTab(b.dataset.view);
+        window.scrollTo(0, 0);
+      };
+    });
+    $('#sb-open').onclick = () => setDrawerOpen(true);
+    $('#sb-close').onclick = () => setDrawerOpen(false);
+    $('#sb-backdrop').onclick = () => setDrawerOpen(false);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setDrawerOpen(false);
+    });
+    $('#ops-pill').onclick = () => { showTab('p-ops'); window.scrollTo(0, 0); };
+    $('#hd-visa-select').onchange = (e) => {
+      S.profile.visa = e.target.value;
+      saveProfile();
+      renderProfile();
+      renderJobs();
+    };
 
     // Jobs
     $('#scope-row').onclick = (e) => {
