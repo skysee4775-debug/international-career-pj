@@ -37,6 +37,7 @@ const freshRun = process.argv.includes('--fresh');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const EXCLUDE_RE = /재개발|재건축|불법|도박|성인|유흥|다단계|대리운전|택배\s*지입/i;
+const OVERSEAS_WORK_RE = /필리핀\s*\/?\s*세부|태국\s*방[콕콬]\s*근무|미국\s*현장|해외\s*현장\s*(?:기술|플랜트)|해외\s*주재원/i;
 
 function decodeHtml(str) {
   return String(str || '')
@@ -98,7 +99,7 @@ function parseWork24Pay(raw) {
 
 function enrichPosting(c, detailText = '') {
   const full = `${c.company} ${c.title} ${c.sector || ''} ${c.note || ''} ${detailText}`;
-  if (EXCLUDE_RE.test(full)) return null;
+  if (EXCLUDE_RE.test(full) || OVERSEAS_WORK_RE.test(`${c.company} ${c.title} ${c.region}`)) return null;
   const ev = extractIntlEvidence(`${c.company} ${c.title}`, `${c.sector || ''} ${c.note || ''} ${detailText}`);
   if (!ev) return null;
   if ((!c.pay || c.pay === '내규' || c.pay === '미기재') && detailText) {
@@ -108,7 +109,7 @@ function enrichPosting(c, detailText = '') {
   const addr = extractAddressFromText(detailText);
   if (addr) c.address = addr;
   c.area = parseArea(c.region);
-  c.category = classifyIntlCategory(c.title, `${c.note || ''} ${detailText}`, c.sector);
+  c.category = classifyIntlCategory(c.title, '', c.sector);
   c.visa_tags = ev.tags;
   c.intl_basis = ev.basis;
   c.korean_req = extractKoreanReq(full);

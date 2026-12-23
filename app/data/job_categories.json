@@ -92,24 +92,24 @@
     },
     {
       "id": "office",
-      "ko": "사무·마케팅·CS",
-      "en": "Office, Marketing & CS",
-      "vi": "Văn phòng, Marketing & CSKH",
-      "zh": "文职·市场营销·客服",
-      "ja": "事務・マーケティング・CS",
-      "uz": "Ofis, Marketing va Mijozlar",
-      "mn": "Оффис, Маркетинг, Үйлчилгээ",
+      "ko": "사무·영업·마케팅·교육",
+      "en": "Office, Sales, Marketing & Education",
+      "vi": "Văn phòng, Kinh doanh, Marketing & GD",
+      "zh": "文职·销售·营销·教育",
+      "ja": "事務・営業・マーケ・教育",
+      "uz": "Ofis, Savdo, Marketing va Ta’lim",
+      "mn": "Оффис, Борлуулалт, Маркетинг, Боловсрол",
       "visas": ["E-7", "D-10", "F-2"]
     },
     {
       "id": "care",
-      "ko": "돌봄·복지·헬스케어",
-      "en": "Care, Welfare & Healthcare",
-      "vi": "Chăm sóc, Phúc lợi & Y tế",
-      "zh": "护理·福利·健康照护",
-      "ja": "介護・福祉・ヘルスケア",
-      "uz": "Parvarish, Ijtimoiy yordam va Tibbiyot",
-      "mn": "Асаргаа, Халамж, Эрүүл мэнд",
+      "ko": "의료·돌봄·복지",
+      "en": "Medical, Care & Welfare",
+      "vi": "Y tế, Chăm sóc & Phúc lợi",
+      "zh": "医疗·护理·福利",
+      "ja": "医療・介護・福祉",
+      "uz": "Tibbiyot, Parvarish va Ijtimoiy",
+      "mn": "Эмнэлэг, Асаргаа, Халамж",
       "visas": ["E-7", "F-2-R", "F-4"]
     }
   ]

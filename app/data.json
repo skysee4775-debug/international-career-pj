@@ -136,7 +136,7 @@
       "source": "고용24",
       "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55911984&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
       "area": "서울",
-      "category": "it",
+      "category": "hospitality",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -163,7 +163,7 @@
       "source": "고용24",
       "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=404647&infoTypeCd=CWT&infoTypeGroup=tb_workinfogubun",
       "area": "서울",
-      "category": "office",
+      "category": "design",
       "visa_tags": [
         "E-7"
       ],
@@ -217,7 +217,7 @@
       "source": "고용24",
       "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=52127539&infoTypeCd=CJK&infoTypeGroup=tb_workinfogubun",
       "area": "서울",
-      "category": "mfg",
+      "category": "office",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -244,7 +244,7 @@
       "source": "고용24",
       "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55808476&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
       "area": "부산·울산·경남",
-      "category": "mfg",
+      "category": "office",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -271,7 +271,7 @@
       "source": "고용24",
       "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=51924401&infoTypeCd=CJK&infoTypeGroup=tb_workinfogubun",
       "area": "경기",
-      "category": "it",
+      "category": "care",
       "visa_tags": [
         "D-10"
       ],
@@ -355,7 +355,7 @@
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50419212",
       "area": "인천",
-      "category": "mfg",
+      "category": "quality",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -382,7 +382,7 @@
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50444812",
       "area": "서울",
-      "category": "office",
+      "category": "care",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -411,7 +411,7 @@
       "emp_count": 501,
       "emp_count_label": "501~1,000명",
       "area": "경기",
-      "category": "mfg",
+      "category": "office",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -440,7 +440,7 @@
       "emp_count": 51,
       "emp_count_label": "51~300명",
       "area": "서울",
-      "category": "office",
+      "category": "it",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -469,7 +469,7 @@
       "emp_count": 51,
       "emp_count_label": "51~300명",
       "area": "서울",
-      "category": "mfg",
+      "category": "office",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -498,7 +498,7 @@
       "emp_count": 1001,
       "emp_count_label": "1,001~10,000명",
       "area": "인천",
-      "category": "mfg",
+      "category": "other",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -556,7 +556,7 @@
       "emp_count": 51,
       "emp_count_label": "51~300명",
       "area": "서울",
-      "category": "mfg",
+      "category": "other",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -585,7 +585,7 @@
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50463643",
       "area": "서울",
-      "category": "mfg",
+      "category": "office",
       "visa_tags": [
         "외국인 가능"
       ],
@@ -643,7 +643,7 @@
       "emp_count": 1001,
       "emp_count_label": "1,001~10,000명",
       "area": "호남",
-      "category": "mfg",
+      "category": "office",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -672,7 +672,7 @@
       "emp_count": 51,
       "emp_count_label": "51~300명",
       "area": "경기",
-      "category": "mfg",
+      "category": "office",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -758,7 +758,7 @@
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50507243",
       "area": "서울",
-      "category": "mfg",
+      "category": "office",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -814,7 +814,7 @@
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50460914",
       "area": "서울",
-      "category": "mfg",
+      "category": "office",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -843,7 +843,7 @@
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50564498",
       "area": "서울",
-      "category": "mfg",
+      "category": "care",
       "visa_tags": [
         "비자 지원"
       ],
@@ -851,34 +851,6 @@
       "korean_req": "미기재",
       "lang_reqs": [],
       "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-23"
-    },
-    {
-      "id": "JK-50542750",
-      "company": "스타일투어",
-      "title": "[필리핀/세부] 스타일투어 인턴 채용 (숙소·항공·비자 지원)",
-      "region": "미기재",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50542750",
-      "area": "기타",
-      "category": "mfg",
-      "visa_tags": [
-        "비자 지원"
-      ],
-      "intl_basis": "제목: \"비자 지원\" · 비자/표기: 비자 지원",
-      "korean_req": "미기재",
-      "lang_reqs": [],
-      "perks": [
-        "기숙사",
         "정규직"
       ],
       "first_seen": "2026-12-23"
@@ -898,7 +870,7 @@
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50502088",
       "area": "서울",
-      "category": "mfg",
+      "category": "care",
       "visa_tags": [
         "비자 지원"
       ],
@@ -981,93 +953,11 @@
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50433035",
       "area": "서울",
-      "category": "mfg",
+      "category": "office",
       "visa_tags": [
         "비자 지원"
       ],
       "intl_basis": "제목: \"비자발급\" · 비자/표기: 비자 지원",
-      "korean_req": "미기재",
-      "lang_reqs": [],
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-23"
-    },
-    {
-      "id": "JK-50497769",
-      "company": "Language Talent Solutions Sdn Bhd",
-      "title": "[태국 방콬 근무/비자 지원] 여행 플랫폼 고객 서비스 상담원 모집",
-      "region": "미기재",
-      "career": "경력2년↑",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50497769",
-      "area": "기타",
-      "category": "mfg",
-      "visa_tags": [
-        "비자 지원"
-      ],
-      "intl_basis": "제목: \"비자 지원\" · 비자/표기: 비자 지원",
-      "korean_req": "미기재",
-      "lang_reqs": [],
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-23"
-    },
-    {
-      "id": "JK-50483967",
-      "company": "SUNGDO ENG USA, INC.",
-      "title": "[숙소·차량·비자 지원] 성도이엔지USA 미국 현장 기술인력 상시채용",
-      "region": "미기재",
-      "career": "경력5년↑",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50483967",
-      "area": "기타",
-      "category": "mfg",
-      "visa_tags": [
-        "비자 지원"
-      ],
-      "intl_basis": "제목: \"비자 지원\" · 비자/표기: 비자 지원",
-      "korean_req": "미기재",
-      "lang_reqs": [],
-      "perks": [
-        "기숙사",
-        "정규직"
-      ],
-      "first_seen": "2026-12-23"
-    },
-    {
-      "id": "JK-50556206",
-      "company": "㈜현우테크",
-      "title": "(주)현우테크 미국 현장 플랜트 전공, 계장공 채용 [숙식,차량,비자 지원]",
-      "region": "미기재",
-      "career": "경력10년↑",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "미기재",
-      "note": "",
-      "verified": false,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50556206",
-      "area": "기타",
-      "category": "mfg",
-      "visa_tags": [
-        "비자 지원"
-      ],
-      "intl_basis": "제목: \"비자 지원\" · 비자/표기: 비자 지원",
       "korean_req": "미기재",
       "lang_reqs": [],
       "perks": [
@@ -1172,7 +1062,7 @@
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50556080",
       "area": "경기",
-      "category": "design",
+      "category": "mfg",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -1226,7 +1116,7 @@
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50499361",
       "area": "경기",
-      "category": "mfg",
+      "category": "mech",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -1253,7 +1143,7 @@
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50458581",
       "area": "서울",
-      "category": "mfg",
+      "category": "care",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -1280,7 +1170,7 @@
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50470556",
       "area": "서울",
-      "category": "office",
+      "category": "care",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -1307,7 +1197,7 @@
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50504992",
       "area": "서울",
-      "category": "hospitality",
+      "category": "care",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -1334,7 +1224,7 @@
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50470501",
       "area": "서울",
-      "category": "office",
+      "category": "care",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -1363,7 +1253,7 @@
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50420027",
       "area": "인천",
-      "category": "office",
+      "category": "care",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -1420,7 +1310,7 @@
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50499965",
       "area": "서울",
-      "category": "hospitality",
+      "category": "care",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -1582,7 +1472,7 @@
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50319796",
       "area": "부산·울산·경남",
-      "category": "mfg",
+      "category": "hospitality",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -1609,7 +1499,7 @@
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50471108",
       "area": "부산·울산·경남",
-      "category": "office",
+      "category": "hospitality",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -1636,7 +1526,7 @@
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50293211",
       "area": "서울",
-      "category": "mfg",
+      "category": "office",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -1663,7 +1553,7 @@
       "source": "잡코리아",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50240958",
       "area": "서울",
-      "category": "mfg",
+      "category": "office",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -1690,7 +1580,7 @@
       "source": "사람인",
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55900724",
       "area": "부산·울산·경남",
-      "category": "mfg",
+      "category": "office",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -1717,7 +1607,7 @@
       "source": "사람인",
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55893937",
       "area": "대구·경북",
-      "category": "design",
+      "category": "office",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -1744,7 +1634,7 @@
       "source": "사람인",
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55880698",
       "area": "경기",
-      "category": "mfg",
+      "category": "office",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -1771,7 +1661,7 @@
       "source": "사람인",
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55879064",
       "area": "서울",
-      "category": "mfg",
+      "category": "office",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -1877,7 +1767,7 @@
       "source": "사람인",
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55843276",
       "area": "서울",
-      "category": "mfg",
+      "category": "office",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
@@ -1977,7 +1867,7 @@
       "source": "사람인",
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55893720",
       "area": "서울",
-      "category": "mfg",
+      "category": "office",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],

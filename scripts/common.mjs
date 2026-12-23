@@ -312,16 +312,16 @@ export function extractPerks(text, employment = '') {
 }
 
 const INTL_CATEGORIES = [
-  ['it', /개발자|소프트웨어|\bSW\b|프로그래머|프론트엔드|백엔드|풀스택|웹\s*개발|앱\s*개발|\bAI\b|데이터|클라우드|\bIT\b|시스템\s*엔지니어|네트워크/i],
-  ['trade', /무역|해외\s*영업|수출|수입|포워딩|통번역|통역|번역|글로벌\s*영업|바이어|외국어/i],
-  ['design', /설계|\bCAD\b|\bCAE\b|\bCAM\b|CATIA|모델링|3D|도면|기구\s*설계|금형\s*설계|제품\s*디자인/i],
-  ['quality', /품질|검사원|\bQC\b|\bQA\b|시험\s*평가|신뢰성|인증|성능\s*점검/i],
-  ['mech', /자동차|정비|기계|설비|보전|전기\s*엔지니어|전자\s*엔지니어|반도체|PLC|자동화|로봇|용접|CNC|MCT/i],
-  ['hospitality', /호텔|리조트|관광|여행사|프론트|컨시어지|셰프|조리|주방|바리스타|외식|객실|식음/i],
+  ['trade', /무역|해외\s*영업|해외영업|Global\s*Sales|수출|수입|포워딩|통번역|통역|번역|글로벌\s*영업|바이어|영업지원/i],
+  ['care', /병원|의원|성형외과|안과|치과|환자\s*유치|의료\s*관광|의료\s*통역|의료\s*코디|코디네이터|요양|돌봄|간호|복지|보육|헬스케어|상담실장/i],
+  ['it', /개발자|소프트웨어|\bSW\b|프로그래머|프론트엔드|백엔드|풀스택|웹\s*개발|앱\s*개발|데이터\s*(?:분석|엔지니어|사이언티)|클라우드|시스템\s*엔지니어|네트워크|전산\s*유지/i],
+  ['design', /설계|\bCAD\b|\bCAE\b|\bCAM\b|CATIA|모델링|3D|(?<!마|시|군|읍)도면|기구\s*설계|금형\s*설계|디자인|디자이너|영상\s*편집/i],
+  ['quality', /품질|HACCP|검사원|검수|\bQC\b|\bQA\b|시험\s*평가|신뢰성|인증|성능\s*점검/i],
+  ['hospitality', /호텔|리조트|관광|여행사|여행\s*플랫폼|투어|인바운드|\bOTA\b|가이드|프런트|프론트|리셉션|컨시어지|셰프|조리|주방|바리스타|외식|객실|식음|VIP\s*의전/i],
   ['logistics', /물류|창고|유통|입출고|재고|배차|배송|운송|지게차|포장/i],
-  ['care', /요양|돌봄|간호|복지|보육|헬스케어|의료\s*코디/i],
-  ['office', /마케팅|콘텐츠|\bSNS\b|홍보|디자인|인사|회계|총무|행정|기획|CS|고객\s*상담/i],
-  ['mfg', /생산|제조|조립|가공|사출|프레스|현장직|오퍼레이터|공장/i],
+  ['mech', /자동차\s*(?:부품|정비|엔진)|정비|기계|설비|보전|전기\s*엔지니어|전자\s*엔지니어|반도체|PLC|자동화|로봇|용접|CNC|MCT|전문기술인력/i],
+  ['mfg', /생산직|생산|제조|조립|가공|사출|프레스|현장직|오퍼레이터|육가공|라인작업|사상작업|공장/i],
+  ['office', /마케팅|마케터|콘텐츠|\bSNS\b|홍보|인사|회계|경리|총무|행정|기획|CS|고객\s*상담|고객\s*안내|판매사원|영업|파트타이머|금융|은행|세무|여신|취업지원|국제교류|학사관리|유학생\s*관리|근로자\s*관리|교원|교수|강사|커뮤니티\s*PM|액티비티|케어\/액티비티|비자발급\s*담당/i],
 ];
 
 /** Extracts a normalized Korean pay string from posting body text, or null if absent. */
@@ -349,25 +349,22 @@ export function extractPayFromText(text) {
   return null;
 }
 
-/** Classifies a posting into one of 10 broad international-student job categories (title → sector → note). */
-export function classifyIntlCategory(title, note = '', sector = '') {
-  const t = String(title || '');
-  const s = String(sector || '');
-  const n = String(note || '');
+/** Classifies a posting using weighted title (3) + portal sector (1) matching; returns 'other' when uncertain (no forced mfg fallback). */
+export function classifyIntlCategory(title, _note = '', sector = '') {
+  const t = String(title || '').replace(/\[일자리매칭플랫폼\]/g, ' ').trim();
+  const s = String(sector || '').trim();
+  let bestId = 'other';
+  let bestScore = 0;
   for (const [id, re] of INTL_CATEGORIES) {
-    if (re.test(t)) return id;
-  }
-  if (s) {
-    for (const [id, re] of INTL_CATEGORIES) {
-      if (re.test(s)) return id;
+    let score = 0;
+    if (re.test(t)) score += 3;
+    if (s && re.test(s)) score += 1;
+    if (score > bestScore) {
+      bestScore = score;
+      bestId = id;
     }
   }
-  if (n) {
-    for (const [id, re] of INTL_CATEGORIES) {
-      if (re.test(n)) return id;
-    }
-  }
-  return 'mfg';
+  return bestScore > 0 ? bestId : 'other';
 }
 
 // ---------- HTML & 사원수 파서 (AMC 검증 자산 그대로 추출) ----------

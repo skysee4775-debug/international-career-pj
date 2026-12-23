@@ -136,8 +136,9 @@
     return Math.round((Date.parse(dl + 'T00:00:00Z') - Date.parse(todayIso + 'T00:00:00Z')) / 86400000);
   };
   const catName = (id) => {
+    if (!id || id === 'other') return tVal('areas', '기타');
     const c = S.cats.find((x) => x.id === id);
-    if (!c) return id || tVal('areas', '기타');
+    if (!c) return tVal('areas', '기타');
     return c[S.lang] || c.en || c.ko;
   };
   const findJobById = (id) => (S.brief.items || []).find((x) => String(x.id) === String(id)) || null;
@@ -475,6 +476,7 @@
         : `<span class="chip">${esc(t('langNoneChip'))}</span>`;
       const app = S.apps[String(it.id)];
       const stChip = app && app.status !== 'saved' ? `<span class="chip t3">${esc(statusLabel(app.status))}</span>` : '';
+      const catChip = it.category && it.category !== 'other' ? `<span class="chip">${esc(catName(it.category))}</span>` : '';
       return `<article class="job-card">
         <div class="job-top">
           <div style="min-width:0">
@@ -483,7 +485,7 @@
           </div>
           <span class="dday${d !== null && d <= 7 ? ' u' : ''}">${esc(dTxt)}</span>
         </div>
-        <div class="badges"><span class="chip">${esc(catName(it.category))}</span>${visas}${langChips}${perks}${stChip}</div>
+        <div class="badges">${catChip}${visas}${langChips}${perks}${stChip}</div>
         <div class="job-meta"><span>${esc(it.region || t('dUnknown'))}</span><span>${esc(it.career || t('careerAny'))}</span><span>${esc(it.pay || t('payNeg'))}</span><span>${esc(it.source || '')}</span></div>
         <div class="job-acts">
           <a class="btn" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">${esc(t('viewPost'))}</a>
