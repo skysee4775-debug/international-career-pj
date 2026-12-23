@@ -707,7 +707,7 @@
     const parts = [];
     if (S.profile.visa) parts.push(`${esc(t('pfVisaSummaryPrefix'))} <b>${esc(S.profile.visa)}</b>`);
     if (S.profile.topik !== '') {
-      const tLbl = S.profile.topik === '0' ? t('pfTopikPrep') : `Lv.${S.profile.topik}`;
+      const tLbl = t(`topikOpt_${S.profile.topik}`);
       parts.push(`${esc(t('pfTopikSummaryPrefix'))} <b>${esc(tLbl)}</b>`);
     }
     if (S.profile.area) parts.push(`${esc(t('pfAreaSummaryPrefix'))} <b>${esc(tVal('areas', S.profile.area))}</b>`);
@@ -1308,7 +1308,14 @@
     $('#rs-sync-profile').onclick = () => {
       if (S.profile.visa) S.resume.visa = S.profile.visa;
       if (S.profile.topik !== '') {
-        S.resume.korean = S.profile.topik === '0' ? 'TOPIK 준비 중' : `TOPIK ${S.profile.topik}급`;
+        const koMap = {
+          '0': 'TOPIK / KIIP 준비 중',
+          '2': 'TOPIK 1~2급 / KIIP 2단계',
+          '3': 'TOPIK 3급 / KIIP 3단계',
+          '4': 'TOPIK 4급 / KIIP 4단계',
+          '5': 'TOPIK 5~6급 / KIIP 5단계',
+        };
+        S.resume.korean = koMap[S.profile.topik] || `TOPIK ${S.profile.topik}급`;
       }
       saveResume();
       renderResume();
