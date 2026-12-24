@@ -222,6 +222,7 @@
   }
 
   function syncThemeBtn() {
+    if (!S.i18n[S.lang] && !S.i18n.ko) return;
     const dark = document.documentElement.getAttribute('data-theme') === 'dark';
     $('#theme-btn').textContent = dark ? t('themeLight') : t('themeDark');
   }
@@ -267,12 +268,14 @@
     menu.onclick = (e) => {
       const b = e.target.closest('[data-lang]');
       if (!b) return;
+      const prevY = window.scrollY;
       S.lang = b.dataset.lang;
       try { localStorage.setItem(KEYS.lang, S.lang); } catch { /* ignore */ }
       menu.hidden = true;
       $('#lang-btn').setAttribute('aria-expanded', 'false');
       applyI18n();
       renderAll();
+      requestAnimationFrame(() => window.scrollTo(0, prevY));
     };
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.lang-wrap')) {
@@ -763,9 +766,14 @@
     if (!S.visas) return;
     const disc = (S.lang !== 'ko' && S.visas.i18n?.[S.lang]?.disclaimer) || S.visas.disclaimer || '';
     $('#visa-disclaimer').textContent = disc;
-    $('#visa-list').innerHTML = (S.visas.routes || []).map((raw, idx) => {
+    const visaListEl = $('#visa-list');
+    const prevRouteEls = visaListEl.querySelectorAll('.route[data-code]');
+    const hasPrevRoutes = prevRouteEls.length > 0;
+    const openRoutes = new Set([...prevRouteEls].filter((el) => el.open).map((el) => el.dataset.code));
+    visaListEl.innerHTML = (S.visas.routes || []).map((raw, idx) => {
       const r = localizedRoute(raw);
-      return `<details class="route" data-code="${esc(r.code)}"${idx === 0 ? ' open' : ''}>
+      const isOpen = hasPrevRoutes ? openRoutes.has(r.code) : idx === 0;
+      return `<details class="route" data-code="${esc(r.code)}"${isOpen ? ' open' : ''}>
         <summary><span class="chip visa">${esc(r.code)}</span><span>${esc(r.stage)}</span><span>${esc(r.title)}</span></summary>
         <p class="note" style="margin:6px 0">${esc(r.summary)}</p>
         <ul>${r.checks.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
@@ -785,6 +793,8 @@
     const q = S.f2rQuery.toLowerCase();
     let shownCount = 0;
     const autoOpen = Boolean(q || S.f2rProv);
+    const f2rGridEl = $('#f2r-grid');
+    const openF2r = new Set([...f2rGridEl.querySelectorAll('.f2r-acc[data-prov]')].filter((el) => el.open).map((el) => el.dataset.prov));
     const cards = [];
     groups.forEach((g) => {
       if (S.f2rProv && g.id !== S.f2rProv) return;
@@ -793,7 +803,8 @@
         : g.districts;
       if (!dists.length) return;
       shownCount += dists.length;
-      cards.push(`<details class="f2r-acc"${autoOpen ? ' open' : ''}>
+      const isOpen = autoOpen || openF2r.has(g.id);
+      cards.push(`<details class="f2r-acc" data-prov="${esc(g.id)}"${isOpen ? ' open' : ''}>
         <summary>
           <span>${esc(g.province_ko)} (${dists.length})</span>
           <span style="display:inline-flex;align-items:center;gap:8px">
@@ -805,7 +816,7 @@
       </details>`);
     });
     $('#f2r-count').textContent = tFmt('f2rCount', { n: shownCount, total: totalAll });
-    $('#f2r-grid').innerHTML = cards.length ? cards.join('') : `<p class="note">${esc(t('f2rEmpty'))}</p>`;
+    f2rGridEl.innerHTML = cards.length ? cards.join('') : `<p class="note">${esc(t('f2rEmpty'))}</p>`;
     $('#f2r-sources').innerHTML = (S.f2r.sources || []).map((s) => `<a class="sbtn" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>`).join('');
   }
 
@@ -989,11 +1000,16 @@
     const qs = S.interviewData?.questions || [];
     const done = qs.filter((q) => String(S.interview[q.id] || '').trim().length > 0).length;
     $('#iq-prog').textContent = tFmt('iqProgress', { done, total: qs.length });
-    $('#iq-list').innerHTML = qs.map((q, idx) => {
+    const iqListEl = $('#iq-list');
+    const prevIqEls = iqListEl.querySelectorAll('.iq-card[data-qid]');
+    const hasPrevIq = prevIqEls.length > 0;
+    const openIq = new Set([...prevIqEls].filter((el) => el.open).map((el) => el.dataset.qid));
+    iqListEl.innerHTML = qs.map((q, idx) => {
       const tr = q.i18n?.[S.lang] || q.i18n?.ko || {};
       const val = String(S.interview[q.id] || '');
       const hasAns = val.trim().length > 0;
-      return `<details class="iq-card"${idx === 0 ? ' open' : ''}>
+      const isOpen = hasPrevIq ? openIq.has(String(q.id)) : idx === 0;
+      return `<details class="iq-card" data-qid="${esc(q.id)}"${isOpen ? ' open' : ''}>
         <summary>
           <span>${idx + 1}. ${esc(q.q_ko)}</span>
           <span class="chip ${hasAns ? 'ok' : ''}">${hasAns ? '✓' : '—'}</span>

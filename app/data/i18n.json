@@ -307,7 +307,7 @@
   },
   "en": {
     "title": "Global Career Map",
-    "subtitle": "Jobs, Visa & Career Guide for International Students",
+    "subtitle": "Jobs, Visa & Career Guide for Students",
     "lede": "Explore foreigner-friendly jobs across all majors and visa settlement pathways in Korea.",
     "tabJobs": "Jobs",
     "tabProfile": "My Profile & Visa",
@@ -328,13 +328,13 @@
     "themeLight": "☀️ Light",
     "langLabel": "Select language",
     "footerText": "Global Career Map · Jobs, Visa & Career Guide · No personal data collected (stored locally in browser)",
-    "fCategory": "Job Category",
+    "fCategory": "Category",
     "fArea": "Region",
-    "fVisa": "Visa / Eligibility",
-    "fKorean": "Korean / TOPIK",
-    "fSize": "Company Size",
-    "fPay": "Salary Band",
-    "fPerks": "Benefits",
+    "fVisa": "Visa",
+    "fKorean": "TOPIK",
+    "fSize": "Size",
+    "fPay": "Salary",
+    "fPerks": "Perks",
     "sortLabel": "Sort",
     "sortDeadline": "Deadline Soon",
     "sortRecent": "Newly Collected",
@@ -416,7 +416,7 @@
     "visaTags": {
       "비자 지원": "Visa Support",
       "외국인 가능": "Foreigners Welcome",
-      "외국인 관련(원문확인)": "Foreigner-related (verify)"
+      "외국인 관련(원문확인)": "Foreigner (verify)"
     },
     "koreanReq": {
       "TOPIK 5급↑": "TOPIK 5+",
@@ -612,8 +612,8 @@
     "pfTopikHint": "※ Exact equivalency rules (pre-test scores, etc.) vary—verify on HiKorea (1345)."
   },
   "vi": {
-    "title": "Bản đồ Nghề nghiệp Toàn cầu",
-    "subtitle": "Việc làm, Visa & Hướng nghiệp cho Du học sinh",
+    "title": "Global Career Map",
+    "subtitle": "Việc làm, Visa & Hướng nghiệp Du học sinh",
     "lede": "Khám phá tin tuyển dụng thân thiện với người nước ngoài ở mọi ngành và lộ trình chuyển đổi visa tại Hàn Quốc.",
     "tabJobs": "Việc làm",
     "tabProfile": "Hồ sơ & Visa",
@@ -634,12 +634,12 @@
     "themeLight": "☀️ Sáng",
     "langLabel": "Chọn ngôn ngữ",
     "footerText": "Global Career Map · Hướng dẫn việc làm & visa · Không thu thập dữ liệu cá nhân (lưu trên trình duyệt)",
-    "fCategory": "Nhóm ngành",
+    "fCategory": "Ngành",
     "fArea": "Khu vực",
-    "fVisa": "Visa / Đối tượng",
-    "fKorean": "Tiếng Hàn / TOPIK",
-    "fSize": "Quy mô công ty",
-    "fPay": "Mức lương năm",
+    "fVisa": "Visa",
+    "fKorean": "TOPIK",
+    "fSize": "Quy mô",
+    "fPay": "Lương",
     "fPerks": "Phúc lợi",
     "sortLabel": "Sắp xếp",
     "sortDeadline": "Sắp hết hạn",
@@ -722,7 +722,7 @@
     "visaTags": {
       "비자 지원": "Hỗ trợ visa",
       "외국인 가능": "Nhận người nước ngoài",
-      "외국인 관련(원문확인)": "Liên quan NNN (xem gốc)"
+      "외국인 관련(원문확인)": "Nước ngoài (xem gốc)"
     },
     "koreanReq": {
       "TOPIK 5급↑": "TOPIK 5+",
@@ -1530,8 +1530,8 @@
     "pfTopikHint": "※ 事前評価点数など詳細認定基準は HiKorea (1345) の最新公告をご確認ください。"
   },
   "uz": {
-    "title": "Global Karyera Xaritasi",
-    "subtitle": "Xalqaro talabalar uchun ish, viza va yo‘nalish qo‘llanmasi",
+    "title": "Global Karyera",
+    "subtitle": "Xalqaro talabalar: ish, viza va yo‘nalish",
     "lede": "Barcha yo‘nalishlardagi chet ellik talabalar uchun ish o‘rinlari va viza o‘tish yo‘llarini bir joyda ko‘ring.",
     "tabJobs": "Ish o‘rinlari",
     "tabProfile": "Profil va Viza",
@@ -1554,11 +1554,11 @@
     "footerText": "Global Career Map · Ish va viza qo‘llanmasi · Shaxsiy ma’lumotlar yig‘ilmaydi (brauzerda saqlanadi)",
     "fCategory": "Soha",
     "fArea": "Hudud",
-    "fVisa": "Viza / Ruxsat",
-    "fKorean": "Koreys tili / TOPIK",
-    "fSize": "Kompaniya hajmi",
-    "fPay": "Yillik maosh",
-    "fPerks": "Qulayliklar",
+    "fVisa": "Viza",
+    "fKorean": "TOPIK",
+    "fSize": "Hajm",
+    "fPay": "Maosh",
+    "fPerks": "Imtiyoz",
     "sortLabel": "Saralash",
     "sortDeadline": "Muddati yaqin",
     "sortRecent": "Yangi yig‘ilgan",
@@ -1640,7 +1640,7 @@
     "visaTags": {
       "비자 지원": "Viza ko‘magi",
       "외국인 가능": "Chet elliklar mumkin",
-      "외국인 관련(원문확인)": "Chet ellik (aslini tekshiring)"
+      "외국인 관련(원문확인)": "Chet ellik (tekshiring)"
     },
     "koreanReq": {
       "TOPIK 5급↑": "TOPIK 5+",
@@ -1657,8 +1657,8 @@
       "기숙사": "Yotoqxona",
       "통근버스": "Avtobus",
       "식사 제공": "Ovqat beriladi",
-      "주5일": "Haftada 5 kun",
-      "정규직": "Doimiy ish"
+      "주5일": "5 kunlik",
+      "정규직": "Doimiy"
     },
     "sizes": {
       "500명 이상": "500+ xodim",
@@ -1676,7 +1676,7 @@
       "내규·미기재": "Kelishiladi / Yo‘q"
     },
     "tabTracker": "Arizalarim",
-    "detailBtn": "Batafsil · Xarita",
+    "detailBtn": "Batafsil",
     "dlgMapTitle": "Joylashuv va Xarita",
     "copyQuery": "Hududni nusxalash",
     "copied": "Nusxalandi.",
@@ -1836,8 +1836,8 @@
     "pfTopikHint": "※ Batafsil tenglashtirish qoidalari uchun HiKorea (1345) ni tekshiring."
   },
   "mn": {
-    "title": "Глобал Карьер Газрын Зураг",
-    "subtitle": "Гадаад оюутнуудад зориулсан ажлын зар, виз, чиглүүлэг",
+    "title": "Глобал Карьер",
+    "subtitle": "Гадаад оюутны ажлын зар · виз · чиглүүлэг",
     "lede": "Бүх мэргэжлийн гадаад оюутнуудад нээлттэй ажлын байр болон визийн замыг нэг дороос хараарай.",
     "tabJobs": "Ажлын зар",
     "tabProfile": "Миний профайл·Виз",
@@ -1854,17 +1854,17 @@
     "savedBtn": "★ Хадгалсан",
     "viewPost": "Зар харах ↗",
     "clearFilters": "Цэвэрлэх",
-    "themeDark": "🌙 Харанхуй",
-    "themeLight": "☀️ Цайвар",
+    "themeDark": "🌙 Шөнө",
+    "themeLight": "☀️ Өдөр",
     "langLabel": "Хэл сонгох",
     "footerText": "Global Career Map · Ажил, визийн гарын авлага · Хувийн мэдээлэл цуглуулахгүй (хөтөч дээр хадгална)",
     "fCategory": "Салбар",
-    "fArea": "Бүс нутаг",
-    "fVisa": "Виз / Эрх",
-    "fKorean": "Солонгос хэл / TOPIK",
-    "fSize": "Байгууллагын хэмжээ",
-    "fPay": "Жилийн цалин",
-    "fPerks": "Хангамж",
+    "fArea": "Бүс",
+    "fVisa": "Виз",
+    "fKorean": "TOPIK·Хэл",
+    "fSize": "Хэмжээ",
+    "fPay": "Цалин",
+    "fPerks": "Нөхцөл",
     "sortLabel": "Эрэмбэлэх",
     "sortDeadline": "Хугацаа ойрхон",
     "sortRecent": "Шинээр орсон",
@@ -1946,7 +1946,7 @@
     "visaTags": {
       "비자 지원": "Виз дэмжинэ",
       "외국인 가능": "Гадаад хүн авна",
-      "외국인 관련(원문확인)": "Гадаад холбоотой (эх зар шалга)"
+      "외국인 관련(원문확인)": "Гадаад (эх зар шалга)"
     },
     "koreanReq": {
       "TOPIK 5급↑": "TOPIK 5+",
@@ -1963,8 +1963,8 @@
       "기숙사": "Дотуур байр",
       "통근버스": "Автобус",
       "식사 제공": "Хоолтой",
-      "주5일": "7 хоногт 5 өдөр",
-      "정규직": "Байнгын ажил"
+      "주5일": "Ажлын 5 өдөр",
+      "정규직": "Байнгын"
     },
     "sizes": {
       "500명 이상": "500+ ажилтан",
@@ -1982,7 +1982,7 @@
       "내규·미기재": "Тохиролцоно / Бичээгүй"
     },
     "tabTracker": "Өргөдөл",
-    "detailBtn": "Дэлгэрэнгүй·Зураг",
+    "detailBtn": "Дэлгэрэнгүй",
     "dlgMapTitle": "Байршил ба Газрын зураг",
     "copyQuery": "Бүсийн нэр хуулах",
     "copied": "Хуулагдлаа.",

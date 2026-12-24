@@ -3,7 +3,7 @@
   --accent:#1f51ff; --accent-bg:#edf3ff; --callout:#e04f3e; --t1:#0a7357; --t2:#9a5c00; --t3:#6b4fbb;
   --ok:#166534; --ok-bg:#e6f6ec; --warn:#9a4408; --warn-bg:#fff4e8; --urg:#b42318; --urg-bg:#fef2f2;
   --shadow:0 1px 2px rgba(15,23,42,.04),0 4px 14px rgba(15,23,42,.05);
-  --body:"Pretendard","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --body:"Pretendard","Segoe UI","Noto Sans","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
   --mono:ui-monospace,Menlo,Consolas,monospace;
   color-scheme:light;
 }
@@ -58,15 +58,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font
 .sb-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.42);z-index:60}
 
 /* 상단 헤더 (원형 로고 + 유틸리티 필 바) */
-.topbar{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;padding:6px 2px 2px}
-.tb-left{display:flex;align-items:center;gap:12px;min-width:0}
+.topbar{display:flex;flex-wrap:nowrap;gap:12px 16px;align-items:center;justify-content:space-between;padding:6px 2px 2px}
+.tb-left{display:flex;align-items:center;gap:12px;flex:1 1 auto;min-width:0}
 .tb-logo{border-radius:14px;flex:none;box-shadow:var(--shadow)}
 .tb-titles{display:grid;min-width:0}
-.tb-titles h1{margin:0;font-size:clamp(21px,2.8vw,27px);line-height:1.18;letter-spacing:-.025em}
-.tb-sub{margin:2px 0 0;color:var(--muted);font-size:13px;font-weight:500}
-.tb-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tb-titles h1{margin:0;font-size:clamp(21px,2.8vw,27px);line-height:1.18;letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-sub{margin:2px 0 0;color:var(--muted);font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-ctrl{display:flex;flex:0 0 auto;flex-wrap:nowrap;gap:8px;align-items:center}
 .pill-btn{font:inherit;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 1px 2px rgba(15,23,42,.03);white-space:nowrap}
 .pill-btn:hover{border-color:var(--accent);color:var(--accent)}
+#lang-btn{min-width:128px;justify-content:space-between}
+#theme-btn{min-width:96px;justify-content:center}
 .sb-open-btn{display:none}
 .lang-wrap{position:relative}
 .lang-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:168px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px;display:grid;gap:2px;z-index:50}
@@ -129,14 +131,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font
 .search-row input{flex:1 1 220px;min-width:0;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 12px;font:inherit}
 .search-row select{flex:0 0 auto;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 12px;font:inherit;font-size:13.5px;font-weight:600}
 .fbar{display:flex;flex-wrap:wrap;gap:8px}
-.fb{font:inherit;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.fb{font:inherit;min-height:40px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .fb:hover{border-color:var(--accent)}
 .fb.on{border-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
 .fb b{background:var(--accent);color:#fff;border-radius:999px;min-width:18px;height:18px;display:inline-grid;place-items:center;font-size:11px;padding:0 5px}
 :root[data-theme="dark"] .fb b{color:#0d111d}
 .jobs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (max-width:780px){.jobs-grid{grid-template-columns:1fr}}
-.job-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 16px;display:grid;gap:8px;align-content:start;box-shadow:var(--shadow);min-width:0}
+.job-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);min-width:0}
 .job-card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
 .job-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .job-co{font-size:13px;font-weight:700;color:var(--accent);overflow-wrap:anywhere}
@@ -152,7 +154,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font
 button.chip{border:0;font-family:inherit;cursor:pointer;min-height:28px}
 button.chip:hover{filter:brightness(.95)}
 .job-meta{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px}
-.job-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.job-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.job-acts .btn,.job-acts .sbtn{white-space:nowrap}
 .empty{text-align:center;padding:34px 18px;display:grid;gap:8px;justify-items:center}
 .empty h3{margin:0;font-size:18px}
 
@@ -290,10 +293,17 @@ footer{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-si
   .sidebar{position:fixed;left:0;top:0;bottom:0;max-height:none;width:min(290px,84vw);border-radius:0 18px 18px 0;z-index:70;transform:translateX(-105%);transition:transform .22s ease;box-shadow:0 18px 48px rgba(15,23,42,.26)}
   .sidebar.open{transform:translateX(0)}
 }
+@media (max-width:760px){
+  .topbar{flex-wrap:wrap}
+}
+@media (max-width:640px){
+  .tb-titles h1,.tb-sub{white-space:normal}
+}
 @media (max-width:480px){
   .app-shell{padding:10px 10px 44px}
   .tb-logo{width:38px;height:38px}
-  .tb-ctrl{width:100%}
+  .tb-ctrl{width:100%;flex-wrap:wrap}
+  #lang-btn,#theme-btn{min-width:0}
   .search-row select{width:100%}
 }
 
