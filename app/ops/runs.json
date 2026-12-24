@@ -1,6 +1,18 @@
 {
-  "updated": "2026-12-24 09:23 KST",
+  "updated": "2026-12-24 09:31 KST",
   "runs": [
+    {
+      "at": "2026-12-24 09:31 KST",
+      "job": "jobs-healthcheck",
+      "label": "마감 공고 정리 · 사이트 점검",
+      "status": "ok",
+      "changed": true,
+      "summary": "마감 공고 변동 없음 (총 69건)",
+      "details": [
+        "동일 기업 사원수 보완: 13건"
+      ],
+      "run_url": "https://github.com/skysee4775-debug/international-career-pj/actions/runs/51473761587"
+    },
     {
       "at": "2026-12-24 09:23 KST",
       "job": "jobs-collect",
