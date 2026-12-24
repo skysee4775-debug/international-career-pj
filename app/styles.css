@@ -136,6 +136,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font
 .fb.on{border-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
 .fb b{background:var(--accent);color:#fff;border-radius:999px;min-width:18px;height:18px;display:inline-grid;place-items:center;font-size:11px;padding:0 5px}
 :root[data-theme="dark"] .fb b{color:#0d111d}
+.active-filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.af-chip{font:inherit;min-height:32px;padding:4px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:var(--accent-bg);color:var(--accent);font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;max-width:100%}
+.af-chip:hover{border-color:var(--accent)}
+.af-chip b{font-weight:800}
+.af-x{font-size:14px;line-height:1;opacity:.8}
 .jobs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (max-width:780px){.jobs-grid{grid-template-columns:1fr}}
 .job-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);min-width:0}

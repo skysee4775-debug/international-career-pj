@@ -349,10 +349,20 @@
     return true;
   }
 
+  const VISA_OPT_KEY = {
+    'D-2': 'visaOpt_D2',
+    'D-10': 'visaOpt_D10',
+    'E-7': 'visaOpt_E7',
+    'E-9': 'visaOpt_E9',
+    'F-2': 'visaOpt_F2',
+    'F-4': 'visaOpt_F4',
+  };
+  const visaOptionLabel = (v) => (VISA_OPT_KEY[v] ? t(VISA_OPT_KEY[v]) : tVal('visaTags', v));
+
   const FILTER_DEFS = [
     ['category', 'fCategory', (it) => [it.category], (v) => catName(v)],
     ['area', 'fArea', (it) => [it.area || '기타'], (v) => tVal('areas', v)],
-    ['visa_tags', 'fVisa', (it) => (Array.isArray(it.visa_tags) && it.visa_tags.length ? it.visa_tags : ['외국인 가능']), (v) => tVal('visaTags', v)],
+    ['visa_tags', 'fVisa', (it) => (Array.isArray(it.visa_tags) && it.visa_tags.length ? it.visa_tags : ['외국인 가능']), (v) => visaOptionLabel(v)],
     ['korean_req', 'fKorean', (it) => [it.korean_req || '미기재'], (v) => tVal('koreanReq', v)],
     ['size', 'fSize', (it) => [sizeBucket(it.emp_count)], (v) => tVal('sizes', v)],
     ['pay', 'fPay', (it) => [payBucket(it.pay)], (v) => tVal('pays', v)],
@@ -412,16 +422,50 @@
     const mineCount = all.filter(matchesProfile).length;
     const savedCount = all.filter((it) => S.saved.has(String(it.id))).length;
     $('#sc-all').textContent = `${t('scopeAll')} ${all.length}`;
-    $('#sc-mine').textContent = `${t('scopeMine')} ${mineCount}`;
+    $('#sc-mine').textContent = S.profile.visa
+      ? `${t('scopeMine')} (${S.profile.visa}) ${mineCount}`
+      : `${t('scopeMine')} ${mineCount}`;
     $('#sc-saved').textContent = `${t('scopeSaved')} ${savedCount}`;
     $('#scope-row').querySelectorAll('[data-scope]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scope === S.scope)));
 
     let anyFilter = false;
+    const visaPrefix = t('pfVisaSummaryPrefix');
     $('#fbar').innerHTML = FILTER_DEFS.map(([k, lblKey]) => {
       const n = S.filters[k].size;
       if (n) anyFilter = true;
+      if (k === 'visa_tags') {
+        if (n > 0) {
+          const vals = [...S.filters.visa_tags].map((v) => tVal('visaTags', v));
+          const titleAttr = ` title="${esc(vals.join(', '))}"`;
+          if (n === 1) return `<button type="button" class="fb on" data-fk="${k}"${titleAttr}>${esc(visaPrefix)}: ${esc(vals[0])} ▾</button>`;
+          if (n === 2 && `${vals[0]}, ${vals[1]}`.length <= 14) {
+            return `<button type="button" class="fb on" data-fk="${k}"${titleAttr}>${esc(visaPrefix)}: ${esc(vals[0])}, ${esc(vals[1])} ▾</button>`;
+          }
+          return `<button type="button" class="fb on" data-fk="${k}"${titleAttr}>${esc(visaPrefix)}: ${esc(vals[0])} <b>+${n - 1}</b> ▾</button>`;
+        }
+        if (S.scope === 'mine' && S.profile.visa) {
+          return `<button type="button" class="fb on" data-fk="${k}" title="${esc(visaOptionLabel(S.profile.visa))}">${esc(visaPrefix)}: ${esc(S.profile.visa)} ▾</button>`;
+        }
+      }
       return `<button type="button" class="fb${n ? ' on' : ''}" data-fk="${k}">${esc(t(lblKey))}${n ? ` <b>${n}</b>` : ''} ▾</button>`;
     }).join('');
+    const afEl = $('#active-filters');
+    if (afEl) {
+      const chips = [];
+      FILTER_DEFS.forEach(([k, lblKey, , fmt]) => {
+        const lbl = k === 'visa_tags' ? visaPrefix : t(lblKey);
+        S.filters[k].forEach((v) => {
+          chips.push(`<button type="button" class="af-chip" data-rm-fk="${esc(k)}" data-rm-val="${esc(v)}">${esc(lbl)}: <b>${esc(fmt(v))}</b> <span class="af-x" aria-hidden="true">×</span></button>`);
+        });
+      });
+      if (chips.length) {
+        afEl.innerHTML = chips.join('');
+        afEl.hidden = false;
+      } else {
+        afEl.innerHTML = '';
+        afEl.hidden = true;
+      }
+    }
     $('#clear-filters').hidden = !anyFilter && !S.q;
 
     const qLow = S.q.toLowerCase();
@@ -1111,6 +1155,15 @@
       $('#p-jobs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
     $('#fbar').onclick = (e) => { const b = e.target.closest('[data-fk]'); if (b) openFilterDlg(b.dataset.fk); };
+    $('#active-filters').onclick = (e) => {
+      const b = e.target.closest('[data-rm-fk]');
+      if (!b) return;
+      const fk = b.dataset.rmFk;
+      const val = b.dataset.rmVal;
+      if (S.filters[fk]) S.filters[fk].delete(val);
+      S.jobPage = 1;
+      renderJobs();
+    };
     $('#fdlg-close').onclick = () => $('#filter-dlg').close();
     $('#fdlg-ok').onclick = () => $('#filter-dlg').close();
     $('#fdlg-reset').onclick = () => {
