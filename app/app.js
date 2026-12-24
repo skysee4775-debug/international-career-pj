@@ -1200,60 +1200,6 @@
       saveProfile(); renderProfile(); renderJobs();
       showToast('#pf-toast', t('pfResetDone'));
     };
-    $('#pf-export').onclick = () => {
-      const payload = {
-        app: 'global-career-map',
-        version: 2,
-        exported: getKstTodayIso(),
-        profile: S.profile,
-        saved: [...S.saved],
-        apps: S.apps,
-        checklist: [...S.checklist],
-        resume: S.resume,
-        interview: S.interview,
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const u = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = u; a.download = 'global-career-backup.json';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(u), 1000);
-      showToast('#pf-toast', t('pfBackupSaved'));
-    };
-    $('#pf-import').onclick = () => $('#pf-file').click();
-    $('#pf-file').onchange = (e) => {
-      const f = e.target.files?.[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        try {
-          const d = JSON.parse(String(r.result || '{}'));
-          if (!d || typeof d !== 'object') throw new Error('invalid');
-          if (d.profile && typeof d.profile === 'object') {
-            S.profile = {
-              visa: d.profile.visa || '',
-              topik: String(d.profile.topik ?? ''),
-              area: d.profile.area || '',
-              cats: Array.isArray(d.profile.cats) ? d.profile.cats : [],
-            };
-          }
-          if (Array.isArray(d.saved)) S.saved = new Set(d.saved.map(String));
-          if (d.apps && typeof d.apps === 'object' && !Array.isArray(d.apps)) S.apps = d.apps;
-          if (Array.isArray(d.checklist)) S.checklist = new Set(d.checklist.map(String));
-          if (d.resume && typeof d.resume === 'object') {
-            const cleaned = { ...EMPTY_RESUME, ...d.resume };
-            delete cleaned.arcNo; delete cleaned.passportNo; delete cleaned.photo;
-            S.resume = cleaned;
-          }
-          if (d.interview && typeof d.interview === 'object' && !Array.isArray(d.interview)) S.interview = d.interview;
-          saveProfile(); saveSaved(); saveApps(); saveChecklist(); saveResume(); saveInterview();
-          renderAll();
-          showToast('#pf-toast', t('pfBackupLoaded'));
-        } catch {
-          showToast('#pf-toast', t('pfBackupError'), true);
-        }
-        e.target.value = '';
-      };
-      r.readAsText(f, 'utf-8');
-    };
 
     // Visa permissions filter, F-2-R & E-7
     $('#vp-filter-row').onclick = (e) => {
