@@ -1,8 +1,8 @@
 {
-  "brief_date": "2026-12-23",
-  "brief_label": "2026-12-23 (3회차)",
-  "next_run": "2026-12-24 10:00",
-  "round": 3,
+  "brief_date": "2026-12-24",
+  "brief_label": "2026-12-24 (4회차)",
+  "next_run": "2026-12-28 10:00",
+  "round": 4,
   "sources": [
     "고용24",
     "잡코리아",
@@ -10,10 +10,31 @@
     "인크루트"
   ],
   "sources_checked": [
-    "고용24: 검색 6/6 성공, 상세 30건 확인, 채택 10건",
-    "사람인: 검색 7/7 성공, 사원수 25건 확인, 채택 13건",
+    "고용24(외국인) 실패: fetch failed",
+    "잡코리아(외국인 채용) 실패: fetch failed",
+    "사람인(외국인 채용) 실패: fetch failed",
+    "사람인(유학생) 실패: fetch failed",
+    "잡코리아(유학생 E-7) 실패: fetch failed",
+    "고용24(유학생) 실패: fetch failed",
+    "사람인(E-7 비자) 실패: fetch failed",
+    "잡코리아(F-2-R) 실패: fetch failed",
+    "고용24(E-7) 실패: fetch failed",
     "인크루트: 검색 5/5 성공, 사원수 15건 확인, 채택 3건",
-    "잡코리아: 검색 8/8 성공, 상세 25건 확인, 채택 50건"
+    "고용24(F-2-R) 실패: fetch failed",
+    "잡코리아(TOPIK) 실패: fetch failed",
+    "사람인(F-2-R) 실패: fetch failed",
+    "고용24(TOPIK) 실패: fetch failed",
+    "사람인(비자지원) 실패: fetch failed",
+    "잡코리아(비자 지원) 실패: fetch failed",
+    "고용24(비자 지원) 실패: fetch failed",
+    "고용24: 검색 0/6 성공, 상세 0건 확인, 채택 0건",
+    "잡코리아(외국인 제조 생산) 실패: fetch failed",
+    "사람인(TOPIK) 실패: fetch failed",
+    "잡코리아(외국인 해외영업) 실패: fetch failed",
+    "사람인(외국인 기숙사) 실패: fetch failed",
+    "사람인: 검색 0/7 성공, 사원수 0건 확인, 채택 0건",
+    "잡코리아(호텔 외국인) 실패: fetch failed",
+    "잡코리아: 검색 0/8 성공, 상세 0건 확인, 채택 0건"
   ],
   "keywords": [
     "외국인",

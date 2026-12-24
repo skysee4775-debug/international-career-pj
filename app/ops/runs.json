@@ -1,6 +1,29 @@
 {
-  "updated": "2026-12-23 11:30 KST",
+  "updated": "2026-12-24 09:23 KST",
   "runs": [
+    {
+      "at": "2026-12-24 09:23 KST",
+      "job": "jobs-collect",
+      "label": "유학생 채용공고 정기 수집 (4대 출처)",
+      "status": "ok",
+      "changed": false,
+      "summary": "4회차(2026-12-24) 수집 완료 · 신규 0건 추가, 마감 0건 정리 (총 69건 · 출처 1/4곳)",
+      "details": [
+        "고용24(외국인) 실패: fetch failed",
+        "잡코리아(외국인 채용) 실패: fetch failed",
+        "사람인(외국인 채용) 실패: fetch failed",
+        "사람인(유학생) 실패: fetch failed",
+        "잡코리아(유학생 E-7) 실패: fetch failed",
+        "고용24(유학생) 실패: fetch failed",
+        "사람인(E-7 비자) 실패: fetch failed",
+        "잡코리아(F-2-R) 실패: fetch failed",
+        "고용24(E-7) 실패: fetch failed",
+        "인크루트: 검색 5/5 성공, 사원수 15건 확인, 채택 3건",
+        "고용24(F-2-R) 실패: fetch failed",
+        "잡코리아(TOPIK) 실패: fetch failed"
+      ],
+      "run_url": "https://github.com/skysee4775-debug/international-career-pj/actions/runs/51472126413"
+    },
     {
       "at": "2026-12-23 11:30 KST",
       "job": "jobs-collect",
