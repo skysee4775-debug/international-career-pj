@@ -1,6 +1,21 @@
 {
-  "updated": "2026-12-27 08:48 KST",
+  "updated": "2026-12-28 08:54 KST",
   "runs": [
+    {
+      "at": "2026-12-28 08:54 KST",
+      "job": "jobs-collect",
+      "label": "유학생 채용공고 정기 수집 (4대 출처)",
+      "status": "ok",
+      "changed": true,
+      "summary": "5회차(2026-12-28) 수집 완료 · 신규 27건 추가, 마감 1건 정리 (총 94건 · 출처 4/4곳)",
+      "details": [
+        "고용24: 검색 6/6 성공, 상세 30건 확인, 채택 12건",
+        "사람인: 검색 7/7 성공, 사원수 25건 확인, 채택 21건",
+        "잡코리아: 검색 8/8 성공, 상세 25건 확인, 채택 46건",
+        "인크루트: 검색 5/5 성공, 사원수 15건 확인, 채택 3건"
+      ],
+      "run_url": "https://github.com/skysee4775-debug/international-career-pj/actions/runs/52191008742"
+    },
     {
       "at": "2026-12-27 08:48 KST",
       "job": "jobs-healthcheck",
