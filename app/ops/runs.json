@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-30 10:24 KST",
+  "updated": "2026-12-31 10:09 KST",
   "runs": [
+    {
+      "at": "2026-12-31 10:09 KST",
+      "job": "jobs-healthcheck",
+      "label": "마감 공고 정리 · 사이트 점검",
+      "status": "ok",
+      "changed": true,
+      "summary": "마감 공고 2건 정리 (남은 공고 89건)",
+      "details": [
+        "동일 기업 사원수 보완: 17건",
+        "삭제: 강서대학교 — 강서대학교 정규직 직원(국제교류) 채용 (2026-12-30)",
+        "삭제: 화성시외국인복지센터 — 화성시외국인복지센터 통역 상담원 모집 (2026-12-30)"
+      ],
+      "run_url": "https://github.com/skysee4775-debug/international-career-pj/actions/runs/52876269869"
+    },
     {
       "at": "2026-12-30 10:24 KST",
       "job": "jobs-healthcheck",
