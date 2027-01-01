@@ -28,37 +28,6 @@
   ],
   "items": [
     {
-      "id": "W24-234236",
-      "company": "(주)부산축산",
-      "title": "[일자리매칭플랫폼] 생산직 모집(신입 지원가능) - (주)부산축산",
-      "region": "부산",
-      "career": "신입/경력",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "시급 10,320원 이상",
-      "deadline": "2026-12-31",
-      "note": "",
-      "verified": true,
-      "source": "고용24",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=234236&infoTypeCd=KOS&infoTypeGroup=tb_workinfogubun",
-      "emp_count": 59,
-      "area": "부산·울산·경남",
-      "category": "mfg",
-      "visa_tags": [
-        "E-7-4",
-        "F-2-R",
-        "F-6"
-      ],
-      "intl_basis": "본문: \"외국인\" · 비자/표기: E-7-4, F-2-R, F-6",
-      "korean_req": "미기재",
-      "lang_reqs": [],
-      "perks": [
-        "주5일",
-        "정규직"
-      ],
-      "first_seen": "2026-12-23"
-    },
-    {
       "id": "W24-234250",
       "company": "상명산업",
       "title": "[일자리매칭플랫폼] 상명산업 자동차 부품 생산직 모집(주/야 2교대)",
@@ -337,35 +306,6 @@
       "first_seen": "2026-12-23"
     },
     {
-      "id": "JK-50465167",
-      "company": "제이비우리캐피탈㈜",
-      "title": "[JB우리캐피탈] 외국인금융지점 중고여신 영업계약 채용",
-      "region": "경기 수원시",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "2026-12-31",
-      "note": "",
-      "verified": true,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50465167",
-      "emp_count": 501,
-      "emp_count_label": "501~1,000명",
-      "area": "경기",
-      "category": "office",
-      "visa_tags": [
-        "외국인 관련(원문확인)"
-      ],
-      "intl_basis": "제목: \"외국인\"",
-      "korean_req": "미기재",
-      "lang_reqs": [],
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-23"
-    },
-    {
       "id": "JK-50465869",
       "company": "아시아퍼시픽국제외국인학교",
       "title": "아시아퍼시픽국제외국인학교 학교행정 및 전산유지보수 직원",
@@ -561,35 +501,6 @@
         "외국인 가능"
       ],
       "intl_basis": "제목: \"외국인\" · 비자/표기: 외국인 가능",
-      "korean_req": "미기재",
-      "lang_reqs": [],
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-23"
-    },
-    {
-      "id": "JK-50500733",
-      "company": "전북은행",
-      "title": "전북은행 외국인 파트타이머 모집(부산외국인금융센터)",
-      "region": "전북은행 외국인 파트타이머 모집(부산외국인금융센터)",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "2026-12-31",
-      "note": "",
-      "verified": true,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50500733",
-      "emp_count": 1001,
-      "emp_count_label": "1,001~10,000명",
-      "area": "호남",
-      "category": "office",
-      "visa_tags": [
-        "외국인 관련(원문확인)"
-      ],
-      "intl_basis": "제목: \"외국인\"",
       "korean_req": "미기재",
       "lang_reqs": [],
       "perks": [
@@ -1976,35 +1887,6 @@
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50587922",
       "area": "서울",
       "category": "other",
-      "visa_tags": [
-        "외국인 관련(원문확인)"
-      ],
-      "intl_basis": "제목: \"외국인\"",
-      "korean_req": "미기재",
-      "lang_reqs": [],
-      "perks": [
-        "정규직"
-      ],
-      "first_seen": "2026-12-28"
-    },
-    {
-      "id": "JK-50593791",
-      "company": "전북은행",
-      "title": "전북은행수원외국인금융센터외국인파트타이머-중국,라오스,인도네시아",
-      "region": "전북은행수원외국인금융센터외국인파트타이머-중국,라오스,인도네시아",
-      "career": "경력무관",
-      "education": "학력무관",
-      "employment": "정규직",
-      "pay": "내규",
-      "deadline": "2026-12-31",
-      "note": "",
-      "verified": true,
-      "source": "잡코리아",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50593791",
-      "emp_count": 1001,
-      "emp_count_label": "1,001~10,000명",
-      "area": "호남",
-      "category": "office",
       "visa_tags": [
         "외국인 관련(원문확인)"
       ],
